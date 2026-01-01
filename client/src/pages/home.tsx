@@ -322,9 +322,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <p className="mt-6 text-center text-sm text-muted-foreground italic">
-                AI without human-centered orchestration amplifies risk faster than value.
-              </p>
             </div>
           </div>
         </div>
