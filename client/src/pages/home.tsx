@@ -90,7 +90,7 @@ export default function Home() {
                 <span className="text-blue-400">Workforce Training</span>
               </h1>
               <p className="text-xl lg:text-2xl text-slate-300 mb-10 leading-relaxed">
-                Combining Level-4 Agentic AI with Industry Professional Experts to bridge the skills gap.
+                Combining Agentic AI with Industry Professional Experts to help bridge today's skills gap.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-lg px-8">
