@@ -21,6 +21,7 @@ import {
   CheckCircle,
   Download
 } from "lucide-react";
+import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -83,22 +84,31 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-6">
-              The Future of <br/>
-              <span className="text-blue-400">Workforce Training</span>
-            </h1>
-            <p className="text-xl lg:text-2xl text-slate-300 mb-10 leading-relaxed">
-              Introducing <span className="font-semibold text-white">ProMentra</span>: Combining Level-4 Agentic AI with Industry Professional Experts to bridge the skills gap.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-lg px-8">
-                Request Investor Deck
-              </Button>
-              <Button variant="outline" size="lg" className="text-lg px-8 bg-transparent text-white border-white hover:bg-white/10">
-                <Download className="mr-2 h-5 w-5" />
-                Download One-Pager
-              </Button>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-6">
+                The Future of <br/>
+                <span className="text-blue-400">Workforce Training</span>
+              </h1>
+              <p className="text-xl lg:text-2xl text-slate-300 mb-10 leading-relaxed">
+                Introducing <span className="font-semibold text-white">ProMentra</span>: Combining Level-4 Agentic AI with Industry Professional Experts to bridge the skills gap.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-lg px-8">
+                  Request Investor Deck
+                </Button>
+                <Button variant="outline" size="lg" className="text-lg px-8 bg-transparent text-white border-white hover:bg-white/10">
+                  <Download className="mr-2 h-5 w-5" />
+                  Download One-Pager
+                </Button>
+              </div>
+            </div>
+            <div className="hidden lg:block">
+              <img 
+                src={constructionWorkerImg} 
+                alt="Construction worker using tablet for training" 
+                className="rounded-2xl shadow-2xl w-full max-w-lg mx-auto"
+              />
             </div>
           </div>
         </div>
