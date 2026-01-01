@@ -168,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* Strategic Insight - AI Market Signal */}
-      <section className="py-24">
+      <section className="py-24 bg-slate-200 dark:bg-slate-800">
         <div className="container mx-auto px-6">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
