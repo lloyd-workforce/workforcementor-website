@@ -336,9 +336,9 @@ export default function Home() {
       <section className="py-24 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900 text-white">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold mb-4">ProMentra Turns AI Complexity into a Scalable Advantage</h2>
+            <h2 className="text-3xl font-bold mb-4">ProMentra turns AI complexity into workforce productivity — safely, measurably, and at scale.</h2>
             <p className="text-lg text-slate-300">
-              The safe path to agentic AI value through human-centered design.
+              Human-centered agentic AI that embeds learning, mentorship, and judgment directly into real work.
             </p>
           </div>
 
@@ -348,19 +348,19 @@ export default function Home() {
               <ul className="space-y-4">
                 <li className="flex gap-3">
                   <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
-                  <span>Agentic AI for decomposition, retrieval, and adaptive guidance</span>
+                  <span>Agentic AI that breaks down complex tasks and guides employees step-by-step</span>
                 </li>
                 <li className="flex gap-3">
                   <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
-                  <span>Human Mentors for oversight, escalation, and judgment</span>
+                  <span>Built-in escalation to verified human experts when judgment is required</span>
                 </li>
                 <li className="flex gap-3">
                   <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
-                  <span>Structured learning paths that capture expert reasoning, not just answers</span>
+                  <span>Structured learning paths that capture and reuse expert decision-making</span>
                 </li>
                 <li className="flex gap-3">
                   <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
-                  <span>Continuous reinforcement embedded directly into real work</span>
+                  <span>Continuous reinforcement embedded directly into daily workflows</span>
                 </li>
               </ul>
             </div>
@@ -369,19 +369,19 @@ export default function Home() {
               <ul className="space-y-4">
                 <li className="flex gap-3">
                   <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
-                  <span>Faster onboarding and reskilling</span>
+                  <span>Shortens onboarding and reskilling cycles by weeks</span>
                 </li>
                 <li className="flex gap-3">
                   <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
-                  <span>Reduced operational and compliance risk</span>
+                  <span>Reduces operational and compliance risk through explainable AI + human oversight</span>
                 </li>
                 <li className="flex gap-3">
                   <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
-                  <span>Preserves institutional knowledge at scale</span>
+                  <span>Preserves institutional knowledge before it walks out the door</span>
                 </li>
                 <li className="flex gap-3">
                   <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
-                  <span>Aligns perfectly with how enterprises actually adopt AI</span>
+                  <span>Matches how enterprises actually adopt AI: incrementally, safely, with humans in the loop</span>
                 </li>
               </ul>
             </div>
@@ -389,7 +389,7 @@ export default function Home() {
 
           <div className="text-center bg-white/5 backdrop-blur rounded-xl p-8 max-w-3xl mx-auto">
             <p className="text-xl font-semibold text-blue-200">
-              ProMentra is not another AI tool — it is the operating system for human-centered agentic AI.
+              ProMentra is not another AI tool — it is the orchestration layer where agentic AI and human expertise work together.
             </p>
           </div>
         </div>
