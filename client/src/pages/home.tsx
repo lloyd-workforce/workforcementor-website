@@ -204,7 +204,7 @@ export default function Home() {
           </div>
 
           {/* Investor Insight Callout */}
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 mb-16 text-center">
+          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 text-center">
             <p className="text-lg font-semibold text-blue-900 dark:text-blue-100">
               The next generation of AI winners will augment human expertise, not replace it.
             </p>
@@ -212,8 +212,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The Solution */}
+      <section id="solution" className="py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold mb-4">The Solution: ProMentra</h2>
+            <p className="text-lg text-muted-foreground">
+              A Level-4 Agentic AI platform that autonomously plans and adapts workforce training while preserving human authority where it matters most.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card>
+              <CardHeader>
+                <Brain className="h-10 w-10 text-primary mb-2" />
+                <CardTitle>Contextual Understanding</CardTitle>
+              </CardHeader>
+              <CardContent>
+                AI that understands the specific context of your business and role, delivering hyper-relevant training content.
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <Users className="h-10 w-10 text-primary mb-2" />
+                <CardTitle>Expert Matching</CardTitle>
+              </CardHeader>
+              <CardContent>
+                Seamlessly connects learners with Subject Matter Experts (SMEs) via Zoom when human guidance is critical.
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <ShieldCheck className="h-10 w-10 text-primary mb-2" />
+                <CardTitle>Structured & Audit-Ready</CardTitle>
+              </CardHeader>
+              <CardContent>
+                Automated tracking and compliance ensuring all training meets regulatory and industry standards.
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* The Enterprise Problem AI Created */}
-      <section className="py-24 bg-slate-50 dark:bg-slate-900/50">
+      <section className="py-24">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
@@ -349,48 +391,6 @@ export default function Home() {
             <p className="text-xl font-semibold text-blue-200">
               ProMentra is not another AI tool — it is the operating system for human-centered agentic AI.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* The Solution */}
-      <section id="solution" className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold mb-4">The Solution: ProMentra</h2>
-            <p className="text-lg text-muted-foreground">
-              A Level-4 Agentic AI platform that autonomously plans and adapts workforce training while preserving human authority where it matters most.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card>
-              <CardHeader>
-                <Brain className="h-10 w-10 text-primary mb-2" />
-                <CardTitle>Contextual Understanding</CardTitle>
-              </CardHeader>
-              <CardContent>
-                AI that understands the specific context of your business and role, delivering hyper-relevant training content.
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <Users className="h-10 w-10 text-primary mb-2" />
-                <CardTitle>Expert Matching</CardTitle>
-              </CardHeader>
-              <CardContent>
-                Seamlessly connects learners with Subject Matter Experts (SMEs) via Zoom when human guidance is critical.
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <ShieldCheck className="h-10 w-10 text-primary mb-2" />
-                <CardTitle>Structured & Audit-Ready</CardTitle>
-              </CardHeader>
-              <CardContent>
-                Automated tracking and compliance ensuring all training meets regulatory and industry standards.
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
