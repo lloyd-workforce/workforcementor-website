@@ -212,10 +212,10 @@ export default function Home() {
       </section>
 
       {/* The Solution */}
-      <section id="solution" className="py-24 bg-slate-50 dark:bg-slate-900/50">
+      <section id="solution" className="py-24 bg-green-50 dark:bg-green-900/30">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold mb-4">The Solution: ProMentra</h2>
+            <h2 className="text-3xl font-bold mb-4">The Solution: Workforce Mentor</h2>
             <p className="text-lg text-muted-foreground">
               A Level-4 Agentic AI platform that autonomously plans and adapts workforce training while preserving human authority where it matters most.
             </p>
