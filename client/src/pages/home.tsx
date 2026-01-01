@@ -19,7 +19,6 @@ import {
   ShieldCheck, 
   Globe, 
   CheckCircle,
-  Download
 } from "lucide-react";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 
@@ -97,10 +96,6 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-lg px-8">
                   Request Investor Deck
-                </Button>
-                <Button variant="outline" size="lg" className="text-lg px-8 bg-transparent text-white border-white hover:bg-white/10">
-                  <Download className="mr-2 h-5 w-5" />
-                  Download One-Pager
                 </Button>
               </div>
             </div>
