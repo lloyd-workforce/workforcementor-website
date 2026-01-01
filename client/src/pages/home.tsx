@@ -170,6 +170,189 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Strategic Insight - AI Market Signal */}
+      <section className="py-24">
+        <div className="container mx-auto px-6">
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold mb-4">AI Is Redefining Enterprise Roles — Not Eliminating Them</h2>
+            <p className="text-lg text-muted-foreground">
+              MIT Technology Review (2025) confirms AI success now depends on architecture, governance, and human judgment.
+            </p>
+          </div>
+
+          {/* Market Signal Stats */}
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            <Card className="text-center">
+              <CardContent className="pt-8">
+                <div className="text-4xl font-bold text-primary mb-2">72%</div>
+                <p className="text-muted-foreground">of executives say technical experts are now integral to business success</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center">
+              <CardContent className="pt-8">
+                <div className="text-4xl font-bold text-primary mb-2">50%+</div>
+                <p className="text-muted-foreground">of enterprises are deploying agentic AI within 12 months</p>
+              </CardContent>
+            </Card>
+            <Card className="text-center">
+              <CardContent className="pt-8">
+                <div className="text-4xl font-bold text-primary mb-2">#1 Risk</div>
+                <p className="text-muted-foreground">is not performance, but governance, trust, and unintended actions</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Investor Insight Callout */}
+          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 mb-16 text-center">
+            <p className="text-lg font-semibold text-blue-900 dark:text-blue-100">
+              The next generation of AI winners will augment human expertise, not replace it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* The Enterprise Problem AI Created */}
+      <section className="py-24 bg-slate-50 dark:bg-slate-900/50">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold mb-6">Agentic AI Increases Power — and Enterprise Risk</h2>
+              <ul className="space-y-4">
+                <li className="flex gap-3">
+                  <div className="mt-1 bg-amber-100 dark:bg-amber-900/30 p-1 rounded">
+                    <BarChart className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Tool Sprawl & Fragmented AI Stacks</h3>
+                    <p className="text-sm text-muted-foreground">Increased cost and complexity across enterprise systems.</p>
+                  </div>
+                </li>
+                <li className="flex gap-3">
+                  <div className="mt-1 bg-amber-100 dark:bg-amber-900/30 p-1 rounded">
+                    <Users className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Loss of Institutional Knowledge</h3>
+                    <p className="text-sm text-muted-foreground">Senior experts retiring without knowledge transfer systems.</p>
+                  </div>
+                </li>
+                <li className="flex gap-3">
+                  <div className="mt-1 bg-amber-100 dark:bg-amber-900/30 p-1 rounded">
+                    <Brain className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">AI Lacks Context & Accountability</h3>
+                    <p className="text-sm text-muted-foreground">Systems lack judgment and escalation capabilities.</p>
+                  </div>
+                </li>
+                <li className="flex gap-3">
+                  <div className="mt-1 bg-amber-100 dark:bg-amber-900/30 p-1 rounded">
+                    <ShieldCheck className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Security & Compliance Concerns</h3>
+                    <p className="text-sm text-muted-foreground">Data security, explainability, and compliance are top executive concerns.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border">
+              <h3 className="font-bold text-xl mb-6 text-center">The AI Trade-off Dilemma</h3>
+              <div className="space-y-6">
+                <div className="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                  <span className="font-medium">AI-Only Systems</span>
+                  <div className="flex gap-4 text-sm">
+                    <span className="text-green-600">Speed: High</span>
+                    <span className="text-red-600">Trust: Low</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                  <span className="font-medium">Human-Only Systems</span>
+                  <div className="flex gap-4 text-sm">
+                    <span className="text-green-600">Trust: High</span>
+                    <span className="text-red-600">Scale: Low</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border-2 border-green-500">
+                  <span className="font-bold text-green-700 dark:text-green-400">ProMentra Hybrid</span>
+                  <div className="flex gap-4 text-sm">
+                    <span className="text-green-600">Speed: High</span>
+                    <span className="text-green-600">Trust: High</span>
+                  </div>
+                </div>
+              </div>
+              <p className="mt-6 text-center text-sm text-muted-foreground italic">
+                AI without human-centered orchestration amplifies risk faster than value.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ProMentra Strategic Positioning */}
+      <section className="py-24 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900 text-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold mb-4">ProMentra Turns AI Complexity into a Scalable Advantage</h2>
+            <p className="text-lg text-slate-300">
+              The safe path to agentic AI value through human-centered design.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-8">
+              <h3 className="text-xl font-bold mb-6 text-blue-300">What ProMentra Delivers</h3>
+              <ul className="space-y-4">
+                <li className="flex gap-3">
+                  <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
+                  <span>Agentic AI for decomposition, retrieval, and adaptive guidance</span>
+                </li>
+                <li className="flex gap-3">
+                  <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
+                  <span>Human Mentors for oversight, escalation, and judgment</span>
+                </li>
+                <li className="flex gap-3">
+                  <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
+                  <span>Structured learning paths that capture expert reasoning, not just answers</span>
+                </li>
+                <li className="flex gap-3">
+                  <CheckCircle className="h-5 w-5 text-green-400 mt-1 flex-shrink-0" />
+                  <span>Continuous reinforcement embedded directly into real work</span>
+                </li>
+              </ul>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-8">
+              <h3 className="text-xl font-bold mb-6 text-blue-300">Why This Wins</h3>
+              <ul className="space-y-4">
+                <li className="flex gap-3">
+                  <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
+                  <span>Faster onboarding and reskilling</span>
+                </li>
+                <li className="flex gap-3">
+                  <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
+                  <span>Reduced operational and compliance risk</span>
+                </li>
+                <li className="flex gap-3">
+                  <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
+                  <span>Preserves institutional knowledge at scale</span>
+                </li>
+                <li className="flex gap-3">
+                  <ArrowRight className="h-5 w-5 text-blue-400 mt-1 flex-shrink-0" />
+                  <span>Aligns perfectly with how enterprises actually adopt AI</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="text-center bg-white/5 backdrop-blur rounded-xl p-8 max-w-3xl mx-auto">
+            <p className="text-xl font-semibold text-blue-200">
+              ProMentra is not another AI tool — it is the operating system for human-centered agentic AI.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* The Solution */}
       <section id="solution" className="py-24">
         <div className="container mx-auto px-6">
