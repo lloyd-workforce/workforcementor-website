@@ -73,7 +73,7 @@ export default function Home() {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="font-bold text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden md:flex gap-6">
-            <a href="#challenge" className="text-sm hover:text-primary transition-colors">The Challenge</a>
+            <a href="#challenge" className="text-sm hover:text-primary transition-colors">Today's Challenge</a>
             <a href="#solution" className="text-sm hover:text-primary transition-colors">Solution</a>
             <a href="#market" className="text-sm hover:text-primary transition-colors">Market</a>
             <a href="#contact" className="text-sm hover:text-primary transition-colors">Contact</a>
@@ -113,12 +113,12 @@ export default function Home() {
         <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
       </section>
 
-      {/* The Challenge */}
+      {/* Today's Challenge */}
       <section id="challenge" className="py-24 bg-slate-50 dark:bg-slate-900/50">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
+              <h2 className="text-3xl font-bold mb-6">Today's Challenge</h2>
               <p className="text-lg text-muted-foreground mb-6">
                 The global training market is a vast, untapped opportunity ($389.6B), yet companies struggle to find effective, scalable solutions.
               </p>
