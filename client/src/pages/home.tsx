@@ -74,7 +74,6 @@ export default function Home() {
             <a href="#challenge" className="text-sm hover:text-primary transition-colors">The Challenge</a>
             <a href="#solution" className="text-sm hover:text-primary transition-colors">Solution</a>
             <a href="#market" className="text-sm hover:text-primary transition-colors">Market</a>
-            <a href="#roadmap" className="text-sm hover:text-primary transition-colors">Roadmap</a>
             <a href="#contact" className="text-sm hover:text-primary transition-colors">Contact</a>
           </div>
           <Button onClick={scrollToContact}>Request Deck</Button>
@@ -300,7 +299,6 @@ export default function Home() {
               </ul>
             </div>
             <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border">
-              <h3 className="font-bold text-xl mb-6 text-center">The AI Trade-off Dilemma</h3>
               <div className="space-y-6">
                 <div className="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
                   <span className="font-medium">AI-Only Systems</span>
@@ -317,7 +315,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border-2 border-green-500">
-                  <span className="font-bold text-green-700 dark:text-green-400">ProMentra Hybrid</span>
+                  <span className="font-bold text-green-700 dark:text-green-400">ProMentra</span>
                   <div className="flex gap-4 text-sm">
                     <span className="text-green-600">Speed: High</span>
                     <span className="text-green-600">Trust: High</span>
@@ -431,27 +429,6 @@ export default function Home() {
                 <div className="text-sm text-slate-400">Projected by 2032</div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Roadmap */}
-      <section id="roadmap" className="py-24">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-12 text-center">Growth Roadmap</h2>
-          <div className="grid md:grid-cols-4 gap-4">
-            {[
-              { year: "2026", title: "Alpha/Beta", desc: "5 Pilot Clients, 10 Small Businesses" },
-              { year: "2027", title: "First Ship", desc: "5 Major Accounts, 1,000 Small Businesses" },
-              { year: "2028", title: "US Expansion", desc: "25 Major Accounts, 10,000 Small Businesses" },
-              { year: "2029", title: "Global Scale", desc: "125 Major Accounts, International Expansion" },
-            ].map((item, i) => (
-              <div key={i} className="relative p-6 border rounded-xl hover:shadow-md transition-shadow">
-                <div className="text-xl font-bold text-primary mb-2">{item.year}</div>
-                <div className="font-semibold mb-2">{item.title}</div>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
