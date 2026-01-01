@@ -62,6 +62,7 @@ export default function Home() {
   };
 
   const scrollToContact = () => {
+    form.setValue("message", "Please send me more information about your company, including an investor presentation.");
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
