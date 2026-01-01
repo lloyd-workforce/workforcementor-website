@@ -74,7 +74,7 @@ export default function Home() {
             <a href="#solution" className="text-sm hover:text-primary transition-colors">Solution</a>
             <a href="#market" className="text-sm hover:text-primary transition-colors">Market</a>
             <a href="#roadmap" className="text-sm hover:text-primary transition-colors">Roadmap</a>
-            <a href="#team" className="text-sm hover:text-primary transition-colors">Team</a>
+            <a href="#contact" className="text-sm hover:text-primary transition-colors">Contact</a>
           </div>
           <Button onClick={scrollToContact}>Request Deck</Button>
         </div>
@@ -263,39 +263,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Team */}
-      <section id="team" className="py-24 bg-slate-50 dark:bg-slate-900/50">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold mb-12">Leadership</h2>
-          <div className="max-w-md mx-auto">
-            <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg">
-              <div className="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-6 flex items-center justify-center">
-                <Users className="h-10 w-10 text-slate-400" />
-              </div>
-              <h3 className="text-xl font-bold">Lloyd Spencer</h3>
-              <div className="text-primary font-medium mb-4">Founder & CEO</div>
-              <p className="text-muted-foreground text-sm">
-                "Vision to create a scalable, intelligent mentoring ecosystem that empowers employees to thrive in the age of AI."
-              </p>
-            </div>
-          </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="text-center">
-              <h4 className="font-semibold">Farina Ahsan</h4>
-              <p className="text-sm text-muted-foreground">Advisor</p>
-            </div>
-            <div className="text-center">
-              <h4 className="font-semibold">Marilee Fitch</h4>
-              <p className="text-sm text-muted-foreground">Advisor</p>
-            </div>
-            <div className="text-center">
-              <h4 className="font-semibold">Ahsan Iqbal</h4>
-              <p className="text-sm text-muted-foreground">Advisor</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Contact Section */}
       <section id="contact" className="py-24">
         <div className="container mx-auto px-6">
@@ -308,7 +275,7 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Globe className="h-5 w-5 text-primary" />
-                  <span>www.promentra.ai</span>
+                  <span>www.workforcementor.ai</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <CheckCircle className="h-5 w-5 text-primary" />
