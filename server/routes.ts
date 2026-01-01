@@ -3,6 +3,7 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
+import { sendContactNotification } from "./gmail";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -12,6 +13,15 @@ export async function registerRoutes(
     try {
       const input = api.contact.create.input.parse(req.body);
       const submission = await storage.createContactSubmission(input);
+      
+      // Send email notification to lloyd@workforcementor.com
+      try {
+        await sendContactNotification(input);
+      } catch (emailErr) {
+        console.error('Failed to send email notification:', emailErr);
+        // Don't fail the request if email fails - submission is still saved
+      }
+      
       res.status(201).json(submission);
     } catch (err) {
       if (err instanceof z.ZodError) {
