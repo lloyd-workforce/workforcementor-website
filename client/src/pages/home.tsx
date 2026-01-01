@@ -69,7 +69,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="border-b sticky top-0 bg-background/95 backdrop-blur z-50">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="font-bold text-2xl text-primary">ProMentra</div>
+          <div className="font-bold text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden md:flex gap-6">
             <a href="#challenge" className="text-sm hover:text-primary transition-colors">The Challenge</a>
             <a href="#solution" className="text-sm hover:text-primary transition-colors">Solution</a>
