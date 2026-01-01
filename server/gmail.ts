@@ -51,7 +51,9 @@ async function getUncachableGmailClient() {
 export async function sendContactNotification(data: {
   name: string;
   email: string;
-  company: string;
+  phone?: string | null;
+  company?: string | null;
+  address?: string | null;
   message: string;
 }) {
   const gmail = await getUncachableGmailClient();
@@ -60,7 +62,9 @@ export async function sendContactNotification(data: {
 
 Name: ${data.name}
 Email: ${data.email}
-Company: ${data.company}
+Phone: ${data.phone || 'Not provided'}
+Company: ${data.company || 'Not provided'}
+Address: ${data.address || 'Not provided'}
 
 Message:
 ${data.message}
