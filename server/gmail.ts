@@ -48,6 +48,26 @@ async function getUncachableGmailClient() {
   return google.gmail({ version: 'v1', auth: oauth2Client });
 }
 
+async function getLocationFromIp(ip: string): Promise<string> {
+  try {
+    // Skip localhost/private IPs
+    if (ip === '127.0.0.1' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.') || ip === 'Unknown') {
+      return 'Local/Private Network';
+    }
+    
+    const response = await fetch(`http://ip-api.com/json/${ip}?fields=status,country,regionName,city,isp`);
+    const data = await response.json();
+    
+    if (data.status === 'success') {
+      return `${data.city}, ${data.regionName}, ${data.country} (ISP: ${data.isp})`;
+    }
+    return 'Location unavailable';
+  } catch (error) {
+    console.error('Failed to fetch IP location:', error);
+    return 'Location lookup failed';
+  }
+}
+
 export async function sendContactNotification(data: {
   name: string;
   email: string;
@@ -55,8 +75,11 @@ export async function sendContactNotification(data: {
   company?: string | null;
   address?: string | null;
   message: string;
-}) {
+}, clientIp: string) {
   const gmail = await getUncachableGmailClient();
+  
+  // Get location from IP address
+  const location = await getLocationFromIp(clientIp);
   
   const emailContent = `New Request Information Submission
 
@@ -70,6 +93,10 @@ Message:
 ${data.message}
 
 ---
+Sender Information:
+IP Address: ${clientIp}
+Location: ${location}
+
 This notification was sent from the Workforce Mentor website contact form.`;
 
   const message = [

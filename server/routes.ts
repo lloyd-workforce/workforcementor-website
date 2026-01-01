@@ -14,9 +14,14 @@ export async function registerRoutes(
       const input = api.contact.create.input.parse(req.body);
       const submission = await storage.createContactSubmission(input);
       
+      // Get client IP address
+      const clientIp = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() 
+        || req.socket.remoteAddress 
+        || 'Unknown';
+      
       // Send email notification to lloyd@workforcementor.com
       try {
-        await sendContactNotification(input);
+        await sendContactNotification(input, clientIp);
       } catch (emailErr) {
         console.error('Failed to send email notification:', emailErr);
         // Don't fail the request if email fails - submission is still saved
