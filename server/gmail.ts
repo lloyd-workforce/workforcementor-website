@@ -68,6 +68,43 @@ async function getLocationFromIp(ip: string): Promise<string> {
   }
 }
 
+function generateVCard(data: {
+  name: string;
+  email: string;
+  phone?: string | null;
+  company?: string | null;
+  address?: string | null;
+}): string {
+  const nameParts = data.name.trim().split(' ');
+  const lastName = nameParts.length > 1 ? nameParts.pop() : '';
+  const firstName = nameParts.join(' ');
+  
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:${data.name}`,
+    `N:${lastName};${firstName};;;`,
+    `EMAIL;TYPE=INTERNET:${data.email}`,
+  ];
+  
+  if (data.phone) {
+    lines.push(`TEL;TYPE=WORK,VOICE:${data.phone}`);
+  }
+  
+  if (data.company) {
+    lines.push(`ORG:${data.company}`);
+  }
+  
+  if (data.address) {
+    const escapedAddress = data.address.replace(/\n/g, '\\n').replace(/,/g, '\\,');
+    lines.push(`ADR;TYPE=WORK:;;${escapedAddress};;;;`);
+  }
+  
+  lines.push('END:VCARD');
+  
+  return lines.join('\r\n');
+}
+
 export async function sendContactNotification(data: {
   name: string;
   email: string;
@@ -80,6 +117,11 @@ export async function sendContactNotification(data: {
   
   // Get location from IP address
   const location = await getLocationFromIp(clientIp);
+  
+  // Generate vCard
+  const vcard = generateVCard(data);
+  const vcardBase64 = Buffer.from(vcard).toString('base64');
+  const vcardFilename = `${data.name.replace(/[^a-zA-Z0-9]/g, '_')}.vcf`;
   
   const emailContent = `New Request Information Submission
 
@@ -97,15 +139,32 @@ Sender Information:
 IP Address: ${clientIp}
 Location: ${location}
 
-This notification was sent from the Workforce Mentor website contact form.`;
+This notification was sent from the Workforce Mentor website contact form.
 
+A vCard (.vcf) file is attached for easy import into Outlook or other contact managers.`;
+
+  const boundary = `boundary_${Date.now()}`;
+  
   const message = [
     'To: lloyd@workforcementor.com',
     'Subject: New Investor Inquiry - Workforce Mentor',
+    'MIME-Version: 1.0',
+    `Content-Type: multipart/mixed; boundary="${boundary}"`,
+    '',
+    `--${boundary}`,
     'Content-Type: text/plain; charset=utf-8',
     '',
-    emailContent
-  ].join('\n');
+    emailContent,
+    '',
+    `--${boundary}`,
+    `Content-Type: text/vcard; name="${vcardFilename}"`,
+    'Content-Transfer-Encoding: base64',
+    `Content-Disposition: attachment; filename="${vcardFilename}"`,
+    '',
+    vcardBase64,
+    '',
+    `--${boundary}--`
+  ].join('\r\n');
 
   const encodedMessage = Buffer.from(message)
     .toString('base64')
