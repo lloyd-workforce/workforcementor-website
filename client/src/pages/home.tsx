@@ -281,10 +281,6 @@ export default function Home() {
                   <CheckCircle className="h-5 w-5 text-primary" />
                   <span>info@workforcementor.com</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-primary" />
-                  <span>+1 (425) 270-8160</span>
-                </div>
               </div>
             </div>
             <div className="bg-slate-50 dark:bg-slate-900/50 p-8 rounded-2xl">
