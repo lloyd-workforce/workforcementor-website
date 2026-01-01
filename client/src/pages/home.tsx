@@ -212,7 +212,7 @@ export default function Home() {
       </section>
 
       {/* The Solution */}
-      <section id="solution" className="py-24 bg-green-50 dark:bg-green-900/30">
+      <section id="solution" className="py-24 bg-green-200 dark:bg-green-900/50">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl font-bold mb-4">The Solution: Workforce Mentor</h2>
