@@ -28,6 +28,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
+import promentraScreenshot from "@assets/image_1767974163854.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -260,6 +261,20 @@ export default function Home() {
                 When judgment matters, ProMentra connects the worker to a vetted professional mentor.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ProMentra Screenshot */}
+      <section className="py-16 bg-slate-100 dark:bg-slate-800">
+        <div className="container mx-auto px-6">
+          <div className="max-w-5xl mx-auto">
+            <img 
+              src={promentraScreenshot} 
+              alt="ProMentra AI Mentor Platform Interface" 
+              className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
+              data-testid="img-promentra-screenshot"
+            />
           </div>
         </div>
       </section>
