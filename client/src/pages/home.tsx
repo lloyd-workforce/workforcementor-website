@@ -262,13 +262,7 @@ export default function Home() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ProMentra Screenshot */}
-      <section className="py-16 bg-slate-100 dark:bg-slate-800">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-5xl mx-auto mt-12">
             <img 
               src={promentraScreenshot} 
               alt="ProMentra AI Mentor Platform Interface" 
