@@ -368,10 +368,10 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl text-foreground">
-              <h3 className="text-xl font-bold mb-6" data-testid="text-form-title">Join the ProMentra Early Access List</h3>
+            <div className="bg-white p-8 rounded-2xl">
+              <h3 className="text-xl font-bold mb-6 text-slate-900" data-testid="text-form-title">Join the ProMentra Early Access List</h3>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 text-slate-900">
                   <FormField
                     control={form.control}
                     name="name"
