@@ -140,7 +140,7 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-2">
               <Brain className="h-4 w-4 text-primary" />
-              <span>Patent Pending Hybrid AI and Human Mentor Platform for Adaptive On-the-Job Training</span>
+              <span>Patent Pending Hybrid AI and Human Mentor Platform</span>
             </div>
           </div>
         </div>
