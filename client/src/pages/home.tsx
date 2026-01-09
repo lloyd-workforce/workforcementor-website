@@ -102,7 +102,7 @@ export default function Home() {
                 Agentic AI + Mentoring for <span className="text-blue-400">Training and Education</span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
-                Most training is forgotten within days. ProMentra delivers contextual AI guidance and instant access to experienced human mentors—right when work is happening.
+                Most training is forgotten within days. ProMentra delivers contextual AI guidance and access to experienced human mentors—right when work is happening.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 hover:bg-blue-700 text-lg px-8" data-testid="button-hero-cta">
