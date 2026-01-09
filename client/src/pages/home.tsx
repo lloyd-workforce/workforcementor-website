@@ -105,7 +105,7 @@ export default function Home() {
                 Agentic AI + Mentoring for <span className="text-blue-400">Training and Education</span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
-                Most training is forgotten within days. ProMentra delivers contextual AI guidance and access to experienced human mentors—at home, at school, or at work.
+                Most training is forgotten within days. <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-300 transition-colors">ProMentra</a> delivers contextual AI guidance and access to experienced human mentors—at home, at school, or at work.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 hover:bg-blue-700 text-lg px-8" data-testid="button-hero-cta">
@@ -188,9 +188,9 @@ export default function Home() {
       <section id="solution" className="py-20 lg:py-24 bg-green-100 dark:bg-green-900/30">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-solution-headline">Why Workforce Mentor Built ProMentra</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-solution-headline">Why Workforce Mentor Built <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ProMentra</a></h2>
             <p className="text-lg text-muted-foreground">
-              ProMentra is a hybrid system that combines <strong>Agentic AI</strong> for structured, context-aware guidance with <strong>experienced human mentors</strong> for judgment, nuance, and accountability.
+              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ProMentra</a> is a hybrid system that combines <strong>Agentic AI</strong> for structured, context-aware guidance with <strong>experienced human mentors</strong> for judgment, nuance, and accountability.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -260,7 +260,7 @@ export default function Home() {
               <Users className="h-10 w-10 text-primary mx-auto mb-4" />
               <h3 className="text-xl font-semibold mb-3" data-testid="text-step-3">Escalate to a Human Expert</h3>
               <p className="text-muted-foreground">
-                When judgment matters, ProMentra connects the worker to a vetted professional mentor.
+                When judgment matters, <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ProMentra</a> connects the worker to a vetted professional mentor.
               </p>
             </div>
           </div>
@@ -347,7 +347,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <p className="text-xl font-semibold text-primary">
-              ProMentra was designed for this moment.
+              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="hover:underline">ProMentra</a> was designed for this moment.
             </p>
           </div>
         </div>
@@ -358,7 +358,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold mb-6" data-testid="text-cta-headline">Be First to Access ProMentra</h2>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-6" data-testid="text-cta-headline">Be First to Access <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">ProMentra</a></h2>
               <p className="text-lg text-slate-300 mb-8">
                 Join the early access list to:
               </p>
@@ -529,7 +529,7 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-6 mb-4">
             <a href="#problem" className="hover:text-primary transition-colors">About</a>
             <a href="#signup" className="hover:text-primary transition-colors">Contact</a>
-            <span>ProMentra.ai</span>
+            <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">ProMentra.ai</a>
           </div>
           <p>© 2026 Workforce Mentor Inc. All rights reserved.</p>
         </div>
