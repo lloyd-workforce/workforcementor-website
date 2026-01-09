@@ -146,8 +146,9 @@ A vCard (.vcf) file is attached for easy import into Outlook or other contact ma
   const boundary = `boundary_${Date.now()}`;
   
   const message = [
+    'From: admin@workforcementor.com',
     'To: lloyd@workforcementor.com',
-    'Subject: New Investor Inquiry - Workforce Mentor',
+    'Subject: New ProMentra Early Access Request',
     'MIME-Version: 1.0',
     `Content-Type: multipart/mixed; boundary="${boundary}"`,
     '',
