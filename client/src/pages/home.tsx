@@ -265,12 +265,20 @@ export default function Home() {
             </div>
           </div>
           <div className="max-w-5xl mx-auto mt-12">
-            <img 
-              src={promentraScreenshot} 
-              alt="ProMentra AI Mentor Platform Interface" 
-              className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
-              data-testid="img-promentra-screenshot"
-            />
+            <a 
+              href="https://promentra.ai" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="block cursor-pointer"
+              data-testid="link-promentra-screenshot"
+            >
+              <img 
+                src={promentraScreenshot} 
+                alt="ProMentra AI Mentor Platform Interface" 
+                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full transition-transform hover:scale-[1.01]"
+                data-testid="img-promentra-screenshot"
+              />
+            </a>
           </div>
         </div>
       </section>
