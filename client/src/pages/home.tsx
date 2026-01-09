@@ -132,7 +132,7 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-6 md:gap-12 text-sm text-muted-foreground">
             <div className="flex items-center gap-2">
               <Award className="h-4 w-4 text-primary" />
-              <span>Built by workforce training leaders</span>
+              <span>Built by industry veterans and training specialists</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-primary" />
