@@ -99,7 +99,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight mb-6" data-testid="text-hero-headline">
-                Agentic AI + Subject Matter Experts for <span className="text-blue-400">Training and Education</span>
+                Agentic AI + Mentors for <span className="text-blue-400">Training and Education</span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
                 Most training is forgotten within days. ProMentra delivers contextual AI guidance and instant access to experienced human mentors—right when work is happening.
