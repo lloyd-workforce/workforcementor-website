@@ -105,12 +105,20 @@ function generateVCard(data: {
   return lines.join('\r\n');
 }
 
+const interestLabels: Record<string, string> = {
+  learner: "Learner",
+  sme: "Subject Matter Expert",
+  customer: "Customer",
+  investor: "Investor"
+};
+
 export async function sendContactNotification(data: {
   name: string;
   email: string;
   phone?: string | null;
   company?: string | null;
   address?: string | null;
+  interests?: string[] | null;
   message: string;
 }, clientIp: string) {
   const gmail = await getUncachableGmailClient();
@@ -118,18 +126,23 @@ export async function sendContactNotification(data: {
   // Get location from IP address
   const location = await getLocationFromIp(clientIp);
   
+  // Format interests
+  const formattedInterests = data.interests && data.interests.length > 0
+    ? data.interests.map(i => interestLabels[i] || i).join(", ")
+    : "Not specified";
+  
   // Generate vCard
   const vcard = generateVCard(data);
   const vcardBase64 = Buffer.from(vcard).toString('base64');
   const vcardFilename = `${data.name.replace(/[^a-zA-Z0-9]/g, '_')}.vcf`;
   
-  const emailContent = `New Request Information Submission
+  const emailContent = `New ProMentra Early Access Request
 
 Name: ${data.name}
 Email: ${data.email}
 Phone: ${data.phone || 'Not provided'}
 Company: ${data.company || 'Not provided'}
-Address: ${data.address || 'Not provided'}
+Interested in: ${formattedInterests}
 
 Message:
 ${data.message}

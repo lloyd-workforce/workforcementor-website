@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,6 +42,7 @@ export default function Home() {
       phone: "",
       company: "",
       address: "",
+      interests: [],
       message: ""
     }
   });
@@ -429,6 +431,49 @@ export default function Home() {
                         <FormControl>
                           <Input placeholder="Your company name" {...field} value={field.value || ""} data-testid="input-company" />
                         </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="interests"
+                    render={() => (
+                      <FormItem>
+                        <FormLabel>I'm interested in being a:</FormLabel>
+                        <div className="space-y-2 mt-2">
+                          {[
+                            { id: "learner", label: "Learner" },
+                            { id: "sme", label: "Subject Matter Expert" },
+                            { id: "customer", label: "Customer" },
+                            { id: "investor", label: "Investor" },
+                          ].map((item) => (
+                            <FormField
+                              key={item.id}
+                              control={form.control}
+                              name="interests"
+                              render={({ field }) => (
+                                <FormItem className="flex items-center space-x-3 space-y-0">
+                                  <FormControl>
+                                    <Checkbox
+                                      checked={field.value?.includes(item.id)}
+                                      onCheckedChange={(checked) => {
+                                        const currentValue = field.value || [];
+                                        if (checked) {
+                                          field.onChange([...currentValue, item.id]);
+                                        } else {
+                                          field.onChange(currentValue.filter((v) => v !== item.id));
+                                        }
+                                      }}
+                                      data-testid={`checkbox-${item.id}`}
+                                    />
+                                  </FormControl>
+                                  <FormLabel className="font-normal cursor-pointer">{item.label}</FormLabel>
+                                </FormItem>
+                              )}
+                            />
+                          ))}
+                        </div>
                         <FormMessage />
                       </FormItem>
                     )}

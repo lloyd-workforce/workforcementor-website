@@ -9,6 +9,7 @@ export const contactSubmissions = pgTable("contact_submissions", {
   phone: text("phone"),
   company: text("company"),
   address: text("address"),
+  interests: text("interests").array(),
   message: text("message").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });
