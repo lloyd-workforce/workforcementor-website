@@ -1,0 +1,138 @@
+HERO (Above the Fold)
+
+Headline
+Adaptive AI + Real Human Mentors for Training That Actually Works
+
+Subheadline
+Most training is forgotten within days. ProMentra delivers contextual AI guidance and instant access to experienced human mentors—right when work is happening.
+
+Primary CTA
+Join the ProMentra Early Access List
+
+CTA Subtext
+Get early access, pilot opportunities, and launch-only pricing.
+
+TRUST STRIP (Directly Below Hero)
+
+Built by workforce training leaders • Designed for regulated, high-skill industries • Patent-filed AI + human mentoring architecture
+
+THE PROBLEM
+Training Is Expensive. Ineffective. And Disconnected From Real Work.
+
+Organizations spend billions on onboarding and upskilling—yet most learning never translates into performance.
+Static courses, generic AI tools, and limited access to mentors leave employees stuck when real judgment is required.
+
+The result:
+Long ramp-up times • Repeated mistakes • Lost institutional knowledge
+
+THE SOLUTION
+Why Workforce Mentor Built ProMentra
+
+ProMentra is a hybrid system that combines:
+
+Agentic AI for structured, context-aware guidance
+
+Experienced human mentors for judgment, nuance, and accountability
+
+This blend delivers continuous, on-the-job learning that adapts to each role, task, and moment.
+
+HOW IT WORKS (3 STEPS)
+
+1. Ask While You’re Working
+Employees ask questions in real context—no searching manuals or courses.
+
+2. Get Structured Guidance
+AI breaks problems into clear steps, reinforcing learning instead of dumping answers.
+
+3. Escalate to a Human Expert
+When judgment matters, ProMentra connects the worker to a vetted professional mentor.
+
+WHO IT’S FOR
+
+Enterprises reducing onboarding time and compliance risk
+
+Mid-market companies scaling training without adding headcount
+
+Experienced professionals sharing expertise as mentors
+
+Employees who need answers that actually help them do the job
+
+WHY THIS MATTERS NOW
+
+Training spend is rising—but effectiveness is not
+
+Skill gaps are accelerating across every industry
+
+Organizations need AI that augments people, not replaces them
+
+ProMentra was designed for this moment.
+
+FINAL CTA (REPEAT)
+Be First to Access ProMentra
+
+Join the early access list to:
+
+Participate in pilots
+
+Influence product direction
+
+Secure early-access pricing
+
+[ Join the ProMentra Early Access List ]
+
+2) Wireframe Layout (Text-Based Blueprint)
+-------------------------------------------------
+| LOGO (Workforce Mentor)        [Join Waitlist] |
+-------------------------------------------------
+
+HERO SECTION
+-------------------------------------------------
+| Headline                                        |
+| Subheadline                                     |
+| [ Join the ProMentra Early Access List ]         |
+| Small trust text                                |
+-------------------------------------------------
+
+TRUST STRIP
+-------------------------------------------------
+| Credibility bullets / icons                     |
+-------------------------------------------------
+
+PROBLEM SECTION
+-------------------------------------------------
+| Headline                                        |
+| Short paragraph                                 |
+| 3 pain-point bullets                            |
+-------------------------------------------------
+
+SOLUTION SECTION
+-------------------------------------------------
+| Headline                                        |
+| Explanation of ProMentra                        |
+-------------------------------------------------
+
+HOW IT WORKS (3 COLUMNS)
+-------------------------------------------------
+| Step 1 | Step 2 | Step 3                        |
+-------------------------------------------------
+
+WHO IT’S FOR
+-------------------------------------------------
+| 4 short audience blocks                         |
+-------------------------------------------------
+
+WHY NOW
+-------------------------------------------------
+| Market urgency + timing                         |
+-------------------------------------------------
+
+FINAL CTA
+-------------------------------------------------
+| Headline                                        |
+| [ Join the ProMentra Early Access List ]         |
+-------------------------------------------------
+
+FOOTER
+-------------------------------------------------
+| About | Contact | ProMentra.ai                  |
+-------------------------------------------------
