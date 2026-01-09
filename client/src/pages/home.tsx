@@ -136,7 +136,7 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-primary" />
-              <span>Designed for regulated, high-skill industries</span>
+              <span>Designed for job preparation and professional growth</span>
             </div>
             <div className="flex items-center gap-2">
               <Brain className="h-4 w-4 text-primary" />
