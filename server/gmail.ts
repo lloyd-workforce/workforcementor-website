@@ -202,28 +202,64 @@ export async function sendConfirmationEmail(data: {
   
   const firstName = data.name.split(' ')[0];
   
-  const emailContent = `ProMentra
-AI-Powered Workforce Training & Mentoring
-
-Hi ${firstName},
-
-Thank you for your early access request. We're excited to have you involved and appreciate your interest in helping shape ProMentra into a platform that genuinely supports educators and learners.
-
-Your feedback will directly influence how we design, refine, and prioritize features as we move forward.
-
-We'll be in touch soon with next steps and updates on our progress.
-
-Best regards,
-The ProMentra Team`;
+  const htmlContent = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background-color: #f5f5f5;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+    <!-- Header -->
+    <tr>
+      <td style="background-color: #1e3a5f; padding: 30px 40px; text-align: center;">
+        <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: bold;">ProMentra</h1>
+        <p style="margin: 8px 0 0 0; color: #94a3b8; font-size: 14px;">AI-Powered Workforce Training & Mentoring</p>
+      </td>
+    </tr>
+    
+    <!-- Body -->
+    <tr>
+      <td style="padding: 40px; border-top: 3px solid #3b82f6;">
+        <p style="margin: 0 0 20px 0; color: #374151; font-size: 16px; line-height: 1.6;">
+          Hi ${firstName},
+        </p>
+        <p style="margin: 0 0 20px 0; color: #374151; font-size: 16px; line-height: 1.6;">
+          Thank you for your early access request. We're excited to have you involved and appreciate your interest in helping shape ProMentra into a platform that genuinely supports educators and learners.
+        </p>
+        <p style="margin: 0 0 20px 0; color: #374151; font-size: 16px; line-height: 1.6;">
+          Your feedback will directly influence how we design, refine, and prioritize features as we move forward.
+        </p>
+        <p style="margin: 0 0 30px 0; color: #374151; font-size: 16px; line-height: 1.6;">
+          We'll be in touch soon with next steps and updates on our progress.
+        </p>
+        <p style="margin: 0; color: #374151; font-size: 16px; line-height: 1.6;">
+          Best regards,<br>
+          <strong>The ProMentra Team</strong>
+        </p>
+      </td>
+    </tr>
+    
+    <!-- Footer -->
+    <tr>
+      <td style="background-color: #f8fafc; padding: 20px 40px; text-align: center; border-top: 1px solid #e5e7eb;">
+        <p style="margin: 0; color: #6b7280; font-size: 12px;">
+          ProMentra - Empowering workforce development through AI-driven learning and mentorship.
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 
   const message = [
     'From: admin@workforcementor.com',
     `To: ${data.name} <${data.email}>`,
     'Subject: Thank You for Your Early Access Request - ProMentra',
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
+    'Content-Type: text/html; charset=utf-8',
     '',
-    emailContent
+    htmlContent
   ].join('\r\n');
 
   const encodedMessage = Buffer.from(message)
