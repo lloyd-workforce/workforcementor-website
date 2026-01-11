@@ -3,7 +3,7 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { sendContactNotification } from "./gmail";
+import { sendContactNotification, sendConfirmationEmail } from "./gmail";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -24,6 +24,14 @@ export async function registerRoutes(
         await sendContactNotification(input, clientIp);
       } catch (emailErr) {
         console.error('Failed to send email notification:', emailErr);
+        // Don't fail the request if email fails - submission is still saved
+      }
+      
+      // Send confirmation email to the requestor
+      try {
+        await sendConfirmationEmail({ name: input.name, email: input.email });
+      } catch (emailErr) {
+        console.error('Failed to send confirmation email:', emailErr);
         // Don't fail the request if email fails - submission is still saved
       }
       

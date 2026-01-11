@@ -193,3 +193,49 @@ A vCard (.vcf) file is attached for easy import into Outlook or other contact ma
     }
   });
 }
+
+export async function sendConfirmationEmail(data: {
+  name: string;
+  email: string;
+}) {
+  const gmail = await getUncachableGmailClient();
+  
+  const firstName = data.name.split(' ')[0];
+  
+  const emailContent = `ProMentra
+AI-Powered Workforce Training & Mentoring
+
+Hi ${firstName},
+
+Thank you for your early access request. We're excited to have you involved and appreciate your interest in helping shape ProMentra into a platform that genuinely supports educators and learners.
+
+Your feedback will directly influence how we design, refine, and prioritize features as we move forward.
+
+We'll be in touch soon with next steps and updates on our progress.
+
+Best regards,
+The ProMentra Team`;
+
+  const message = [
+    'From: admin@workforcementor.com',
+    `To: ${data.name} <${data.email}>`,
+    'Subject: Thank You for Your Early Access Request - ProMentra',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    emailContent
+  ].join('\r\n');
+
+  const encodedMessage = Buffer.from(message)
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+
+  await gmail.users.messages.send({
+    userId: 'me',
+    requestBody: {
+      raw: encodedMessage
+    }
+  });
+}
