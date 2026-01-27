@@ -310,33 +310,47 @@ export default function Home() {
               ProLibria delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <Search className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-faster">Faster, Deeper Research</h3>
+                <p className="text-sm text-muted-foreground">Autonomous research agents plan and execute multi-step investigations, reducing hours of manual searching to minutes.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <FileCheck className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-citations">Citations You Can Stand Behind</h3>
+                <p className="text-sm text-muted-foreground">Every result is grounded in retrieved source material—patents, academic literature, standards, and institutional publications.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <Layers className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-findings">Clear, Structured Findings</h3>
+                <p className="text-sm text-muted-foreground">Receive organized research outputs designed for professional use: summaries, issue breakdowns, source tables, and insights.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <BookOpen className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-reusable">Reusable Research Assets</h3>
+                <p className="text-sm text-muted-foreground">Save and reuse research packets, building a growing institutional knowledge base instead of starting from scratch.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <MessageSquare className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-natural">Natural Interaction, Professional Rigor</h3>
+                <p className="text-sm text-muted-foreground">Ask questions conversationally while ProLibria maintains disciplined research structure and evidentiary control.</p>
+              </CardContent>
+            </Card>
             <Card className="bg-white dark:bg-slate-900">
               <CardContent className="pt-6">
                 <Building2 className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-audience-enterprise">Enterprises</h3>
-                <p className="text-sm text-muted-foreground">Reducing onboarding time and compliance risk</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-900">
-              <CardContent className="pt-6">
-                <Briefcase className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-audience-midmarket">Mid-Market Companies</h3>
-                <p className="text-sm text-muted-foreground">Scaling training without adding headcount</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-900">
-              <CardContent className="pt-6">
-                <Award className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-audience-professionals">Experienced Professionals</h3>
-                <p className="text-sm text-muted-foreground">Sharing expertise as mentors</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-900">
-              <CardContent className="pt-6">
-                <GraduationCap className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-audience-employees">Employees</h3>
-                <p className="text-sm text-muted-foreground">Who need answers that actually help them do the job</p>
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-professional">Built for Professional Environments</h3>
+                <p className="text-sm text-muted-foreground">Designed for law firms, consultants, and technical teams that require accuracy, traceability, and accountability.</p>
               </CardContent>
             </Card>
           </div>
