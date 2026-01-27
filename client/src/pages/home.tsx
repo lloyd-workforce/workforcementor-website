@@ -473,13 +473,12 @@ export default function Home() {
                     name="interests"
                     render={() => (
                       <FormItem>
-                        <FormLabel>I'm interested in being a:</FormLabel>
+                        <FormLabel>I'm interested in:</FormLabel>
                         <div className="space-y-2 mt-2">
                           {[
-                            { id: "learner", label: "Learner" },
-                            { id: "sme", label: "Subject Matter Expert" },
-                            { id: "customer", label: "Customer" },
-                            { id: "investor", label: "Investor" },
+                            { id: "prolibria", label: "ProLibria - Agentic AI Research" },
+                            { id: "promentra", label: "ProMentra - AI-Powered Workforce Training" },
+                            { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (
                             <FormField
                               key={item.id}
