@@ -308,7 +308,7 @@ export default function Home() {
                 <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 p-6 text-white">
                   <div className="flex items-center gap-3 mb-2">
                     <Search className="h-8 w-8" />
-                    <h3 className="text-2xl font-bold" data-testid="text-platform-prolibria">ProLibria</h3>
+                    <h3 className="text-2xl font-bold" data-testid="text-platform-prolibria"><a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a></h3>
                   </div>
                   <p className="text-cyan-100">Agentic AI Research Assistant</p>
                 </div>
@@ -407,7 +407,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-who-headline">Verifiable Agentic AI Research You Can Trust</h2>
             <p className="text-lg text-muted-foreground">
-              <span className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProLibria</span> delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
+              <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProLibria</a> delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -443,7 +443,7 @@ export default function Home() {
               <CardContent className="pt-6">
                 <MessageSquare className="h-10 w-10 text-primary mb-4" />
                 <h3 className="font-semibold text-lg mb-2" data-testid="text-research-natural">Natural Interaction, Professional Rigor</h3>
-                <p className="text-sm text-muted-foreground">Ask questions conversationally while ProLibria maintains disciplined research structure and evidentiary control.</p>
+                <p className="text-sm text-muted-foreground">Ask questions conversationally while <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a> maintains disciplined research structure and evidentiary control.</p>
               </CardContent>
             </Card>
             <Card className="bg-white dark:bg-slate-900">
@@ -576,7 +576,7 @@ export default function Home() {
                         <FormLabel>I'm interested in:</FormLabel>
                         <div className="space-y-2 mt-2">
                           {[
-                            { id: "prolibria", label: "ProLibria - Agentic AI Research" },
+                            { id: "prolibria", label: <><a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a> - Agentic AI Research</> },
                             { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
                             { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (
