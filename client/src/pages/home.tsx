@@ -358,7 +358,7 @@ export default function Home() {
       </section>
 
       {/* ProLibria Screenshot */}
-      <section className="py-20 lg:py-24">
+      <section className="py-20 lg:py-24 bg-slate-100 dark:bg-slate-800">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
             <a 
