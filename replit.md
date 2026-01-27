@@ -2,7 +2,26 @@
 
 ## Overview
 
-Workforce Mentor is a marketing and lead generation website for an enterprise AI training platform. The application combines agentic AI with human mentorship to deliver workforce training solutions. The site serves as a landing page with a contact form that captures leads and sends email notifications to the business team.
+Workforce Mentor is the parent company for **"Agentic AI-Powered Platforms That Empower People"**. The company builds intelligent AI applications that combine the power of Agentic AI with human expertise.
+
+### Company Platforms
+
+1. **ProMentra** (promentra.ai) - AI-Powered Workforce Training & Mentoring
+   - Combines Agentic AI with human expert mentors
+   - Delivers contextual, on-the-job training
+   - Real-time support for learners while working
+
+2. **ProLibria** (prolibria.com) - Agentic AI Research Assistant
+   - MCP-ready research assistant
+   - Citation-verified research with traceable sources
+   - Complete research packets on demand
+
+### Website Purpose
+
+This website (www.workforcementor.com) serves as a marketing and lead generation landing page that:
+- Introduces both platforms under the Workforce Mentor umbrella
+- Captures leads through a contact form
+- Sends email notifications to the business team (dual email system)
 
 ## User Preferences
 

@@ -27,6 +27,9 @@ import {
   AlertTriangle,
   BookOpen,
   TrendingUp,
+  Search,
+  FileCheck,
+  Layers,
 } from "lucide-react";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
@@ -54,7 +57,7 @@ export default function Home() {
     onSuccess: () => {
       toast({
         title: "You're on the List!",
-        description: "Thank you for joining the ProMentra early access list. We'll be in touch soon.",
+        description: "Thank you for joining the Workforce Mentor early access list. We'll be in touch soon.",
       });
       form.reset();
     },
@@ -87,10 +90,11 @@ export default function Home() {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
           <div className="font-bold text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
-            <a href="#problem" className="text-sm hover:text-primary transition-colors" data-testid="link-problem">The Problem</a>
-            <a href="#solution" className="text-sm hover:text-primary transition-colors" data-testid="link-solution">Solution</a>
-            <a href="#how-it-works" className="text-sm hover:text-primary transition-colors" data-testid="link-how">How It Works</a>
-            <a href="#who" className="text-sm hover:text-primary transition-colors" data-testid="link-who">Who It's For</a>
+            <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
+            <a href="#problem" className="text-sm text-muted-foreground" data-testid="link-problem">The Problem</a>
+            <a href="#solution" className="text-sm text-muted-foreground" data-testid="link-solution">Solution</a>
+            <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">How It Works</a>
+            <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Who It's For</a>
           </div>
           <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
         </div>
@@ -101,26 +105,27 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
+              <p className="text-blue-400 font-medium mb-3 uppercase tracking-wider text-sm">Workforce Mentor</p>
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight mb-6" data-testid="text-hero-headline">
-                Agentic AI + Mentoring for <span className="text-blue-400">Training and Education</span>
+                Agentic AI-Powered Platforms That <span className="text-blue-400">Empower People</span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
-                Most training is forgotten within days. <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-300 transition-colors">ProMentra</a> delivers contextual AI guidance and access to experienced human mentors—at home, at school, or at work.
+                We build intelligent platforms that combine the power of Agentic AI with human expertise—delivering training, research, and professional development that actually works.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 hover:bg-blue-700 text-lg px-8" data-testid="button-hero-cta">
-                  Join the ProMentra Early Access List
+                <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 text-lg px-8" data-testid="button-hero-cta">
+                  Get Early Access
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </div>
               <p className="text-sm text-slate-400 mt-4">
-                Get early access, pilot opportunities, and launch-only pricing.
+                Join the early access list for pilot opportunities and launch pricing.
               </p>
             </div>
             <div className="hidden lg:block">
               <img 
                 src={constructionWorkerImg} 
-                alt="Professional worker using ProMentra on tablet" 
+                alt="Professional using Workforce Mentor platforms" 
                 className="rounded-2xl shadow-2xl w-full max-w-lg mx-auto"
               />
             </div>
@@ -145,6 +150,101 @@ export default function Home() {
               <Brain className="h-4 w-4 text-primary" />
               <span>Patent Pending Hybrid AI and Human Mentor Platform</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Platforms Section */}
+      <section id="platforms" className="py-20 lg:py-24 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-800">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Our Platforms</h2>
+            <p className="text-lg text-muted-foreground">
+              Two powerful AI applications designed to empower professionals, learners, and organizations.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* ProMentra Card */}
+            <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Users className="h-8 w-8" />
+                    <h3 className="text-2xl font-bold" data-testid="text-platform-promentra">ProMentra</h3>
+                  </div>
+                  <p className="text-blue-100">AI-Powered Workforce Training & Mentoring</p>
+                </div>
+                <div className="p-6">
+                  <p className="text-muted-foreground mb-6">
+                    Combines Agentic AI with human expert mentors to deliver contextual, on-the-job training that actually sticks.
+                  </p>
+                  <ul className="space-y-3 mb-6">
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">AI guidance for step-by-step learning</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Access to vetted human mentors</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Real-time support while working</span>
+                    </li>
+                  </ul>
+                  <a 
+                    href="https://promentra.ai" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-blue-600 font-medium"
+                    data-testid="link-promentra"
+                  >
+                    Visit promentra.ai <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* ProLibria Card */}
+            <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 p-6 text-white">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Search className="h-8 w-8" />
+                    <h3 className="text-2xl font-bold" data-testid="text-platform-prolibria">ProLibria</h3>
+                  </div>
+                  <p className="text-cyan-100">Agentic AI Research Assistant</p>
+                </div>
+                <div className="p-6">
+                  <p className="text-muted-foreground mb-6">
+                    An MCP-ready research assistant that delivers citation-verified research you can actually defend.
+                  </p>
+                  <ul className="space-y-3 mb-6">
+                    <li className="flex items-start gap-3">
+                      <FileCheck className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Citation-first responses with verified sources</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Layers className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Complete research packets on demand</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Brain className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Native agent integration (Claude, GPT, MCP)</span>
+                    </li>
+                  </ul>
+                  <a 
+                    href="https://prolibria.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-cyan-600 font-medium"
+                    data-testid="link-prolibria"
+                  >
+                    Visit prolibria.com <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -188,9 +288,9 @@ export default function Home() {
       <section id="solution" className="py-20 lg:py-24 bg-green-100 dark:bg-green-900/30">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-solution-headline">Why Workforce Mentor Built <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ProMentra</a></h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-solution-headline">Why Workforce Mentor Built <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary underline" data-testid="link-solution-promentra">ProMentra</a></h2>
             <p className="text-lg text-muted-foreground">
-              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ProMentra</a> is a hybrid system that combines <strong>Agentic AI</strong> for structured, context-aware guidance with <strong>experienced human mentors</strong> for judgment, nuance, and accountability.
+              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary underline" data-testid="link-solution-promentra-2">ProMentra</a> is a hybrid system that combines <strong>Agentic AI</strong> for structured, context-aware guidance with <strong>experienced human mentors</strong> for judgment, nuance, and accountability.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -260,7 +360,7 @@ export default function Home() {
               <Users className="h-10 w-10 text-primary mx-auto mb-4" />
               <h3 className="text-xl font-semibold mb-3" data-testid="text-step-3">Escalate to a Human Expert</h3>
               <p className="text-muted-foreground">
-                When judgment matters, <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ProMentra</a> connects the worker to a vetted professional mentor.
+                When judgment matters, <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary underline" data-testid="link-how-promentra">ProMentra</a> connects the worker to a vetted professional mentor.
               </p>
             </div>
           </div>
@@ -275,7 +375,7 @@ export default function Home() {
               <img 
                 src={promentraScreenshot} 
                 alt="ProMentra AI Mentor Platform Interface" 
-                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full transition-transform hover:scale-[1.01]"
+                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
                 data-testid="img-promentra-screenshot"
               />
             </a>
@@ -347,7 +447,7 @@ export default function Home() {
           </div>
           <div className="text-center">
             <p className="text-xl font-semibold text-primary">
-              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="hover:underline">ProMentra</a> was designed for this moment.
+              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline" data-testid="link-why-promentra">ProMentra</a> was designed for this moment.
             </p>
           </div>
         </div>
@@ -358,9 +458,9 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div>
-              <h2 className="text-3xl lg:text-4xl font-bold mb-6" data-testid="text-cta-headline">Be First to Access <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">ProMentra</a></h2>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-6" data-testid="text-cta-headline">Get Early Access to Our Platforms</h2>
               <p className="text-lg text-slate-300 mb-8">
-                Join the early access list to:
+                Join the Workforce Mentor early access list to:
               </p>
               <ul className="space-y-4 mb-8">
                 <li className="flex gap-3">
@@ -388,7 +488,7 @@ export default function Home() {
               </div>
             </div>
             <div className="bg-white p-8 rounded-2xl">
-              <h3 className="text-xl font-bold mb-6 text-slate-900" data-testid="text-form-title">Join the ProMentra Early Access List</h3>
+              <h3 className="text-xl font-bold mb-6 text-slate-900" data-testid="text-form-title">Join the Workforce Mentor Early Access List</h3>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 text-slate-900">
                   <FormField
@@ -491,7 +591,7 @@ export default function Home() {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>How can ProMentra help you?</FormLabel>
+                        <FormLabel>How can we help you?</FormLabel>
                         <FormControl>
                           <Textarea placeholder="Tell us about your training challenges..." {...field} data-testid="input-message" />
                         </FormControl>
@@ -527,11 +627,14 @@ export default function Home() {
       <footer className="py-8 border-t text-center text-sm text-muted-foreground">
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-6 mb-4">
-            <a href="#problem" className="hover:text-primary transition-colors">About</a>
-            <a href="#signup" className="hover:text-primary transition-colors">Contact</a>
-            <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">ProMentra.ai</a>
+            <a href="#platforms" data-testid="link-footer-platforms">Our Platforms</a>
+            <a href="#problem" data-testid="link-footer-about">About</a>
+            <a href="#signup" data-testid="link-footer-contact">Contact</a>
+            <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
+            <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prolibria">ProLibria.com</a>
           </div>
           <p>© 2026 Workforce Mentor Inc. All rights reserved.</p>
+          <p className="text-xs mt-2 text-muted-foreground/70">Agentic AI-Powered Platforms That Empower People</p>
         </div>
       </footer>
     </div>
