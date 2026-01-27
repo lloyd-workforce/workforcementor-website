@@ -253,7 +253,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">Transform Your Workforce Training</h2>
             <p className="text-lg text-muted-foreground">
-              ProMentra combines Agentic AI and human mentorship to deliver adaptive, personalized, and scalable training across industries. From construction to healthcare, empower your teams with the wisdom of experts.
+              <span className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProMentra</span> combines Agentic AI and human mentorship to deliver adaptive, personalized, and scalable training across industries. From construction to healthcare, empower your teams with the wisdom of experts.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
