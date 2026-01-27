@@ -90,7 +90,7 @@ export default function Home() {
           <div className="font-bold text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
             <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
-            <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">How It Works</a>
+            <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">Training</a>
             <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Who It's For</a>
           </div>
           <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
@@ -251,9 +251,9 @@ export default function Home() {
       <section id="how-it-works" className="py-20 lg:py-24">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">How It Works</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">Transform Your Workforce Training</h2>
             <p className="text-lg text-muted-foreground">
-              Three simple steps to transform how your team learns on the job.
+              ProMentra combines Agentic AI and human mentorship to deliver adaptive, personalized, and scalable training across industries. From construction to healthcare, empower your teams with the wisdom of experts.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
