@@ -307,7 +307,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-who-headline">Verifiable Agentic AI Research You Can Trust</h2>
             <p className="text-lg text-muted-foreground">
-              ProLibria delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
+              <span className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProLibria</span> delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
