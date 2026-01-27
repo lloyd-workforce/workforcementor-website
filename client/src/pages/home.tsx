@@ -1,3 +1,4 @@
+import { useState, useRef, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -28,6 +29,10 @@ import {
   Search,
   FileCheck,
   Layers,
+  Mic,
+  MicOff,
+  Sparkles,
+  Loader2,
 } from "lucide-react";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
@@ -81,6 +86,101 @@ export default function Home() {
     form.setValue("message", "I'm interested in investment opportunities. Please send me more information including an investor presentation.");
     document.getElementById("signup")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  // Speech-to-text state
+  const [isListening, setIsListening] = useState(false);
+  const [isImproving, setIsImproving] = useState(false);
+  const recognitionRef = useRef<any>(null);
+
+  const toggleSpeechRecognition = useCallback(() => {
+    const win = window as any;
+    if (!win.webkitSpeechRecognition && !win.SpeechRecognition) {
+      toast({
+        title: "Not Supported",
+        description: "Speech recognition is not supported in your browser.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+
+    const SpeechRecognitionClass = win.SpeechRecognition || win.webkitSpeechRecognition;
+    const recognition = new SpeechRecognitionClass();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    recognition.onresult = (event: any) => {
+      let transcript = '';
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      const currentMessage = form.getValues("message") || '';
+      form.setValue("message", currentMessage + (currentMessage ? ' ' : '') + transcript);
+    };
+
+    recognition.onerror = () => {
+      setIsListening(false);
+      toast({
+        title: "Speech Error",
+        description: "Failed to recognize speech. Please try again.",
+        variant: "destructive"
+      });
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsListening(true);
+  }, [isListening, form, toast]);
+
+  const improveWithAI = useCallback(async () => {
+    const currentMessage = form.getValues("message");
+    if (!currentMessage || currentMessage.trim().length < 10) {
+      toast({
+        title: "Not Enough Text",
+        description: "Please enter more text before improving with AI.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsImproving(true);
+    try {
+      const response = await fetch("/api/improve-text", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: currentMessage })
+      });
+      
+      if (!response.ok) {
+        throw new Error("Failed to improve text");
+      }
+      
+      const data = await response.json();
+      form.setValue("message", data.improvedText);
+      toast({
+        title: "Text Improved",
+        description: "Your message has been enhanced by AI.",
+      });
+    } catch {
+      toast({
+        title: "Error",
+        description: "Failed to improve text. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsImproving(false);
+    }
+  }, [form, toast]);
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -515,9 +615,37 @@ export default function Home() {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>How can we help you?</FormLabel>
+                        <FormLabel>Tell us more about what you are interested in</FormLabel>
+                        <div className="flex gap-2 mb-2">
+                          <Button
+                            type="button"
+                            variant={isListening ? "destructive" : "outline"}
+                            size="sm"
+                            onClick={toggleSpeechRecognition}
+                            data-testid="button-speech-to-text"
+                          >
+                            {isListening ? <MicOff className="h-4 w-4 mr-1" /> : <Mic className="h-4 w-4 mr-1" />}
+                            {isListening ? "Stop" : "Speak"}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={improveWithAI}
+                            disabled={isImproving}
+                            data-testid="button-improve-with-ai"
+                          >
+                            {isImproving ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Sparkles className="h-4 w-4 mr-1" />}
+                            Improve With AI
+                          </Button>
+                        </div>
                         <FormControl>
-                          <Textarea placeholder="Tell us about your training challenges..." {...field} data-testid="input-message" />
+                          <Textarea 
+                            placeholder="Tell us more about what you are interested in..." 
+                            className="min-h-[120px]"
+                            {...field} 
+                            data-testid="input-message" 
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

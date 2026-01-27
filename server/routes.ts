@@ -4,6 +4,12 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { sendContactNotification, sendConfirmationEmail } from "./gmail";
+import OpenAI from "openai";
+
+const openai = new OpenAI({
+  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+});
 
 export async function registerRoutes(
   httpServer: Server,
@@ -44,6 +50,37 @@ export async function registerRoutes(
         });
       }
       throw err;
+    }
+  });
+
+  // AI text improvement endpoint
+  app.post("/api/improve-text", async (req, res) => {
+    try {
+      const { text } = req.body;
+      if (!text || typeof text !== "string") {
+        return res.status(400).json({ error: "Text is required" });
+      }
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o-mini",
+        messages: [
+          {
+            role: "system",
+            content: "You are a helpful writing assistant. Improve the user's text to be more clear, professional, and well-structured. Keep the original meaning and intent. Return only the improved text without any explanations or quotes."
+          },
+          {
+            role: "user",
+            content: text
+          }
+        ],
+        max_tokens: 1024,
+      });
+
+      const improvedText = response.choices[0]?.message?.content || text;
+      res.json({ improvedText });
+    } catch (error) {
+      console.error("Error improving text:", error);
+      res.status(500).json({ error: "Failed to improve text" });
     }
   });
 
