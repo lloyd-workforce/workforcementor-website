@@ -23,7 +23,6 @@ import {
   GraduationCap,
   Briefcase,
   Award,
-  Clock,
   AlertTriangle,
   BookOpen,
   TrendingUp,
@@ -91,8 +90,6 @@ export default function Home() {
           <div className="font-bold text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
             <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
-            <a href="#problem" className="text-sm text-muted-foreground" data-testid="link-problem">The Problem</a>
-            <a href="#solution" className="text-sm text-muted-foreground" data-testid="link-solution">Solution</a>
             <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">How It Works</a>
             <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Who It's For</a>
           </div>
@@ -249,85 +246,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The Problem */}
-      <section id="problem" className="py-20 lg:py-24">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-problem-headline">Training Is Expensive. Ineffective. And Disconnected From Real Work.</h2>
-            <p className="text-lg text-muted-foreground">
-              Organizations spend billions on onboarding and upskilling—yet most learning never translates into performance. Static courses, generic AI tools, and limited access to mentors leave employees stuck when real judgment is required.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="text-center p-6">
-              <div className="mx-auto mb-4 w-14 h-14 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-                <Clock className="h-7 w-7 text-red-600 dark:text-red-400" />
-              </div>
-              <h3 className="font-semibold mb-2" data-testid="text-problem-rampup">Long Ramp-Up Times</h3>
-              <p className="text-sm text-muted-foreground">New hires take months to become productive</p>
-            </div>
-            <div className="text-center p-6">
-              <div className="mx-auto mb-4 w-14 h-14 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-                <AlertTriangle className="h-7 w-7 text-red-600 dark:text-red-400" />
-              </div>
-              <h3 className="font-semibold mb-2" data-testid="text-problem-mistakes">Repeated Mistakes</h3>
-              <p className="text-sm text-muted-foreground">Without real-time guidance, errors compound</p>
-            </div>
-            <div className="text-center p-6">
-              <div className="mx-auto mb-4 w-14 h-14 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-                <BookOpen className="h-7 w-7 text-red-600 dark:text-red-400" />
-              </div>
-              <h3 className="font-semibold mb-2" data-testid="text-problem-knowledge">Lost Institutional Knowledge</h3>
-              <p className="text-sm text-muted-foreground">Expert knowledge walks out the door with retirees</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The Solution */}
-      <section id="solution" className="py-20 lg:py-24 bg-green-100 dark:bg-green-900/30">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-solution-headline">Why Workforce Mentor Built <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary underline" data-testid="link-solution-promentra">ProMentra</a></h2>
-            <p className="text-lg text-muted-foreground">
-              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary underline" data-testid="link-solution-promentra-2">ProMentra</a> is a hybrid system that combines <strong>Agentic AI</strong> for structured, context-aware guidance with <strong>experienced human mentors</strong> for judgment, nuance, and accountability.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card className="bg-white dark:bg-slate-800">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
-                    <Brain className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2" data-testid="text-solution-ai">Agentic AI Guidance</h3>
-                    <p className="text-muted-foreground">Intelligent AI that understands your context, breaks down complex tasks, and guides you step-by-step through real work situations.</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-800">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
-                    <Users className="h-6 w-6 text-green-600 dark:text-green-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2" data-testid="text-solution-mentors">Human Expert Mentors</h3>
-                    <p className="text-muted-foreground">When judgment matters, connect instantly with vetted industry professionals who provide real accountability and nuanced advice.</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="text-center mt-10">
-            <p className="text-lg font-medium text-primary">
-              This blend delivers continuous, on-the-job learning that adapts to each role, task, and moment.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* How It Works */}
       <section id="how-it-works" className="py-20 lg:py-24">
@@ -628,7 +546,6 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-6 mb-4">
             <a href="#platforms" data-testid="link-footer-platforms">Our Platforms</a>
-            <a href="#problem" data-testid="link-footer-about">About</a>
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
             <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prolibria">ProLibria.com</a>
