@@ -91,7 +91,7 @@ export default function Home() {
           <div className="hidden lg:flex gap-6">
             <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
             <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">Training</a>
-            <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Who It's For</a>
+            <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Research</a>
           </div>
           <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
         </div>
@@ -301,11 +301,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Who It's For */}
+      {/* Research Section */}
       <section id="who" className="py-20 lg:py-24 bg-slate-100 dark:bg-slate-800">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-who-headline">Who It's For</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-who-headline">Verifiable Agentic AI Research You Can Trust</h2>
+            <p className="text-lg text-muted-foreground">
+              ProLibria delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
+            </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Card className="bg-white dark:bg-slate-900">
