@@ -267,7 +267,7 @@ export default function Home() {
                 <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
                   <div className="flex items-center gap-3 mb-2">
                     <Users className="h-8 w-8" />
-                    <h3 className="text-2xl font-bold" data-testid="text-platform-promentra">ProMentra</h3>
+                    <h3 className="text-2xl font-bold" data-testid="text-platform-promentra"><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a></h3>
                   </div>
                   <p className="text-blue-100">AI-Powered Workforce Training & Mentoring</p>
                 </div>
@@ -353,7 +353,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">Transform Your Workforce Training</h2>
             <p className="text-lg text-muted-foreground">
-              <span className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProMentra</span> combines Agentic AI and human mentorship to deliver adaptive, personalized, and scalable training across industries. From construction to healthcare, empower your teams with the wisdom of experts.
+              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProMentra</a> combines Agentic AI and human mentorship to deliver adaptive, personalized, and scalable training across industries. From construction to healthcare, empower your teams with the wisdom of experts.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -577,7 +577,7 @@ export default function Home() {
                         <div className="space-y-2 mt-2">
                           {[
                             { id: "prolibria", label: "ProLibria - Agentic AI Research" },
-                            { id: "promentra", label: "ProMentra - AI-Powered Workforce Training" },
+                            { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
                             { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (
                             <FormField
