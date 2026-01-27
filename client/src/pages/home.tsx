@@ -25,13 +25,13 @@ import {
   Award,
   AlertTriangle,
   BookOpen,
-  TrendingUp,
   Search,
   FileCheck,
   Layers,
 } from "lucide-react";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
+import prolibriaScreenshot from "@assets/image_1769544996250.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -357,33 +357,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why This Matters Now */}
+      {/* ProLibria Screenshot */}
       <section className="py-20 lg:py-24">
         <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-why-headline">Why This Matters Now</h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-10">
-            <div className="text-center p-6">
-              <TrendingUp className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="font-semibold mb-2">Training Spend Rising</h3>
-              <p className="text-sm text-muted-foreground">But effectiveness is not keeping pace</p>
-            </div>
-            <div className="text-center p-6">
-              <AlertTriangle className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="font-semibold mb-2">Skills Gaps Accelerating</h3>
-              <p className="text-sm text-muted-foreground">Across every industry</p>
-            </div>
-            <div className="text-center p-6">
-              <Users className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="font-semibold mb-2">AI Must Augment People</h3>
-              <p className="text-sm text-muted-foreground">Not replace them</p>
-            </div>
-          </div>
-          <div className="text-center">
-            <p className="text-xl font-semibold text-primary">
-              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline" data-testid="link-why-promentra">ProMentra</a> was designed for this moment.
-            </p>
+          <div className="max-w-5xl mx-auto">
+            <a 
+              href="https://prolibria.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              data-testid="link-prolibria-screenshot"
+            >
+              <img 
+                src={prolibriaScreenshot} 
+                alt="ProLibria AI Research Platform Interface" 
+                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
+                data-testid="img-prolibria-screenshot"
+              />
+            </a>
           </div>
         </div>
       </section>
