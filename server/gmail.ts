@@ -481,7 +481,7 @@ export async function sendNewsletterWelcomeEmail(data: {
                   <td align="center" style="font-size: 14px; color: #64748b; line-height: 1.6; padding-bottom: 8px;">
                     <a href="https://workforcementor.com" style="color: #0d6b4f; text-decoration: none; font-weight: 600;">workforcementor.com</a>
                     &nbsp;&nbsp;&middot;&nbsp;&nbsp;
-                    <a href="https://www.linkedin.com/company/workforce-mentor" style="color: #0d6b4f; text-decoration: none; font-weight: 600;">LinkedIn</a>
+                    <a href="https://linkedin.com/company/workforcementor" style="color: #0d6b4f; text-decoration: none; font-weight: 600;">LinkedIn</a>
                   </td>
                 </tr>
                 <tr>
