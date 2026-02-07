@@ -34,6 +34,7 @@ import {
   Sparkles,
   Loader2,
 } from "lucide-react";
+import NewsletterSegmented from "@/components/newsletter-segmented";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
 import prolibriaScreenshot from "@assets/image_1769544996250.png";
@@ -475,6 +476,13 @@ export default function Home() {
               />
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter CTA */}
+      <section className="py-20 lg:py-24 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
+        <div className="container mx-auto px-6">
+          <NewsletterSegmented />
         </div>
       </section>
 

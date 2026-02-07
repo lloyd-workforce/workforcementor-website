@@ -53,6 +53,35 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/newsletter", async (req, res) => {
+    try {
+      const { email, segments } = req.body;
+
+      if (!email || typeof email !== "string") {
+        return res.status(400).json({ message: "Email is required" });
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.trim())) {
+        return res.status(400).json({ message: "Please enter a valid email address" });
+      }
+
+      if (!Array.isArray(segments) || segments.length === 0) {
+        return res.status(400).json({ message: "Please select at least one topic" });
+      }
+
+      const subscription = await storage.createNewsletterSubscription({
+        email: email.trim(),
+        segments,
+      });
+
+      res.status(201).json(subscription);
+    } catch (err) {
+      console.error("Newsletter subscription error:", err);
+      res.status(500).json({ message: "Failed to subscribe. Please try again." });
+    }
+  });
+
   // AI text improvement endpoint
   app.post("/api/improve-text", async (req, res) => {
     try {
