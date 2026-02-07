@@ -262,7 +262,7 @@ export async function sendConfirmationEmail(data: {
     htmlContent
   ].join('\r\n');
 
-  const encodedMessage = Buffer.from(message)
+  const encodedConfirmation = Buffer.from(message)
     .toString('base64')
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
@@ -271,7 +271,64 @@ export async function sendConfirmationEmail(data: {
   await gmail.users.messages.send({
     userId: 'me',
     requestBody: {
-      raw: encodedMessage
+      raw: encodedConfirmation
+    }
+  });
+}
+
+// --- Newsletter notification ---
+
+const segmentLabels: Record<string, string> = {
+  churn: "Reducing Employee Churn",
+  training: "Cutting Training Costs",
+  lms: "Adding AI to Our LMS",
+  retention: "Capturing Expert Knowledge",
+};
+
+export async function sendNewsletterNotification(data: {
+  email: string;
+  segments: string[];
+}, clientIp: string) {
+  const gmail = await getUncachableGmailClient();
+
+  const location = await getLocationFromIp(clientIp);
+
+  const formattedSegments = data.segments
+    .map(s => segmentLabels[s] || s)
+    .join(", ");
+
+  const emailContent = `New Newsletter Subscription
+
+Email: ${data.email}
+Selected Topics: ${formattedSegments}
+
+---
+Subscriber Information:
+IP Address: ${clientIp}
+Location: ${location}
+
+This notification was sent from the Workforce Mentor website newsletter sign-up.`;
+
+  const newsletterMsg = [
+    'From: admin@workforcementor.com',
+    'To: lloyd@workforcementor.com',
+    'Subject: New Newsletter Subscriber - Workforce Mentor',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    '',
+    emailContent
+  ].join('\r\n');
+
+  const encodedNewsletter = Buffer.from(newsletterMsg)
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+
+  await gmail.users.messages.send({
+    userId: 'me',
+    requestBody: {
+      raw: encodedNewsletter
     }
   });
 }
