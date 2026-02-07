@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CheckCircle, RefreshCw, DollarSign, Puzzle, BookOpen, Loader2 } from "lucide-react";
+import { CheckCircle, RefreshCw, DollarSign, Puzzle, BookOpen, Check, Loader2 } from "lucide-react";
 
 interface Segment {
   id: string;
@@ -17,6 +17,12 @@ const SEGMENTS: Segment[] = [
   { id: "training", label: "Cutting Training Costs", icon: DollarSign, activeClass: "border-amber-500 text-amber-600 dark:text-amber-400", activeBg: "bg-amber-50 dark:bg-amber-950/30" },
   { id: "lms", label: "Adding AI to Our LMS", icon: Puzzle, activeClass: "border-indigo-500 text-indigo-600 dark:text-indigo-400", activeBg: "bg-indigo-50 dark:bg-indigo-950/30" },
   { id: "retention", label: "Capturing Expert Knowledge", icon: BookOpen, activeClass: "border-emerald-600 text-emerald-700 dark:text-emerald-400", activeBg: "bg-emerald-50 dark:bg-emerald-950/30" },
+];
+
+const BENEFITS = [
+  "Insights from retired industry pros on what actually works in on-the-job training",
+  "Actionable playbooks — not theory — delivered every Tuesday",
+  "Early access to ProMentra\u2122 pilots & partner pricing",
 ];
 
 export default function NewsletterSegmented() {
@@ -70,9 +76,9 @@ export default function NewsletterSegmented() {
       <Card className="max-w-xl mx-auto">
         <CardContent className="pt-8 pb-8 text-center">
           <CheckCircle className="h-10 w-10 text-emerald-600 mx-auto mb-3" />
-          <h3 className="text-xl font-bold mb-1" data-testid="text-newsletter-success">You're in!</h3>
+          <h3 className="text-xl font-bold mb-1 text-emerald-700 dark:text-emerald-400" data-testid="text-newsletter-success">You're in!</h3>
           <p className="text-sm text-muted-foreground" data-testid="text-newsletter-success-detail">
-            Check your inbox — your first insights are on the way.
+            Your first issue arrives Tuesday. Check your inbox.
           </p>
         </CardContent>
       </Card>
@@ -81,12 +87,37 @@ export default function NewsletterSegmented() {
 
   return (
     <Card className="max-w-xl mx-auto">
-      <CardContent className="pt-8 pb-8">
-        <h3 className="text-2xl font-bold mb-1" data-testid="text-newsletter-heading">
-          Which challenge keeps you up at night?
+      <CardContent className="pt-10 pb-9 px-8 sm:px-10">
+        <span
+          className="inline-block text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full mb-4"
+          data-testid="badge-newsletter-eyebrow"
+        >
+          Free Weekly Newsletter
+        </span>
+
+        <h3 className="text-2xl font-bold mb-2 leading-tight" data-testid="text-newsletter-heading">
+          The training insights your competitors aren't reading yet.
         </h3>
-        <p className="text-sm text-muted-foreground mb-6">
-          Pick yours — we'll send only what helps.
+        <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+          Every Tuesday, get one email with the strategies workforce leaders are
+          using to solve the skilled-labor shortage with AI.
+        </p>
+
+        <ul className="flex flex-col gap-3 mb-6">
+          {BENEFITS.map((b, i) => (
+            <li key={i} className="flex items-start gap-3 text-sm text-foreground/80 dark:text-foreground/70 leading-relaxed" data-testid={`text-benefit-${i}`}>
+              <span className="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mt-0.5">
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+
+        <hr className="border-border mb-6" />
+
+        <p className="text-sm font-semibold text-muted-foreground mb-3" data-testid="text-segment-label">
+          Tailor my insights to:
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
@@ -154,6 +185,10 @@ export default function NewsletterSegmented() {
             {errorMsg}
           </p>
         )}
+
+        <p className="text-xs text-muted-foreground mt-3 text-center" data-testid="text-newsletter-privacy">
+          One email per week. No spam. Unsubscribe in one click.
+        </p>
       </CardContent>
     </Card>
   );
