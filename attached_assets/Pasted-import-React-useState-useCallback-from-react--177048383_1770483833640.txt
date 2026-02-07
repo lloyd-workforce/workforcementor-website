@@ -1,0 +1,300 @@
+import React, { useState, useCallback } from "react";
+
+/* ──────────────────────────────────────────────────────────────
+ *  NewsletterSegmented — "Which challenge keeps you up at night?"
+ *  Drop-in TypeScript component for workforcementor.com
+ *  
+ *  Props:
+ *    onSubscribe  – fires with { email, segments[] } on submit
+ *    className    – optional wrapper class for layout control
+ * ────────────────────────────────────────────────────────────── */
+
+// ── Types ──────────────────────────────────────────────────────
+
+interface Segment {
+  id: string;
+  label: string;
+  icon: string;
+  accentColor: string;
+}
+
+interface SubscribePayload {
+  email: string;
+  segments: string[];
+}
+
+interface NewsletterSegmentedProps {
+  onSubscribe?: (payload: SubscribePayload) => void | Promise<void>;
+  className?: string;
+}
+
+// ── Segment Data ───────────────────────────────────────────────
+
+const SEGMENTS: Segment[] = [
+  { id: "churn",     label: "Reducing Employee Churn",   icon: "🔄", accentColor: "#ef4444" },
+  { id: "training",  label: "Cutting Training Costs",    icon: "💰", accentColor: "#f59e0b" },
+  { id: "lms",       label: "Adding AI to Our LMS",      icon: "🧩", accentColor: "#6366f1" },
+  { id: "retention", label: "Capturing Expert Knowledge", icon: "🧠", accentColor: "#0d6b4f" },
+];
+
+// ── Styles (CSS-in-JS object map) ──────────────────────────────
+
+const styles = {
+  wrapper: {
+    background: "#fff",
+    borderRadius: "16px",
+    padding: "36px 32px",
+    border: "1px solid #e2e8f0",
+    boxShadow: "0 4px 16px rgba(0,0,0,0.06)",
+    fontFamily: "'DM Sans', sans-serif",
+    maxWidth: "560px",
+  } as React.CSSProperties,
+
+  heading: {
+    color: "#0f172a",
+    fontSize: "24px",
+    fontWeight: 700,
+    margin: "0 0 4px",
+    fontFamily: "'Instrument Serif', Georgia, serif",
+    lineHeight: 1.25,
+  } as React.CSSProperties,
+
+  subtext: {
+    color: "#64748b",
+    fontSize: "14px",
+    margin: "0 0 22px",
+    lineHeight: 1.5,
+  } as React.CSSProperties,
+
+  segmentGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "10px",
+    marginBottom: "22px",
+  } as React.CSSProperties,
+
+  formRow: {
+    display: "flex",
+    gap: "10px",
+    flexWrap: "wrap" as const,
+  } as React.CSSProperties,
+
+  inputWrapper: {
+    flex: "1 1 200px",
+  } as React.CSSProperties,
+
+  emailInput: {
+    padding: "14px 18px",
+    fontSize: "15px",
+    border: "1px solid #d1d5db",
+    borderRadius: "8px",
+    background: "#fff",
+    color: "#1a1a2e",
+    outline: "none",
+    width: "100%",
+    fontFamily: "'DM Sans', sans-serif",
+    letterSpacing: "0.01em",
+    boxSizing: "border-box" as const,
+  } as React.CSSProperties,
+
+  successMessage: {
+    textAlign: "center" as const,
+    padding: "24px 0",
+  },
+
+  successIcon: {
+    fontSize: "32px",
+    marginBottom: "8px",
+  },
+
+  successHeading: {
+    color: "#0d6b4f",
+    fontSize: "18px",
+    fontWeight: 700,
+    margin: "0 0 4px",
+  } as React.CSSProperties,
+
+  successSubtext: {
+    color: "#64748b",
+    fontSize: "14px",
+    margin: 0,
+  } as React.CSSProperties,
+
+  errorText: {
+    color: "#ef4444",
+    fontSize: "12px",
+    margin: "8px 0 0",
+  } as React.CSSProperties,
+} as const;
+
+// ── Helpers ────────────────────────────────────────────────────
+
+function getSegmentStyle(active: boolean, accentColor: string): React.CSSProperties {
+  return {
+    padding: "16px 14px",
+    borderRadius: "10px",
+    border: active ? `2px solid ${accentColor}` : "2px solid #e2e8f0",
+    background: active ? `${accentColor}0D` : "#fafafa",
+    cursor: "pointer",
+    fontSize: "13px",
+    fontWeight: active ? 700 : 500,
+    color: active ? accentColor : "#475569",
+    fontFamily: "'DM Sans', sans-serif",
+    transition: "all 0.15s ease",
+    textAlign: "left",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+  };
+}
+
+function getCtaStyle(enabled: boolean, hovered: boolean): React.CSSProperties {
+  return {
+    padding: "14px 24px",
+    background: enabled
+      ? hovered ? "#0b4d3a" : "#0d6b4f"
+      : "#94a3b8",
+    color: "#fff",
+    border: "none",
+    borderRadius: "8px",
+    fontSize: "15px",
+    fontWeight: 700,
+    cursor: enabled ? "pointer" : "default",
+    fontFamily: "'DM Sans', sans-serif",
+    whiteSpace: "nowrap",
+    transition: "all 0.2s ease",
+    transform: hovered && enabled ? "translateY(-1px)" : "none",
+    boxShadow: hovered && enabled ? "0 8px 20px rgba(13,107,79,0.3)" : "none",
+  };
+}
+
+// ── Component ──────────────────────────────────────────────────
+
+const NewsletterSegmented: React.FC<NewsletterSegmentedProps> = ({
+  onSubscribe,
+  className,
+}) => {
+  const [selected, setSelected] = useState<string[]>([]);
+  const [email, setEmail] = useState<string>("");
+  const [ctaHover, setCtaHover] = useState<boolean>(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+
+  const canSubmit = selected.length > 0 && email.trim().length > 0 && status !== "submitting";
+
+  const toggleSegment = useCallback((id: string) => {
+    setSelected((prev) =>
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
+    );
+  }, []);
+
+  const handleSubmit = useCallback(async () => {
+    if (!canSubmit) return;
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setErrorMsg("Please enter a valid email address.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("submitting");
+    setErrorMsg("");
+
+    try {
+      if (onSubscribe) {
+        await onSubscribe({ email: email.trim(), segments: selected });
+      }
+      setStatus("success");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setStatus("error");
+    }
+  }, [canSubmit, email, selected, onSubscribe]);
+
+  // ── Success State ──
+  if (status === "success") {
+    return (
+      <div style={styles.wrapper} className={className}>
+        <div style={styles.successMessage}>
+          <div style={styles.successIcon}>✅</div>
+          <h3 style={styles.successHeading}>You're in!</h3>
+          <p style={styles.successSubtext}>
+            Check your inbox — your first insights are on the way.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Default State ──
+  return (
+    <div style={styles.wrapper} className={className}>
+      <h3 style={styles.heading}>Which challenge keeps you up at night?</h3>
+      <p style={styles.subtext}>Pick yours — we'll send only what helps.</p>
+
+      {/* Segment Buttons */}
+      <div style={styles.segmentGrid}>
+        {SEGMENTS.map((seg) => {
+          const active = selected.includes(seg.id);
+          return (
+            <button
+              key={seg.id}
+              type="button"
+              onClick={() => toggleSegment(seg.id)}
+              style={getSegmentStyle(active, seg.accentColor)}
+              aria-pressed={active}
+              aria-label={`${seg.label}${active ? " (selected)" : ""}`}
+            >
+              <span style={{ fontSize: "18px" }} aria-hidden="true">
+                {seg.icon}
+              </span>
+              {seg.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Email + CTA */}
+      <div style={styles.formRow}>
+        <div style={styles.inputWrapper}>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status === "error") setStatus("idle");
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSubmit();
+            }}
+            placeholder="name@company.com"
+            aria-label="Email address"
+            style={styles.emailInput}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={handleSubmit}
+          onMouseEnter={() => setCtaHover(true)}
+          onMouseLeave={() => setCtaHover(false)}
+          disabled={!canSubmit}
+          style={getCtaStyle(canSubmit, ctaHover)}
+          aria-label="Subscribe to newsletter"
+        >
+          {status === "submitting" ? "Sending…" : "Send My Insights"}
+        </button>
+      </div>
+
+      {/* Error Message */}
+      {status === "error" && errorMsg && (
+        <p style={styles.errorText} role="alert">
+          {errorMsg}
+        </p>
+      )}
+    </div>
+  );
+};
+
+export default NewsletterSegmented;
