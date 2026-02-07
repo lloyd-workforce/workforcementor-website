@@ -3,7 +3,7 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification } from "./gmail";
+import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification, sendNewsletterWelcomeEmail } from "./gmail";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
@@ -79,6 +79,10 @@ export async function registerRoutes(
 
       sendNewsletterNotification({ email: email.trim(), segments }, clientIp).catch((err) => {
         console.error("Failed to send newsletter notification email:", err);
+      });
+
+      sendNewsletterWelcomeEmail({ email: email.trim() }).catch((err) => {
+        console.error("Failed to send newsletter welcome email:", err);
       });
 
       res.status(201).json(subscription);

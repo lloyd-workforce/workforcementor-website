@@ -332,3 +332,206 @@ This notification was sent from the Workforce Mentor website newsletter sign-up.
     }
   });
 }
+
+export async function sendNewsletterWelcomeEmail(data: {
+  email: string;
+}) {
+  const gmail = await getUncachableGmailClient();
+
+  const htmlContent = `<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Welcome to Workforce Mentor</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #f1f5f9; }
+    @media screen and (max-width: 600px) {
+      .email-container { width: 100% !important; }
+      .fluid { max-width: 100% !important; height: auto !important; }
+      .stack-column { display: block !important; width: 100% !important; }
+      .mobile-padding { padding-left: 24px !important; padding-right: 24px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <div style="display: none; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #f1f5f9;">
+    You're in — here's what to expect every Tuesday from Workforce Mentor.
+  </div>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f1f5f9;">
+    <tr>
+      <td align="center" style="padding: 40px 16px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="560" class="email-container" style="max-width: 560px; width: 100%;">
+          <tr>
+            <td align="center" style="padding: 0 0 32px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="font-size: 18px; font-weight: 700; color: #0f172a; letter-spacing: -0.01em; font-family: Georgia, 'Times New Roman', serif;">
+                    Workforce Mentor
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06);">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="height: 4px; background: linear-gradient(90deg, #0d6b4f, #10b981); font-size: 0; line-height: 0;">&nbsp;</td>
+                </tr>
+              </table>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td class="mobile-padding" style="padding: 40px 44px 36px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="font-size: 28px; font-weight: 700; color: #0f172a; line-height: 1.2; font-family: Georgia, 'Times New Roman', serif; padding-bottom: 8px;">
+                          You're in. Welcome aboard.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="font-size: 16px; color: #475569; line-height: 1.6; padding-bottom: 28px;">
+                          Thanks for subscribing to the Workforce Mentor newsletter. Every Tuesday, you'll get one focused email &mdash; no fluff, no filler &mdash; with insights you can actually use.
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0d6b4f; padding-bottom: 14px;">
+                          Here's what to expect
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="padding-bottom: 14px;">
+                      <tr>
+                        <td width="32" valign="top" style="padding-top: 2px;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td style="width: 24px; height: 24px; background-color: #ecfdf5; border-radius: 50%; text-align: center; font-size: 13px; color: #0d6b4f; font-weight: 700; line-height: 24px;">&#10003;</td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td style="font-size: 15px; color: #334155; line-height: 1.5; padding-left: 10px;">
+                          <strong style="color: #0f172a;">Expert voices.</strong> Insights from retired industry pros on what actually works in on-the-job training.
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="padding-bottom: 14px;">
+                      <tr>
+                        <td width="32" valign="top" style="padding-top: 2px;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td style="width: 24px; height: 24px; background-color: #ecfdf5; border-radius: 50%; text-align: center; font-size: 13px; color: #0d6b4f; font-weight: 700; line-height: 24px;">&#10003;</td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td style="font-size: 15px; color: #334155; line-height: 1.5; padding-left: 10px;">
+                          <strong style="color: #0f172a;">Actionable playbooks.</strong> Not theory &mdash; real frameworks you can put to work this week.
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="padding-bottom: 28px;">
+                      <tr>
+                        <td width="32" valign="top" style="padding-top: 2px;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td style="width: 24px; height: 24px; background-color: #ecfdf5; border-radius: 50%; text-align: center; font-size: 13px; color: #0d6b4f; font-weight: 700; line-height: 24px;">&#10003;</td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td style="font-size: 15px; color: #334155; line-height: 1.5; padding-left: 10px;">
+                          <strong style="color: #0f172a;">Early access.</strong> Be first in line for ProMentra&#8482; pilots and partner pricing.
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="height: 1px; background-color: #e2e8f0; font-size: 0; line-height: 0;">&nbsp;</td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="padding-top: 28px; font-size: 15px; color: #475569; line-height: 1.6;">
+                          Your first issue lands <strong style="color: #0f172a;">this coming Tuesday</strong>. We're glad you're here.
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 32px 0 0;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td align="center" style="font-size: 14px; color: #64748b; line-height: 1.6; padding-bottom: 8px;">
+                    <a href="https://workforcementor.com" style="color: #0d6b4f; text-decoration: none; font-weight: 600;">workforcementor.com</a>
+                    &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                    <a href="https://www.linkedin.com/company/workforce-mentor" style="color: #0d6b4f; text-decoration: none; font-weight: 600;">LinkedIn</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="font-size: 12px; color: #94a3b8; line-height: 1.6; padding-bottom: 6px;">
+                    Workforce Mentor Inc.<br />
+                    Bellevue, WA
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="font-size: 12px; color: #94a3b8; line-height: 1.6; padding-bottom: 16px;">
+                    You're receiving this because you subscribed at workforcementor.com.
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-bottom: 40px;">
+                    <a href="https://workforcementor.com" style="display: inline-block; padding: 8px 20px; font-size: 12px; color: #94a3b8; text-decoration: underline; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                      Unsubscribe from this newsletter
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  const welcomeMsg = [
+    'From: admin@workforcementor.com',
+    `To: ${data.email}`,
+    'Subject: =?UTF-8?B?' + Buffer.from("You're in. Welcome aboard \u2014 Workforce Mentor").toString('base64') + '?=',
+    'MIME-Version: 1.0',
+    'Content-Type: text/html; charset=utf-8',
+    '',
+    htmlContent
+  ].join('\r\n');
+
+  const encodedWelcome = Buffer.from(welcomeMsg)
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+
+  await gmail.users.messages.send({
+    userId: 'me',
+    requestBody: {
+      raw: encodedWelcome
+    }
+  });
+}
