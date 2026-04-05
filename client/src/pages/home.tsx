@@ -195,7 +195,10 @@ export default function Home() {
             <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Research</a>
             <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
           </div>
-          <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
+          <div className="flex items-center gap-3">
+            <a href="/about" className="lg:hidden text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about-mobile">About</a>
+            <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
+          </div>
         </div>
       </nav>
 
