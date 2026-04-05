@@ -193,6 +193,7 @@ export default function Home() {
             <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
             <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">Training</a>
             <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">Research</a>
+            <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
           </div>
           <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
         </div>

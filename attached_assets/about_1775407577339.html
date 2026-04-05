@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Workforce Mentor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1729;
+    --navy-light: #162040;
+    --blue: #3b82f6;
+    --blue-hover: #2563eb;
+    --white: #ffffff;
+    --gray-100: #f1f5f9;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --text-body: #c5cdd8;
+    --section-border: rgba(59, 130, 246, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4vw;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    opacity: 1;
+  }
+  .nav-cta {
+    border: 1.5px solid var(--navy);
+    border-radius: 6px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--navy) !important;
+    opacity: 1 !important;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover {
+    background: var(--navy);
+    color: var(--white) !important;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 4vw 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--blue); }
+  .hero p {
+    font-size: 1.1rem;
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--gray-400);
+  }
+
+  /* CONTENT SECTIONS */
+  .content-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 4vw 5rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--section-border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+
+  .section h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .section p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  .conviction {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    background: var(--navy-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05rem;
+    color: var(--gray-300);
+    line-height: 1.75;
+  }
+
+  /* EXPERTISE GRID */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .expertise-card {
+    background: var(--navy-light);
+    border: 1px solid var(--section-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+  .expertise-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .expertise-card p {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+
+
+  /* VISION CTA */
+  .vision-cta {
+    text-align: center;
+    padding: 4rem 4vw;
+    background: var(--navy-light);
+    border-top: 1px solid var(--section-border);
+  }
+  .vision-cta h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.35;
+  }
+  .vision-cta p {
+    color: var(--gray-400);
+    max-width: 550px;
+    margin: 0 auto 2rem;
+    font-size: 1rem;
+  }
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cta-button:hover { background: var(--blue-hover); }
+  .cta-button svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+  }
+  .cta-button:hover svg { transform: translateX(3px); }
+
+  /* FOOTER */
+  footer {
+    padding: 1.5rem 4vw;
+    border-top: 1px solid var(--section-border);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray-500);
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 3.5rem 5vw 2.5rem; }
+    .content-wrap { padding: 0 5vw 3rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 1rem; }
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-brand">Workforce Mentor</a>
+  <ul class="nav-links">
+    <li><a href="#">Our Platforms</a></li>
+    <li><a href="#">Training</a></li>
+    <li><a href="#">Research</a></li>
+    <li><a href="#" class="active">About</a></li>
+    <li><a href="#" class="nav-cta">Join Waitlist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">About</div>
+  <h1>Building AI That Enables <span>Our Workforce</span></h1>
+  <p>Workforce Mentor builds intelligent platforms that combine agentic AI with human expertise — delivering training, research, and professional development that actually works.</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="content-wrap">
+
+  <!-- THE PROBLEM -->
+  <div class="section">
+    <div class="section-label">The Problem</div>
+    <h2>Decades of Expertise, Walking Out the Door</h2>
+    <p>Across construction, aerospace, manufacturing, and healthcare, Baby Boomers are retiring at an accelerating pace. They're taking with them decades of undocumented, hard-won knowledge — the kind that doesn't live in manuals or training videos. It lives in judgment, pattern recognition, and experience that only comes from years on the job.</p>
+    <p>Workforce Mentor exists to capture and transfer that expertise at scale, before it's gone for good.</p>
+  </div>
+
+  <!-- THE PLATFORMS -->
+  <div class="section">
+    <div class="section-label">The Platforms</div>
+    <h2>Two Products, One Conviction</h2>
+    <p><strong style="color: var(--white);">ProMentra.ai</strong> combines agentic AI with human mentorship to deliver training that adapts in real time — escalating to a live mentor when confidence drops, not just when a quiz score falls short. It pairs retired industry professionals, real subject matter experts, with patent-pending hybrid AI to deliver adaptive, on-the-job mentorship at scale.</p>
+    <p><strong style="color: var(--white);">ProLibria.com</strong> is a citation-verified AI research engine where every claim is traceable to its source. With MCP integration, it connects directly to the tools and data sources teams already use, embedding verified research into existing workflows rather than creating another silo.</p>
+
+    <div class="conviction">
+      Together, these products reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. ProLibria keeps verifiable sources in the loop. Both keep humans in charge of the judgment that matters.
+    </div>
+  </div>
+
+  <!-- FOUNDER -->
+  <div class="section">
+    <div class="section-label">Founder & Software Steward</div>
+    <h2>Lloyd Spencer</h2>
+    <p>Lloyd has been shipping software for over 40 years — starting with OS and kernel work at HP, then building networking protocols at Touch Communications, leading product management at Sun Microsystems and Newbridge Networks, and delivering billing and provisioning systems at Microsoft. Along the way, he founded CoroWare to deliver affordable mobile robotics for university projects, served on the boards of major public companies, and picked up the kind of M&amp;A and growth strategy experience that now shapes how Workforce Mentor thinks about acquiring complementary technologies.</p>
+    <p>He calls himself "Software Steward" rather than CEO. It's a deliberate choice — Lloyd believes a founder's job is to serve the technology and the people who depend on it, not the other way around.</p>
+  </div>
+
+  <!-- EXPERTISE -->
+  <div class="section">
+    <div class="section-label">Expertise Areas</div>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <h3>Enterprise AI</h3>
+        <p>AI that enables people, not replaces them</p>
+      </div>
+      <div class="expertise-card">
+        <h3>Agentic Architecture</h3>
+        <p>Human-in-the-loop design and agentic RAG systems</p>
+      </div>
+      <div class="expertise-card">
+        <h3>Growth Strategy</h3>
+        <p>Technology entrepreneurship, M&amp;A, and scaling ventures</p>
+      </div>
+      <div class="expertise-card">
+        <h3>Workforce Development</h3>
+        <p>AI and mentorship at the intersection of training and retention</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- VISION CTA -->
+<section class="vision-cta">
+  <h2>The vision is bigger than two products.</h2>
+  <p>Workforce Mentor is building the infrastructure to acquire and develop complementary technologies — each guided by one test: does it make the human in the loop more skilled, more informed, or more effective?</p>
+  <a href="#" class="cta-button">
+    Get Early Access
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 Workforce Mentor Inc. All rights reserved.
+</footer>
+
+</body>
+</html>
