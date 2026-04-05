@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, Brain, Network, TrendingUp, Users } from "lucide-react";
+import businessCard from "@assets/Workforce_Mentor_Business_Card_-_Lloyd_Spencer_1775407808236.png";
 
 export default function About() {
   return (
@@ -79,9 +80,15 @@ export default function About() {
           <p className="mb-4">
             Lloyd has been shipping software for over 40 years — starting with OS and kernel work at HP, then building networking protocols at Touch Communications, leading product management at Sun Microsystems and Newbridge Networks, and delivering billing and provisioning systems at Microsoft. Along the way, he founded CoroWare to deliver affordable mobile robotics for university projects, served on the boards of major public companies, and picked up the kind of M&amp;A and growth strategy experience that usually only comes from decades of hard lessons.
           </p>
-          <p>
+          <p className="mb-8">
             He calls himself "Software Steward" rather than CEO. It's a deliberate choice — Lloyd believes a founder's job is to serve the technology and the people who depend on it, not the other way around.
           </p>
+          <img
+            src={businessCard}
+            alt="Lloyd Spencer — Founder and Software Steward, Workforce Mentor business card"
+            className="w-full max-w-lg rounded-xl shadow-lg"
+            data-testid="img-founder-business-card"
+          />
         </div>
 
         {/* Expertise Grid */}
