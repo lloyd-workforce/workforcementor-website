@@ -52,7 +52,7 @@ export default function Privacy() {
 
         <Section number="1" title="Introduction">
           <p>This Privacy Policy describes how <strong className="text-white">Workforce Mentor Inc.</strong> ("we," "us," or "our") collects, uses, discloses, and protects information when you use the Workforce Mentor mobile application (the "App") available on Google Play and the Apple App Store.</p>
-          <p>By creating an account or using the App, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use the App. Questions can be directed to <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a>.</p>
+          <p>By creating an account or using the App, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use the App. Questions can be directed to <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>.</p>
         </Section>
 
         <Section number="2" title="Eligibility">
@@ -146,11 +146,11 @@ export default function Privacy() {
 
         <Section number="10" title="Security">
           <p>We use reasonable administrative, technical, and physical safeguards designed to protect your information, including encryption in transit (HTTPS/TLS), encryption at rest for account credentials and conversation content, access controls, and monitoring. Passwords are stored using industry-standard one-way hashing. No method of transmission or storage is 100% secure, and we cannot guarantee absolute security.</p>
-          <p>If we become aware of a security breach that compromises your personal information, we will notify you and the appropriate authorities as required by law. You can report a suspected security issue to <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a>.</p>
+          <p>If we become aware of a security breach that compromises your personal information, we will notify you and the appropriate authorities as required by law. You can report a suspected security issue to <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>.</p>
         </Section>
 
         <Section number="11" title="International Data Transfers">
-          <p>We and our service providers may process information in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses (and the UK International Data Transfer Addendum) for transfers out of the EEA/UK. For a copy of the safeguards in place, contact us at <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a>.</p>
+          <p>We and our service providers may process information in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses (and the UK International Data Transfer Addendum) for transfers out of the EEA/UK. For a copy of the safeguards in place, contact us at <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>.</p>
         </Section>
 
         <Section number="12" title="Your Rights and Choices">
@@ -166,11 +166,11 @@ export default function Privacy() {
           </ul>
           <p className="mt-4">California residents have additional rights under the California Consumer Privacy Act (CCPA/CPRA), including the rights to know, delete, correct, and opt out of the sale or sharing of personal information. We do not sell personal information as defined by the CCPA, and we do not share personal information for cross-context behavioral advertising.</p>
           <p>Residents of other U.S. states with comprehensive privacy laws (including Virginia, Colorado, Connecticut, Utah, Texas, and others as they take effect) have similar rights under their respective state laws.</p>
-          <p>To exercise any of these rights, use the in-app account controls where available, or contact us at <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a>. We will respond within the time period required by applicable law and may need to verify your identity before fulfilling certain requests.</p>
+          <p>To exercise any of these rights, use the in-app account controls where available, or contact us at <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>. We will respond within the time period required by applicable law and may need to verify your identity before fulfilling certain requests.</p>
         </Section>
 
         <Section number="13" title="Account Deletion">
-          <p>You can delete your account at any time from within the App under <strong className="text-white">Settings › Account › Delete Account</strong>, or by emailing <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a>. Account deletion removes your profile and conversation history from our production systems within 30 days. Residual copies may remain in encrypted backups until those backups are rotated. We may retain a minimal record of the deletion request for legal compliance.</p>
+          <p>You can delete your account at any time from within the App under <strong className="text-white">Settings › Account › Delete Account</strong>, or by emailing <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>. Account deletion removes your profile and conversation history from our production systems within 30 days. Residual copies may remain in encrypted backups until those backups are rotated. We may retain a minimal record of the deletion request for legal compliance.</p>
         </Section>
 
         <Section number="14" title="Changes to This Privacy Policy">
@@ -181,7 +181,7 @@ export default function Privacy() {
           <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at:</p>
           <div className="mt-4 bg-slate-800 border border-blue-500/15 rounded-xl p-6 text-sm space-y-2">
             <p><span className="text-slate-500 w-32 inline-block">Company:</span> <span className="text-white">Workforce Mentor Inc.</span></p>
-            <p><span className="text-slate-500 w-32 inline-block">Privacy contact:</span> <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a></p>
+            <p><span className="text-slate-500 w-32 inline-block">Privacy contact:</span> <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a></p>
             <p><span className="text-slate-500 w-32 inline-block">Website:</span> <a href="https://www.workforcementor.com" className="text-blue-400 hover:text-blue-300">www.workforcementor.com</a></p>
             <p><span className="text-slate-500 w-32 inline-block">Mailing address:</span> <span className="text-white">13110 NE 177th Pl UNIT B101 #145, Woodinville, WA 98072</span></p>
           </div>
