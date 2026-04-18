@@ -183,7 +183,7 @@ export default function Privacy() {
             <p><span className="text-slate-500 w-32 inline-block">Company:</span> <span className="text-white">Workforce Mentor Inc.</span></p>
             <p><span className="text-slate-500 w-32 inline-block">Privacy contact:</span> <a href="mailto:lloyd@workforcementor.com" className="text-blue-400 hover:text-blue-300">lloyd@workforcementor.com</a></p>
             <p><span className="text-slate-500 w-32 inline-block">Website:</span> <a href="https://www.workforcementor.com" className="text-blue-400 hover:text-blue-300">www.workforcementor.com</a></p>
-            <p><span className="text-slate-500 w-32 inline-block">Mailing address:</span> <span className="text-white">[INSERT POSTAL ADDRESS]</span></p>
+            <p><span className="text-slate-500 w-32 inline-block">Mailing address:</span> <span className="text-white">13110 NE 177th Pl UNIT B101 #145, Woodinville, WA 98072</span></p>
           </div>
         </Section>
 
