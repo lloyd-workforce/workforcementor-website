@@ -698,6 +698,7 @@ export default function Home() {
           </div>
           <p>© 2026 Workforce Mentor Inc. All rights reserved.</p>
           <p className="text-xs mt-2 text-muted-foreground/70">Agentic AI-Powered Platforms That Empower People</p>
+          <p className="text-xs mt-2"><a href="/privacy" className="text-muted-foreground/70 hover:text-foreground transition-colors" data-testid="link-footer-privacy">Privacy Policy</a></p>
         </div>
       </footer>
     </div>

@@ -148,7 +148,8 @@ export default function About() {
 
       {/* Footer */}
       <footer className="border-t border-blue-500/15 text-center py-6 text-xs text-slate-500">
-        &copy; 2026 Workforce Mentor Inc. All rights reserved.
+        &copy; 2026 Workforce Mentor Inc. All rights reserved.&nbsp;&nbsp;&middot;&nbsp;&nbsp;
+        <a href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</a>
       </footer>
 
     </div>
