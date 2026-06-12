@@ -396,7 +396,7 @@ export default function Home() {
                       data-testid="link-prosummary"
                       className="flex items-center justify-center gap-3 p-2.5"
                     >
-                      <img src={googlePlayLogo} alt="Google Play" className="h-7 object-contain" />
+                      <img src={googlePlayLogo} alt="Google Play" className="object-contain" style={{ height: '1.925rem' }} />
                     </a>
                   </div>
                 </div>
