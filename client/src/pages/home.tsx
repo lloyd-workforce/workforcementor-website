@@ -363,7 +363,7 @@ export default function Home() {
                 </div>
                 <div className="p-6">
                   <p className="text-muted-foreground mb-5">
-                    Summarize anything instantly — URLs, documents, images, and text
+                    Summarize any article instantly — URLs, documents, images, and text
                   </p>
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start gap-3">
