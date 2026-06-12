@@ -262,10 +262,10 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Our Platforms</h2>
             <p className="text-lg text-muted-foreground">
-              Two powerful AI applications designed to empower professionals, learners, and organizations.
+              Three powerful AI applications designed to empower professionals, learners, and organizations.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* ProMentra Card */}
             <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
               <CardContent className="p-0">
@@ -294,9 +294,9 @@ export default function Home() {
                       <span className="text-sm">Real-time support while working</span>
                     </li>
                   </ul>
-                  <a 
-                    href="https://promentra.ai" 
-                    target="_blank" 
+                  <a
+                    href="https://promentra.ai"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-blue-600 font-medium"
                     data-testid="link-promentra"
@@ -335,14 +335,55 @@ export default function Home() {
                       <span className="text-sm">Native agent integration (Claude, GPT, MCP)</span>
                     </li>
                   </ul>
-                  <a 
-                    href="https://prolibria.com" 
-                    target="_blank" 
+                  <a
+                    href="https://prolibria.com"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-cyan-600 font-medium"
                     data-testid="link-prolibria"
                   >
                     Visit prolibria.com <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* ProSummary Card */}
+            <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Sparkles className="h-8 w-8" />
+                    <h3 className="text-2xl font-bold" data-testid="text-platform-prosummary">ProSummary</h3>
+                  </div>
+                  <p className="text-green-100">AI Article & Content Summarizer</p>
+                </div>
+                <div className="p-6">
+                  <p className="text-muted-foreground mb-6">
+                    Summarize anything instantly — URLs, documents, images, and text — powered by AI on Android.
+                  </p>
+                  <ul className="space-y-3 mb-6">
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Paste any URL for an instant summary</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Summarizes PDFs, Word files, and images</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Available free on Google Play</span>
+                    </li>
+                  </ul>
+                  <a
+                    href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-green-600 font-medium"
+                    data-testid="link-prosummary"
+                  >
+                    Get it on Google Play <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
               </CardContent>
@@ -590,6 +631,7 @@ export default function Home() {
                           {[
                             { id: "prolibria", label: <><a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a> - Agentic AI Research</> },
                             { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
+                            { id: "prosummary", label: "ProSummary - AI Article Summarizer (Android)" },
                             { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (
                             <FormField
@@ -695,6 +737,7 @@ export default function Home() {
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
             <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prolibria">ProLibria.com</a>
+            <a href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prosummary">ProSummary</a>
           </div>
           <p>© 2026 Workforce Mentor Inc. All rights reserved.</p>
           <p className="text-xs mt-2 text-muted-foreground/70">Agentic AI-Powered Platforms That Empower People</p>

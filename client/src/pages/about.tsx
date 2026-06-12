@@ -61,15 +61,18 @@ export default function About() {
         {/* The Platforms */}
         <div className="py-12 border-b border-blue-500/15" data-testid="section-about-platforms">
           <p className="text-xs font-bold tracking-widest uppercase text-blue-500 mb-4">The Platforms</p>
-          <h2 className="font-bold text-2xl text-white mb-5 leading-snug">Two Products, One Conviction</h2>
+          <h2 className="font-bold text-2xl text-white mb-5 leading-snug">Three Products, One Conviction</h2>
           <p className="mb-4">
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-blue-400 transition-colors">ProMentra.ai</a> combines agentic AI with human mentorship to deliver training that adapts in real time — escalating to a live mentor when confidence drops, not just when a quiz score falls short. It pairs retired industry professionals, real subject matter experts, with patent-pending hybrid AI to deliver adaptive, on-the-job mentorship at scale.
           </p>
-          <p className="mb-6">
+          <p className="mb-4">
             <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-blue-400 transition-colors">ProLibria.com</a> is a citation-verified AI research engine where every claim is traceable to its source. With MCP integration, it connects directly to the tools and data sources teams already use, embedding verified research into existing workflows rather than creating another silo.
           </p>
+          <p className="mb-6">
+            <span className="font-semibold text-white">ProSummary</span> is a free Android app that summarizes anything instantly — paste a URL, upload a document, share an image, or drop in raw text and get a clean, structured digest in seconds. Available on Google Play.
+          </p>
           <blockquote className="bg-slate-800 border-l-[3px] border-blue-500 rounded-r-lg px-8 py-6 text-slate-300 text-base leading-relaxed" data-testid="text-about-conviction">
-            Together, these products reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. ProLibria keeps verifiable sources in the loop. Both keep humans in charge of the judgment that matters.
+            Together, these products reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. ProLibria keeps verifiable sources in the loop. ProSummary puts distilled knowledge at your fingertips. All three keep humans in charge of the judgment that matters.
           </blockquote>
         </div>
 
