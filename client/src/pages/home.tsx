@@ -38,6 +38,7 @@ import NewsletterSegmented from "@/components/newsletter-segmented";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
 import prolibriaScreenshot from "@assets/image_1769544996250.png";
+import proSummaryLogo from "@assets/prosummarylogo_1781281087079.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -353,7 +354,7 @@ export default function Home() {
               <CardContent className="p-0">
                 <div className="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
                   <div className="flex items-center gap-3 mb-2">
-                    <Sparkles className="h-8 w-8" />
+                    <img src={proSummaryLogo} alt="ProSummary logo" className="h-10 w-10 rounded-lg" />
                     <h3 className="text-2xl font-bold" data-testid="text-platform-prosummary">ProSummary</h3>
                   </div>
                   <p className="text-green-100">AI Article & Content Summarizer</p>
