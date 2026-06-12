@@ -357,12 +357,16 @@ export default function Home() {
                     <img src={proSummaryLogo} alt="ProSummary logo" className="h-10 w-10 rounded-lg" />
                     <h3 className="text-2xl font-bold" data-testid="text-platform-prosummary">ProSummary</h3>
                   </div>
-                  <p className="text-green-100">Powered by Mistral AI</p>
+                  <p className="text-green-100">AI Article & Content Summarizer</p>
                 </div>
                 <div className="p-6">
-                  <p className="text-muted-foreground mb-6">
+                  <p className="text-muted-foreground mb-5">
                     Summarize anything instantly — URLs, documents, images, and text — powered by AI on Android.
                   </p>
+                  <div className="flex items-center gap-2 mb-5">
+                    <span className="text-xs text-muted-foreground">Powered by</span>
+                    <img src="/mistral-logo.webp" alt="Mistral AI" className="h-5 object-contain" />
+                  </div>
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
