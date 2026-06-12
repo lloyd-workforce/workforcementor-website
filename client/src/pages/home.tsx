@@ -357,7 +357,7 @@ export default function Home() {
                     <img src={proSummaryLogo} alt="ProSummary logo" className="h-10 w-10 rounded-lg" />
                     <h3 className="text-2xl font-bold" data-testid="text-platform-prosummary">ProSummary</h3>
                   </div>
-                  <p className="text-green-100">AI Article & Content Summarizer</p>
+                  <p className="text-green-100">Powered by Mistral AI</p>
                 </div>
                 <div className="p-6">
                   <p className="text-muted-foreground mb-6">
