@@ -34,12 +34,13 @@ import {
   Sparkles,
   Loader2,
 } from "lucide-react";
-import { SiAndroid } from "react-icons/si";
 import NewsletterSegmented from "@/components/newsletter-segmented";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
 import prolibriaScreenshot from "@assets/image_1769544996250.png";
 import proSummaryLogo from "@assets/prosummarylogo_1781281087079.png";
+import mistralLogo from "@assets/image_1781282038052.png";
+import googlePlayLogo from "@assets/image_1781282019577.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -364,14 +365,6 @@ export default function Home() {
                   <p className="text-muted-foreground mb-5">
                     Summarize anything instantly — URLs, documents, images, and text
                   </p>
-                  <div className="flex items-center gap-3 mb-5 p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-                    <img src="/mistral-logo.webp" alt="Mistral AI" className="h-6 object-contain" />
-                    <span className="text-slate-300 dark:text-slate-500 text-sm">·</span>
-                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                      <SiAndroid className="h-4 w-4 text-[#3DDC84]" />
-                      <span>Android</span>
-                    </div>
-                  </div>
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
@@ -386,15 +379,20 @@ export default function Home() {
                       <span className="text-sm">Available free on Google Play</span>
                     </li>
                   </ul>
-                  <a
-                    href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-green-600 font-medium"
-                    data-testid="link-prosummary"
-                  >
-                    Get it on Google Play <ArrowRight className="h-4 w-4" />
-                  </a>
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-center gap-3 p-2.5 rounded-lg bg-[#1a1a2e] border border-slate-700">
+                      <img src={mistralLogo} alt="Mistral AI" className="h-7 object-contain" />
+                    </div>
+                    <a
+                      href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="link-prosummary"
+                      className="flex items-center justify-center gap-3 p-2.5 rounded-lg bg-[#1a1a2e] border border-slate-700 hover:bg-[#252542] transition-colors"
+                    >
+                      <img src={googlePlayLogo} alt="Google Play" className="h-7 object-contain" />
+                    </a>
+                  </div>
                 </div>
               </CardContent>
             </Card>
