@@ -380,11 +380,17 @@ export default function Home() {
                     </li>
                   </ul>
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-center gap-3 p-2.5">
-                      <img src={mistralLogo} alt="Mistral AI" className="h-7 object-contain" />
-                    </div>
                     <a
-                      href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps"
+                      href="https://mistral.ai/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid="link-mistral"
+                      className="flex items-center justify-center gap-3 p-2.5"
+                    >
+                      <img src={mistralLogo} alt="Mistral AI" className="h-7 object-contain" />
+                    </a>
+                    <a
+                      href="https://play.google.com/"
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="link-prosummary"
