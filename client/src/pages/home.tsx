@@ -380,7 +380,7 @@ export default function Home() {
                     </li>
                   </ul>
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-center gap-3 p-2.5 rounded-lg bg-[#1a1a2e] border border-slate-700">
+                    <div className="flex items-center justify-center gap-3 p-2.5">
                       <img src={mistralLogo} alt="Mistral AI" className="h-7 object-contain" />
                     </div>
                     <a
@@ -388,7 +388,7 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="link-prosummary"
-                      className="flex items-center justify-center gap-3 p-2.5 rounded-lg bg-[#1a1a2e] border border-slate-700 hover:bg-[#252542] transition-colors"
+                      className="flex items-center justify-center gap-3 p-2.5"
                     >
                       <img src={googlePlayLogo} alt="Google Play" className="h-7 object-contain" />
                     </a>
