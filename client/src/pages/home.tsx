@@ -365,7 +365,7 @@ export default function Home() {
                     Summarize anything instantly — URLs, documents, images, and text
                   </p>
                   <div className="flex items-center gap-3 mb-5 p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-                    <img src="/mistral-logo.webp" alt="Mistral AI" className="h-5 object-contain" />
+                    <img src="/mistral-logo.webp" alt="Mistral AI" className="h-4 object-contain" />
                     <span className="text-slate-300 dark:text-slate-500 text-sm">·</span>
                     <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       <SiAndroid className="h-4 w-4 text-[#3DDC84]" />
