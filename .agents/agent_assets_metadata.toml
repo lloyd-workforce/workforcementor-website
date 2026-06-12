@@ -1,0 +1,26 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "8W4qnzFAWovj8j2AX1AKp"
+uri = "file://attached_assets/generated_videos/workforce-mentor-intro.mp4"
+type = "video"
+title = "1. Workforce Mentor — Company Intro"
+
+[[outputs]]
+id = "9sZixDpxVHGm876dSLmyz"
+uri = "file://attached_assets/generated_videos/promentra-platform.mp4"
+type = "video"
+title = "2. ProMentra — AI-Powered Workforce Training"
+
+[[outputs]]
+id = "3045j9pccZKngpBsb5bNf"
+uri = "file://attached_assets/generated_videos/prolibria-platform.mp4"
+type = "video"
+title = "3. ProLibria — Agentic AI Research Assistant"
+
+[[outputs]]
+id = "qulhnjj2r8wy1nMtXxzAx"
+uri = "file://attached_assets/generated_videos/prosummary-platform.mp4"
+type = "video"
+title = "4. ProSummary — AI-Powered Article Summarizer"
