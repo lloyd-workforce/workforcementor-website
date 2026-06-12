@@ -34,6 +34,7 @@ import {
   Sparkles,
   Loader2,
 } from "lucide-react";
+import { SiAndroid } from "react-icons/si";
 import NewsletterSegmented from "@/components/newsletter-segmented";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
@@ -361,11 +362,15 @@ export default function Home() {
                 </div>
                 <div className="p-6">
                   <p className="text-muted-foreground mb-5">
-                    Summarize anything instantly — URLs, documents, images, and text — powered by AI on Android.
+                    Summarize anything instantly — URLs, documents, images, and text
                   </p>
-                  <div className="flex items-center gap-2 mb-5">
-                    <span className="text-xs text-muted-foreground">Powered by</span>
+                  <div className="flex items-center gap-3 mb-5 p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
                     <img src="/mistral-logo.webp" alt="Mistral AI" className="h-5 object-contain" />
+                    <span className="text-slate-300 dark:text-slate-500 text-sm">·</span>
+                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <SiAndroid className="h-4 w-4 text-[#3DDC84]" />
+                      <span>Android</span>
+                    </div>
                   </div>
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start gap-3">
