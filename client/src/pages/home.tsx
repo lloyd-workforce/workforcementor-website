@@ -33,6 +33,9 @@ import {
   MicOff,
   Sparkles,
   Loader2,
+  TrendingUp,
+  FileText,
+  Database,
 } from "lucide-react";
 import NewsletterSegmented from "@/components/newsletter-segmented";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
@@ -310,42 +313,42 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* ProLibria Card */}
+            {/* VeriMentra Card */}
             <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
               <CardContent className="p-0">
-                <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 p-6 text-white">
+                <div className="bg-gradient-to-r from-indigo-600 to-indigo-700 p-6 text-white">
                   <div className="flex items-center gap-3 mb-2">
-                    <Search className="h-8 w-8" />
-                    <h3 className="text-2xl font-bold" data-testid="text-platform-prolibria"><a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a></h3>
+                    <Briefcase className="h-8 w-8" />
+                    <h3 className="text-2xl font-bold" data-testid="text-platform-verimentra"><a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="underline">VeriMentra</a></h3>
                   </div>
-                  <p className="text-cyan-100">Agentic AI Research Assistant</p>
+                  <p className="text-indigo-100">Secure AI-Assisted Deal Room</p>
                 </div>
                 <div className="p-6">
                   <p className="text-muted-foreground mb-6">
-                    An MCP-ready research assistant that delivers citation-verified research you can actually defend.
+                    For businesses, placement agents and fund managers who lose hours to busywork — VeriMentra puts your deal room on autopilot.
                   </p>
                   <ul className="space-y-3 mb-6">
                     <li className="flex items-start gap-3">
+                      <TrendingUp className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Financial model in one click from any CIM</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MessageSquare className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Ask The Deal Room — plain-English answers from your docs</span>
+                    </li>
+                    <li className="flex items-start gap-3">
                       <FileCheck className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Citation-first responses with verified sources</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Layers className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Complete research packets on demand</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Brain className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Native agent integration (Claude, GPT, MCP)</span>
+                      <span className="text-sm">Every figure source-linked back to its document</span>
                     </li>
                   </ul>
                   <a
-                    href="https://prolibria.com"
+                    href="https://verimentra.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-cyan-600 font-medium"
-                    data-testid="link-prolibria"
+                    className="inline-flex items-center gap-2 text-indigo-600 font-medium"
+                    data-testid="link-verimentra"
                   >
-                    Visit prolibria.com <ArrowRight className="h-4 w-4" />
+                    Visit verimentra.com <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
               </CardContent>
@@ -461,79 +464,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Research Section */}
+      {/* VeriMentra Section */}
       <section id="who" className="py-20 lg:py-24 bg-slate-100 dark:bg-slate-800">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-who-headline">Verifiable Agentic AI Research You Can Trust</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-who-headline">Your AI-Assisted Deal Room</h2>
             <p className="text-lg text-muted-foreground">
-              <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProLibria</a> delivers accurate results, verifiable sources, audit trails, and downloadable evidence for research and education.
+              <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="bg-indigo-600 text-white font-bold px-2 py-0.5 rounded">VeriMentra</a> eliminates the busywork — re-keying documents, hunting for files, and rebuilding financial models by hand — so you can focus on closing deals.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Card className="bg-white dark:bg-slate-900">
               <CardContent className="pt-6">
-                <Search className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-faster">Faster, Deeper Research</h3>
-                <p className="text-sm text-muted-foreground">Autonomous research agents plan and execute multi-step investigations, reducing hours of manual searching to minutes.</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-900">
-              <CardContent className="pt-6">
-                <FileCheck className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-citations">Citations You Can Stand Behind</h3>
-                <p className="text-sm text-muted-foreground">Every result is grounded in retrieved source material—patents, academic literature, standards, and institutional publications.</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-900">
-              <CardContent className="pt-6">
-                <Layers className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-findings">Clear, Structured Findings</h3>
-                <p className="text-sm text-muted-foreground">Receive organized research outputs designed for professional use: summaries, issue breakdowns, source tables, and insights.</p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white dark:bg-slate-900">
-              <CardContent className="pt-6">
-                <BookOpen className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-reusable">Reusable Research Assets</h3>
-                <p className="text-sm text-muted-foreground">Save and reuse research packets, building a growing institutional knowledge base instead of starting from scratch.</p>
+                <TrendingUp className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-deal-model">Financial Model in One Click</h3>
+                <p className="text-sm text-muted-foreground">Extracts details from any CIM or workbook into a clean three-statement P&L — no manual re-keying required.</p>
               </CardContent>
             </Card>
             <Card className="bg-white dark:bg-slate-900">
               <CardContent className="pt-6">
                 <MessageSquare className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-natural">Natural Interaction, Professional Rigor</h3>
-                <p className="text-sm text-muted-foreground">Ask questions conversationally while <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a> maintains disciplined research structure and evidentiary control.</p>
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-deal-ask">Ask The Deal Room</h3>
+                <p className="text-sm text-muted-foreground">Investors get plain-English answers pulled straight from your CIM, financials, and business plan — instantly.</p>
               </CardContent>
             </Card>
             <Card className="bg-white dark:bg-slate-900">
               <CardContent className="pt-6">
-                <Building2 className="h-10 w-10 text-primary mb-4" />
-                <h3 className="font-semibold text-lg mb-2" data-testid="text-research-professional">Built for Professional Environments</h3>
-                <p className="text-sm text-muted-foreground">Designed for law firms, consultants, and technical teams that require accuracy, traceability, and accountability.</p>
+                <FileCheck className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-deal-sourced">Uses Your Confirmed Data</h3>
+                <p className="text-sm text-muted-foreground">Every figure is source-linked back to the document it came from — no hallucinations, no guesswork.</p>
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* ProLibria Screenshot */}
-      <section className="py-20 lg:py-24 bg-slate-100 dark:bg-slate-800">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <a 
-              href="https://prolibria.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              data-testid="link-prolibria-screenshot"
-            >
-              <img 
-                src={prolibriaScreenshot} 
-                alt="ProLibria AI Research Platform Interface" 
-                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
-                data-testid="img-prolibria-screenshot"
-              />
-            </a>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <FileText className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-deal-document">Document Driven</h3>
+                <p className="text-sm text-muted-foreground">Upload your CIM, pitch deck, or financials — VeriMentra reads, organizes, and activates them in seconds.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <Database className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-deal-crm">Self-Organizing CRM</h3>
+                <p className="text-sm text-muted-foreground">Contacts, conversations, and deal milestones organize themselves — no more manual data entry or lost follow-ups.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-900">
+              <CardContent className="pt-6">
+                <ShieldCheck className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-deal-secure">Secure Connection With Deal Room Owner</h3>
+                <p className="text-sm text-muted-foreground">Investors connect directly and securely with the deal room owner — controlled access, full audit trail.</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -643,7 +625,7 @@ export default function Home() {
                         <FormLabel>I'm interested in:</FormLabel>
                         <div className="space-y-2 mt-2">
                           {[
-                            { id: "prolibria", label: <><a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" className="underline">ProLibria</a> - Agentic AI Research</> },
+                            { id: "verimentra", label: <><a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="underline">VeriMentra</a> - AI-Assisted Deal Room</> },
                             { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
                             { id: "prosummary", label: "ProSummary - AI Article Summarizer (Android)" },
                             { id: "investor", label: "Becoming an Investor" },
@@ -750,7 +732,7 @@ export default function Home() {
             <a href="#platforms" data-testid="link-footer-platforms">Our Platforms</a>
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
-            <a href="https://prolibria.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prolibria">ProLibria.com</a>
+            <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-verimentra">VeriMentra.com</a>
             <a href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prosummary">ProSummary</a>
           </div>
           <p>© 2026 Workforce Mentor Inc. All rights reserved.</p>

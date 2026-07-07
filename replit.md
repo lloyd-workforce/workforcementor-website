@@ -11,10 +11,10 @@ Workforce Mentor is the parent company for **"Agentic AI-Powered Platforms That 
    - Delivers contextual, on-the-job training
    - Real-time support for learners while working
 
-2. **ProLibria** (prolibria.com) - Agentic AI Research Assistant
-   - MCP-ready research assistant
-   - Citation-verified research with traceable sources
-   - Complete research packets on demand
+2. **VeriMentra** (verimentra.com) - Secure AI-Assisted Deal Room
+   - For businesses, placement agents, and fund managers
+   - Financial model in one click from any CIM or workbook
+   - AI-powered "Ask The Deal Room" — answers from your own documents
 
 ### Website Purpose
 
