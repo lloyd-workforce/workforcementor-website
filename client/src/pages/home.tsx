@@ -223,7 +223,7 @@ export default function Home() {
                 Agentic AI-Powered Platforms That <span className="text-blue-400">Empower People</span>
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
-                We build intelligent platforms that combine the power of Agentic AI with human expertise—delivering training, research, and professional development that actually works.
+                We build intelligent platforms that combine Agentic AI with domain expertise — accelerating how people work, research, and learn.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 text-lg px-8" data-testid="button-hero-cta">
