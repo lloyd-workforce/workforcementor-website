@@ -44,6 +44,7 @@ import prolibriaScreenshot from "@assets/image_1769544996250.png";
 import proSummaryLogo from "@assets/prosummarylogo_1781281087079.png";
 import mistralLogo from "@assets/image_1781282038052.png";
 import googlePlayLogo from "@assets/image_1781282019577.png";
+import verimentraScreenshot from "@assets/image_1783386615754.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -516,6 +517,21 @@ export default function Home() {
                 <p className="text-sm text-muted-foreground">Investors connect directly and securely with the deal room owner — controlled access, full audit trail.</p>
               </CardContent>
             </Card>
+          </div>
+          <div className="max-w-5xl mx-auto mt-14">
+            <a
+              href="https://verimentra.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="link-verimentra-screenshot"
+            >
+              <img
+                src={verimentraScreenshot}
+                alt="VeriMentra AI-Assisted Deal Room Interface"
+                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
+                data-testid="img-verimentra-screenshot"
+              />
+            </a>
           </div>
         </div>
       </section>
