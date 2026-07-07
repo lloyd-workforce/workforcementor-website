@@ -235,22 +235,18 @@ export default function Home() {
                 Join the early access list for pilot opportunities and launch pricing.
               </p>
             </div>
-            <div className="hidden lg:block relative">
-              {heroImages.map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt="Professional using Workforce Mentor platforms"
-                  className="rounded-2xl shadow-2xl w-full max-w-lg mx-auto absolute inset-0 transition-opacity duration-1000"
-                  style={{ opacity: i === heroIndex ? 1 : 0 }}
-                />
-              ))}
-              <img
-                src={heroImages[0]}
-                alt=""
-                aria-hidden="true"
-                className="rounded-2xl w-full max-w-lg mx-auto invisible"
-              />
+            <div className="hidden lg:block">
+              <div className="relative rounded-2xl shadow-2xl overflow-hidden w-full max-w-lg mx-auto aspect-[4/5]">
+                {heroImages.map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    alt="Professional using Workforce Mentor platforms"
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+                    style={{ opacity: i === heroIndex ? 1 : 0 }}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
