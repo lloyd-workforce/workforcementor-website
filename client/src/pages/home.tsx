@@ -279,7 +279,7 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Our Platforms</h2>
             <p className="text-lg text-muted-foreground">
-              Two powerful AI platforms designed to empower professionals, businesses, and organizations.
+              Two intelligent platforms, built to help professionals and organizations do their most demanding work with confidence.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
