@@ -536,12 +536,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Newsletter CTA */}
-      <section className="py-20 lg:py-24 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800">
-        <div className="container mx-auto px-6">
-          <NewsletterSegmented />
-        </div>
-      </section>
+      {/* Newsletter CTA — hidden */}
 
       {/* Final CTA - Sign Up */}
       <section id="signup" className="py-20 lg:py-24 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900 text-white">
