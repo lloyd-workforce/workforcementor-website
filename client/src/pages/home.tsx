@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -38,13 +38,20 @@ import {
   Database,
 } from "lucide-react";
 import NewsletterSegmented from "@/components/newsletter-segmented";
-import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
+import heroImg1 from "@assets/image_1783390523274.png";
+import heroImg2 from "@assets/image_1783390504663.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
 import prolibriaScreenshot from "@assets/image_1769544996250.png";
 import verimentraScreenshot from "@assets/image_1783386615754.png";
 
 export default function Home() {
   const { toast } = useToast();
+  const heroImages = [heroImg1, heroImg2];
+  const [heroIndex, setHeroIndex] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setHeroIndex(i => (i + 1) % heroImages.length), 4000);
+    return () => clearInterval(timer);
+  }, []);
   
   const form = useForm<InsertContactSubmission>({
     resolver: zodResolver(insertContactSchema),
@@ -228,11 +235,21 @@ export default function Home() {
                 Join the early access list for pilot opportunities and launch pricing.
               </p>
             </div>
-            <div className="hidden lg:block">
-              <img 
-                src={constructionWorkerImg} 
-                alt="Professional using Workforce Mentor platforms" 
-                className="rounded-2xl shadow-2xl w-full max-w-lg mx-auto"
+            <div className="hidden lg:block relative">
+              {heroImages.map((src, i) => (
+                <img
+                  key={i}
+                  src={src}
+                  alt="Professional using Workforce Mentor platforms"
+                  className="rounded-2xl shadow-2xl w-full max-w-lg mx-auto absolute inset-0 transition-opacity duration-1000"
+                  style={{ opacity: i === heroIndex ? 1 : 0 }}
+                />
+              ))}
+              <img
+                src={heroImages[0]}
+                alt=""
+                aria-hidden="true"
+                className="rounded-2xl w-full max-w-lg mx-auto invisible"
               />
             </div>
           </div>
