@@ -68,11 +68,8 @@ export default function About() {
           <p className="mb-4">
             <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-indigo-400 transition-colors">VeriMentra.com</a> is a secure AI-assisted deal room for businesses, placement agents, and fund managers. It eliminates the busywork of re-keying documents and rebuilding financial models by hand — extracting a clean three-statement P&L from any CIM in one click, and letting investors ask plain-English questions answered directly from your documents.
           </p>
-          <p className="mb-6">
-            <span className="font-semibold text-white">ProSummary</span> is a free Android app that summarizes anything instantly — paste a URL, upload a document, share an image, or drop in raw text and get a clean, structured digest in seconds. Available on Google Play.
-          </p>
           <blockquote className="bg-slate-800 border-l-[3px] border-blue-500 rounded-r-lg px-8 py-6 text-slate-300 text-base leading-relaxed" data-testid="text-about-conviction">
-            Together, these products reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. VeriMentra keeps every deal figure traceable to its source. ProSummary puts distilled knowledge at your fingertips. All three keep humans in charge of the judgment that matters.
+            Together, these products reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. VeriMentra keeps every deal figure traceable to its source. Both keep humans in charge of the judgment that matters.
           </blockquote>
         </div>
 

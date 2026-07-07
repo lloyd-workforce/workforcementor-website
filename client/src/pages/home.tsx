@@ -41,9 +41,6 @@ import NewsletterSegmented from "@/components/newsletter-segmented";
 import constructionWorkerImg from "@assets/construction_worker_-_woman_1767274686891.png";
 import promentraScreenshot from "@assets/image_1767974163854.png";
 import prolibriaScreenshot from "@assets/image_1769544996250.png";
-import proSummaryLogo from "@assets/prosummarylogo_1781281087079.png";
-import mistralLogo from "@assets/image_1781282038052.png";
-import googlePlayLogo from "@assets/image_1781282019577.png";
 import verimentraScreenshot from "@assets/image_1783386615754.png";
 
 export default function Home() {
@@ -269,10 +266,10 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Our Platforms</h2>
             <p className="text-lg text-muted-foreground">
-              Three powerful AI applications designed to empower professionals, learners, and organizations.
+              Two powerful AI platforms designed to empower professionals, businesses, and organizations.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* ProMentra Card */}
             <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
               <CardContent className="p-0">
@@ -355,57 +352,6 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* ProSummary Card */}
-            <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
-              <CardContent className="p-0">
-                <div className="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <img src={proSummaryLogo} alt="ProSummary logo" className="h-10 w-10 rounded-lg" />
-                    <h3 className="text-2xl font-bold" data-testid="text-platform-prosummary">ProSummary</h3>
-                  </div>
-                  <p className="text-green-100">AI-Powered Article Summarizer</p>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground mb-5">
-                    Summarize any article instantly — URLs, documents, images, and text
-                  </p>
-                  <ul className="space-y-3 mb-6">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Paste any URL for an instant summary</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Summarizes PDFs, Word files, and images</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Available free on Google Play</span>
-                    </li>
-                  </ul>
-                  <div className="flex flex-col gap-2">
-                    <a
-                      href="https://mistral.ai/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="link-mistral"
-                      className="flex items-center justify-center gap-3 p-2.5"
-                    >
-                      <img src={mistralLogo} alt="Mistral AI" className="h-7 object-contain" />
-                    </a>
-                    <a
-                      href="https://play.google.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid="link-prosummary"
-                      className="flex items-center justify-center gap-3 p-2.5"
-                    >
-                      <img src={googlePlayLogo} alt="Google Play" className="object-contain" style={{ height: '1.925rem' }} />
-                    </a>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
@@ -638,7 +584,6 @@ export default function Home() {
                           {[
                             { id: "verimentra", label: <><a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="underline">VeriMentra</a> - AI-Assisted Deal Room</> },
                             { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
-                            { id: "prosummary", label: "ProSummary - AI Article Summarizer (Android)" },
                             { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (
                             <FormField
@@ -744,7 +689,6 @@ export default function Home() {
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
             <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-verimentra">VeriMentra.com</a>
-            <a href="https://play.google.com/store/search?q=prosummary+workforce+mentor&c=apps" target="_blank" rel="noopener noreferrer" data-testid="link-footer-prosummary">ProSummary</a>
           </div>
           <p>© 2026 Workforce Mentor Inc. All rights reserved.</p>
           <p className="text-xs mt-2 text-muted-foreground/70">Agentic AI-Powered Platforms That Empower People</p>
