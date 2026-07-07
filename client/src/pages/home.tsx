@@ -236,7 +236,7 @@ export default function Home() {
               </p>
             </div>
             <div className="hidden lg:block">
-              <div className="relative rounded-2xl shadow-2xl overflow-hidden w-full max-w-lg mx-auto aspect-[4/5]">
+              <div className="relative rounded-2xl shadow-2xl overflow-hidden w-full max-w-lg mx-auto h-[480px]">
                 {heroImages.map((src, i) => (
                   <img
                     key={i}
