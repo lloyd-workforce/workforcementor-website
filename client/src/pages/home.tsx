@@ -686,7 +686,7 @@ export default function Home() {
           <div className="text-center max-w-2xl mx-auto">
             <h3 className="text-xl font-semibold mb-3" data-testid="text-investor-headline">Investors</h3>
             <p className="text-muted-foreground mb-4">
-              Interested in the investment opportunity? We're building a category-defining company at the intersection of AI and workforce development.
+              Interested in the investment opportunity? We're building category-defining platforms at the intersection of Agentic AI and high-stakes decision-making — where getting it right matters more than getting it fast.
             </p>
             <Button variant="outline" onClick={scrollToInvestor} data-testid="button-investor">
               Request Investor Information
