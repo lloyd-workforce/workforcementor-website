@@ -38,17 +38,18 @@ import {
   Database,
 } from "lucide-react";
 import NewsletterSegmented from "@/components/newsletter-segmented";
-import heroImg1 from "@assets/image_1783390523274.png";
-import heroImg2 from "@assets/image_1783390504663.png";
-import promentraScreenshot from "@assets/image_1767974163854.png";
-import prolibriaScreenshot from "@assets/image_1769544996250.png";
-import verimentraScreenshot from "@assets/image_1783386615754.png";
+import heroImg1 from "@assets/image_1783390523274.webp";
+import heroImg2 from "@assets/image_1783390504663.webp";
+import promentraScreenshot from "@assets/image_1767974163854.webp";
+import verimentraScreenshot from "@assets/image_1783386615754.webp";
 
 export default function Home() {
   const { toast } = useToast();
   const heroImages = [heroImg1, heroImg2];
   const [heroIndex, setHeroIndex] = useState(0);
+  const [heroMounted, setHeroMounted] = useState(false);
   useEffect(() => {
+    setHeroMounted(true);
     const timer = setInterval(() => setHeroIndex(i => (i + 1) % heroImages.length), 4000);
     return () => clearInterval(timer);
   }, []);
@@ -237,7 +238,7 @@ export default function Home() {
             </div>
             <div className="hidden lg:block">
               <div className="relative rounded-2xl shadow-2xl overflow-hidden w-full max-w-lg mx-auto h-[480px]">
-                {heroImages.map((src, i) => (
+                {heroMounted ? heroImages.map((src, i) => (
                   <img
                     key={i}
                     src={src}
@@ -247,7 +248,16 @@ export default function Home() {
                     loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />
-                ))}
+                )) : (
+                  <img
+                    src={heroImages[0]}
+                    alt="Professional using Workforce Mentor platforms"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                )}
               </div>
             </div>
           </div>

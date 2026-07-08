@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, Brain, Network, TrendingUp, Users } from "lucide-react";
-import businessCard from "@assets/Workforce_Mentor_Business_Card_-_Lloyd_Spencer_1775407808236.png";
+import businessCard from "@assets/Workforce_Mentor_Business_Card_-_Lloyd_Spencer_1775407808236.webp";
 
 export default function About() {
   return (
