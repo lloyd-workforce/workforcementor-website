@@ -87,6 +87,8 @@ export default function About() {
             src={businessCard}
             alt="Lloyd Spencer — Founder and Software Steward, Workforce Mentor business card"
             className="w-full max-w-lg rounded-xl shadow-lg"
+            loading="lazy"
+            decoding="async"
             data-testid="img-founder-business-card"
           />
         </div>

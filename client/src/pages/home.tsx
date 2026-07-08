@@ -244,6 +244,8 @@ export default function Home() {
                     alt="Professional using Workforce Mentor platforms"
                     className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
                     style={{ opacity: i === heroIndex ? 1 : 0 }}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
                   />
                 ))}
               </div>
@@ -417,6 +419,8 @@ export default function Home() {
                 src={promentraScreenshot} 
                 alt="ProMentra AI Mentor Platform Interface" 
                 className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
+                loading="lazy"
+                decoding="async"
                 data-testid="img-promentra-screenshot"
               />
             </a>
@@ -488,6 +492,8 @@ export default function Home() {
                 src={verimentraScreenshot}
                 alt="VeriMentra AI-Assisted Deal Room Interface"
                 className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
+                loading="lazy"
+                decoding="async"
                 data-testid="img-verimentra-screenshot"
               />
             </a>
