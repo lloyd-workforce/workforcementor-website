@@ -766,7 +766,7 @@ export default function Home() {
                     )}
                   />
                   <Button type="submit" className="w-full" size="lg" disabled={mutation.isPending} data-testid="button-submit">
-                    {mutation.isPending ? "Joining..." : "Join the Early Access List"}
+                    {mutation.isPending ? "Joining..." : "Get Started"}
                   </Button>
                 </form>
               </Form>
