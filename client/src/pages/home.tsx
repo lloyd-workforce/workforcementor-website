@@ -36,6 +36,8 @@ import {
   TrendingUp,
   FileText,
   Database,
+  Bolt,
+  Shield,
 } from "lucide-react";
 import NewsletterSegmented from "@/components/newsletter-segmented";
 import heroImg1 from "@assets/image_1783390523274.webp";
@@ -221,10 +223,10 @@ export default function Home() {
             <div>
               <p className="text-blue-400 font-medium mb-3 uppercase tracking-wider text-sm">Workforce Mentor</p>
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight mb-6" data-testid="text-hero-headline">
-                Agentic AI-Powered Platforms That <span className="text-blue-400">Empower People</span>
+                Agentic AI-Powered Platforms and <span className="text-blue-400">Integration</span> That Empower People
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
-                We build intelligent platforms that combine Agentic AI with domain expertise — accelerating how people work, research, and learn.
+                We build intelligent platforms — and integrate Agentic AI directly into the businesses that run on them — combining domain expertise with AI so people and companies compete with confidence.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 text-lg px-8" data-testid="button-hero-cta">
@@ -513,6 +515,82 @@ export default function Home() {
 
       {/* Newsletter CTA — hidden */}
 
+      {/* AI Integration for SMBs Section */}
+      <section id="smb-integration" className="py-20 lg:py-24 bg-slate-50 dark:bg-slate-900">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-5">
+            <p className="text-blue-600 text-sm font-bold tracking-[0.08em] uppercase mb-3" data-testid="text-smb-eyebrow">For growing businesses</p>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-smb-headline">
+              Enterprise AI, <span className="text-blue-600">right-sized</span> for your business
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              The largest companies in your industry are already using AI to train employees faster and protect what they know. You don't need their budget to compete with them.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto mb-12">
+            <p className="text-muted-foreground leading-relaxed text-center" data-testid="text-smb-body">
+              Workforce Mentor's platforms bring Agentic AI paired with real subject matter experts to industries where getting it wrong isn't an option. We extend that same amplify, don't replace approach directly to small and mid-size businesses — integrating AI into the systems you already run, without a data team or a seven-figure budget.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+            <Card className="bg-white dark:bg-slate-800">
+              <CardContent className="pt-6">
+                <Users className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-smb-pillar-people">Enable your people</h3>
+                <p className="text-sm text-muted-foreground">Put institutional knowledge and expert judgment directly into every employee's hands, so new hires perform like your most experienced ones — from day one.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-800">
+              <CardContent className="pt-6">
+                <Bolt className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-smb-pillar-compete">Compete like a larger company</h3>
+                <p className="text-sm text-muted-foreground">We integrate AI directly into the systems you already run — your ERP, your CRM, your operations — sized, priced, and delivered for a business your size.</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white dark:bg-slate-800">
+              <CardContent className="pt-6">
+                <Shield className="h-10 w-10 text-primary mb-4" />
+                <h3 className="font-semibold text-lg mb-2" data-testid="text-smb-pillar-secure">Keep your data secure and yours</h3>
+                <p className="text-sm text-muted-foreground">Clear data governance, no unnecessary third-party exposure, and safety-critical reasoning modes for the decisions where accuracy genuinely matters.</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="bg-white dark:bg-slate-800 border rounded-2xl max-w-5xl mx-auto p-8 lg:p-10">
+            <div className="flex items-baseline justify-between flex-wrap gap-3 border-b pb-6 mb-8">
+              <h3 className="text-xl font-bold" data-testid="text-smb-how-headline">How AI integration works</h3>
+              <span className="text-sm text-muted-foreground">Typically weeks, not quarters — no rip-and-replace</span>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div>
+                <div className="text-xs font-bold text-blue-600 tracking-wide mb-2.5" data-testid="text-smb-step-1-label">STEP 1</div>
+                <div className="text-base font-bold mb-2" data-testid="text-smb-step-1-title">Assess</div>
+                <p className="text-sm text-muted-foreground">We learn your business, your systems, and where your people are spending time AI could support instead.</p>
+              </div>
+              <div>
+                <div className="text-xs font-bold text-blue-600 tracking-wide mb-2.5" data-testid="text-smb-step-2-label">STEP 2</div>
+                <div className="text-base font-bold mb-2" data-testid="text-smb-step-2-title">Integrate</div>
+                <p className="text-sm text-muted-foreground">We connect AI directly to the tools you already use — no new platform to learn, no idle license.</p>
+              </div>
+              <div>
+                <div className="text-xs font-bold text-blue-600 tracking-wide mb-2.5" data-testid="text-smb-step-3-label">STEP 3</div>
+                <div className="text-base font-bold mb-2" data-testid="text-smb-step-3-title">Enable</div>
+                <p className="text-sm text-muted-foreground">Your team starts working with AI paired to real expertise, with ongoing support as your business grows.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-4 mt-11 flex-wrap">
+            <Button size="lg" onClick={scrollToSignup} className="bg-blue-600" data-testid="button-smb-cta">
+              Join the Waitlist
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+            <span className="text-sm text-muted-foreground">Join the early access list for pilot opportunities and launch pricing.</span>
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA - Sign Up */}
       <section id="signup" className="py-20 lg:py-24 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900 text-white">
         <div className="container mx-auto px-6">
@@ -613,6 +691,7 @@ export default function Home() {
                           {[
                             { id: "verimentra", label: <><a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="underline">VeriMentra</a> - AI-Assisted Deal Room</> },
                             { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
+                            { id: "integration", label: <>AI Integration for My Business <span className="ml-1 text-xs font-semibold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded">NEW</span></> },
                             { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (
                             <FormField

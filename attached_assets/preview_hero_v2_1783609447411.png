@@ -1,0 +1,174 @@
+import React from "react";
+
+/**
+ * Enterprise AI, Right-Sized for Your Business
+ *
+ * New homepage section promoting AI Integration services for small and
+ * mid-size businesses. Sits between the VeriMentra deep-dive section and
+ * the "Get Early Access" waitlist form footer.
+ *
+ * Styling: Tailwind CSS with arbitrary-value hex classes matching the
+ * live site's existing palette (see design_tokens.md). If this project
+ * does not use Tailwind, translate the className props to your styling
+ * approach — the JSX structure and copy should stay as-is.
+ *
+ * CTA behavior: the "Join the Waitlist" button should scroll to / open
+ * the same waitlist form used elsewhere on the page. Replace the
+ * onGetEarlyAccess prop wiring below with whatever the existing
+ * ProMentra/VeriMentra sections use for their own CTA buttons, so all
+ * "Join the Waitlist" buttons on the page behave identically.
+ */
+
+type PillarProps = {
+  icon: React.ReactNode;
+  title: string;
+  body: string;
+};
+
+function Pillar({ icon, title, body }: PillarProps) {
+  return (
+    <div className="bg-white border border-[#E7E9EE] rounded-[14px] p-8">
+      <div className="w-11 h-11 rounded-[10px] bg-[#E9F0FE] flex items-center justify-center mb-5">
+        {icon}
+      </div>
+      <h3 className="text-[18px] font-bold text-[#0B1730] mb-2.5">{title}</h3>
+      <p className="text-[14.5px] text-[#5B6472] leading-relaxed">{body}</p>
+    </div>
+  );
+}
+
+type StepProps = {
+  number: string;
+  title: string;
+  body: string;
+};
+
+function Step({ number, title, body }: StepProps) {
+  return (
+    <div>
+      <div className="text-[12.5px] font-bold text-[#2F6FED] tracking-wide mb-2.5">
+        {number}
+      </div>
+      <div className="text-[16px] font-bold text-[#0B1730] mb-2">{title}</div>
+      <p className="text-[14px] text-[#5B6472] leading-relaxed">{body}</p>
+    </div>
+  );
+}
+
+const IconUsers = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#2F6FED" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-[22px] h-[22px]">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>
+);
+
+const IconBolt = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#2F6FED" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-[22px] h-[22px]">
+    <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+  </svg>
+);
+
+const IconShield = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#2F6FED" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-[22px] h-[22px]">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+  </svg>
+);
+
+export type SMBIntegrationSectionProps = {
+  onGetEarlyAccess?: () => void;
+};
+
+export default function SMBIntegrationSection({
+  onGetEarlyAccess,
+}: SMBIntegrationSectionProps) {
+  return (
+    <section className="bg-[#F6F7F9] py-24">
+      <div className="max-w-[760px] mx-auto text-center px-6 mb-5">
+        <div className="text-[#2F6FED] text-[13px] font-bold tracking-[0.08em] uppercase mb-3.5">
+          For growing businesses
+        </div>
+        <h2 className="text-[40px] font-extrabold text-[#0B1730] leading-[1.15] tracking-[-0.5px] mb-4">
+          Enterprise AI, <span className="text-[#2F6FED]">right-sized</span> for your
+          business
+        </h2>
+        <p className="text-[17px] text-[#5B6472] leading-relaxed">
+          The largest companies in your industry are already using AI to train
+          employees faster and protect what they know. You don&apos;t need
+          their budget to compete with them.
+        </p>
+      </div>
+
+      <div className="max-w-[900px] mx-auto px-6 mb-14">
+        <p className="text-[16px] text-[#3E4654] leading-relaxed text-center">
+          Workforce Mentor&apos;s platforms bring Agentic AI paired with real
+          subject matter experts to industries where getting it wrong
+          isn&apos;t an option. We extend that same amplify, don&apos;t
+          replace approach directly to small and mid-size businesses &mdash;
+          integrating AI into the systems you already run, without a data
+          team or a seven-figure budget.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1240px] mx-auto px-6 mb-10">
+        <Pillar
+          icon={<IconUsers />}
+          title="Enable your people"
+          body="Put institutional knowledge and expert judgment directly into every employee's hands, so new hires perform like your most experienced ones — from day one."
+        />
+        <Pillar
+          icon={<IconBolt />}
+          title="Compete like a larger company"
+          body="We integrate AI directly into the systems you already run — your ERP, your CRM, your operations — sized, priced, and delivered for a business your size."
+        />
+        <Pillar
+          icon={<IconShield />}
+          title="Keep your data secure and yours"
+          body="Clear data governance, no unnecessary third-party exposure, and safety-critical reasoning modes for the decisions where accuracy genuinely matters."
+        />
+      </div>
+
+      <div className="bg-white border border-[#E7E9EE] rounded-[14px] max-w-[1240px] mx-auto px-10 py-11">
+        <div className="flex items-baseline justify-between flex-wrap gap-3 border-b border-[#EEF0F3] pb-6 mb-8">
+          <h3 className="text-[20px] font-bold text-[#0B1730]">
+            How AI integration works
+          </h3>
+          <span className="text-[13.5px] text-[#8A93A6]">
+            Typically weeks, not quarters — no rip-and-replace
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <Step
+            number="STEP 1"
+            title="Assess"
+            body="We learn your business, your systems, and where your people are spending time AI could support instead."
+          />
+          <Step
+            number="STEP 2"
+            title="Integrate"
+            body="We connect AI directly to the tools you already use — no new platform to learn, no idle license."
+          />
+          <Step
+            number="STEP 3"
+            title="Enable"
+            body="Your team starts working with AI paired to real expertise, with ongoing support as your business grows."
+          />
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center gap-4 mt-11 flex-wrap px-6">
+        <button
+          onClick={onGetEarlyAccess}
+          className="bg-[#2F6FED] text-white text-[15px] font-semibold px-6 py-3.5 rounded-[9px] inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+        >
+          Join the Waitlist →
+        </button>
+        <span className="text-[13.5px] text-[#8A93A6]">
+          Join the early access list for pilot opportunities and launch
+          pricing.
+        </span>
+      </div>
+    </section>
+  );
+}
