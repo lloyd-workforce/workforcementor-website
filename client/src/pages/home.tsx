@@ -583,10 +583,10 @@ export default function Home() {
 
           <div className="flex items-center justify-center gap-4 mt-11 flex-wrap">
             <Button size="lg" onClick={scrollToSignup} className="bg-blue-600" data-testid="button-smb-cta">
-              Join the Waitlist
+              Get Started
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <span className="text-sm text-muted-foreground">Join the early access list for pilot opportunities and launch pricing.</span>
+            <span className="text-sm text-muted-foreground">Tell us about your business — we'll follow up about pilot opportunities and pricing</span>
           </div>
         </div>
       </section>
