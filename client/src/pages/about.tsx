@@ -13,9 +13,8 @@ export default function About() {
             Workforce Mentor
           </Link>
           <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
-            <li><a href="/#platforms" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-platforms">Our Platforms</a></li>
-            <li><a href="/#how-it-works" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-training">Training</a></li>
-            <li><a href="/#who" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-research">Research</a></li>
+            <li><a href="/#platforms" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-platforms">Agentic AI Powered Platforms</a></li>
+            <li><a href="/#smb-integration" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-integration">AI Integration Services</a></li>
             <li><a href="/about" className="text-sm font-medium text-slate-900 no-underline" data-testid="link-about-active">About</a></li>
             <li>
               <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-5 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline" data-testid="link-about-cta">
@@ -54,22 +53,25 @@ export default function About() {
             Across construction, aerospace, manufacturing, and healthcare, Baby Boomers are retiring at an accelerating pace. They're taking with them decades of undocumented, hard-won knowledge — the kind that doesn't live in manuals or training videos. It lives in judgment, pattern recognition, and experience that only comes from years on the job.
           </p>
           <p>
-            Workforce Mentor exists to capture and transfer that expertise at scale, before it's gone for good.
+            Workforce Mentor exists to capture and transfer that expertise at scale, before it's gone for good — for the enterprises that can afford a platform built for it, and for the smaller businesses that need the same capability delivered a different way.
           </p>
         </div>
 
         {/* The Platforms */}
         <div className="py-12 border-b border-blue-500/15" data-testid="section-about-platforms">
-          <p className="text-xs font-bold tracking-widest uppercase text-blue-500 mb-4">The Platforms</p>
-          <h2 className="font-bold text-2xl text-white mb-5 leading-snug">Three Products, One Conviction</h2>
+          <p className="text-xs font-bold tracking-widest uppercase text-blue-500 mb-4">What We Build</p>
+          <h2 className="font-bold text-2xl text-white mb-5 leading-snug">Two Platforms, One Integration Practice, One Conviction</h2>
           <p className="mb-4">
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-blue-400 transition-colors">ProMentra.ai</a> combines agentic AI with human mentorship to deliver training that adapts in real time — escalating to a live mentor when confidence drops, not just when a quiz score falls short. It pairs retired industry professionals, real subject matter experts, with patent-pending hybrid AI to deliver adaptive, on-the-job mentorship at scale.
           </p>
           <p className="mb-4">
             <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-indigo-400 transition-colors">VeriMentra.com</a> is a secure AI-assisted deal room for businesses, placement agents, and fund managers. It eliminates the busywork of re-keying documents and rebuilding financial models by hand — extracting a clean three-statement P&L from any CIM in one click, and letting investors ask plain-English questions answered directly from your documents.
           </p>
+          <p className="mb-4">
+            For businesses that need this capability now, not once a platform ships, our <a href="/#smb-integration" className="font-semibold text-white hover:text-blue-400 transition-colors">AI Integration Services</a> bring the same amplify, don't replace approach directly into your existing systems — assessed, integrated, and running in weeks, without a data team or an enterprise budget.
+          </p>
           <blockquote className="bg-slate-800 border-l-[3px] border-blue-500 rounded-r-lg px-8 py-6 text-slate-300 text-base leading-relaxed" data-testid="text-about-conviction">
-            Together, these products reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. VeriMentra keeps every deal figure traceable to its source. Both keep humans in charge of the judgment that matters.
+            Together, these reflect a single conviction: AI should make people more capable and more accountable. ProMentra keeps human mentors in the loop. VeriMentra keeps every deal figure traceable to its source. Our integration work keeps your data under your control from day one. All three keep humans in charge of the judgment that matters.
           </blockquote>
         </div>
 
@@ -133,17 +135,17 @@ export default function About() {
       {/* Vision CTA */}
       <section className="text-center bg-slate-800 border-t border-blue-500/15 px-[4vw] py-16" data-testid="section-about-cta">
         <h2 className="font-bold text-2xl text-white max-w-2xl mx-auto mb-4 leading-snug">
-          The vision is bigger than two products.
+          The vision is bigger than any single product.
         </h2>
         <p className="text-slate-400 max-w-xl mx-auto mb-8">
-          Workforce Mentor is building the infrastructure to acquire and develop complementary technologies — each guided by one test: does it make the human in the loop more skilled, more informed, or more effective?
+          Workforce Mentor is building the infrastructure to acquire and develop complementary technologies and services — each guided by one test: does it make the human in the loop more skilled, more informed, or more effective?
         </p>
         <a
           href="/#signup"
           className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold text-base px-7 py-3 rounded-lg transition-colors no-underline"
           data-testid="button-about-early-access"
         >
-          Get Early Access
+          Get Started
           <ArrowRight className="w-4 h-4" />
         </a>
       </section>
