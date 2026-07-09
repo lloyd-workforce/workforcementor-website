@@ -290,7 +290,7 @@ export default function Home() {
       <section id="platforms" className="py-20 lg:py-24 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-800">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Our Platforms</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Agentic AI Powered Platforms</h2>
             <p className="text-lg text-muted-foreground">
               Two intelligent platforms, built to help professionals and organizations do their most demanding work with confidence.
             </p>
