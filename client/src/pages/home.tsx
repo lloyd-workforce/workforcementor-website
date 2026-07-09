@@ -207,6 +207,7 @@ export default function Home() {
             <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
             <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">ProMentra</a>
             <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">VeriMentra</a>
+            <a href="#smb-integration" className="text-sm text-muted-foreground" data-testid="link-smb-integration">AI Integration Services</a>
             <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
           </div>
           <div className="flex items-center gap-3">
