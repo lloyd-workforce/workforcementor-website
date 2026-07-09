@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Brain, Network, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, Brain, Network, TrendingUp, Users, Calculator, ClipboardCheck, Factory, Award } from "lucide-react";
 
 export default function About() {
   return (
@@ -86,6 +86,18 @@ export default function About() {
           </p>
         </div>
 
+        {/* Martyn Newby */}
+        <div className="py-12 border-b border-blue-500/15" data-testid="section-about-martyn">
+          <p className="text-xs font-bold tracking-widest uppercase text-blue-500 mb-4">Vice President, Business Strategy &amp; Technology Assessment</p>
+          <h2 className="font-bold text-2xl text-white mb-5 leading-snug">Martyn Newby</h2>
+          <p className="mb-4">
+            Martyn brings over two decades of industrial operating experience to Workforce Mentor — building, scaling, and leading advanced manufacturing companies across titanium 3D printing, specialty metals, and precision engineering. As founder and CEO of Zenith Tecnica, he took the company from founding to profitability, earning ISO 9001, ISO 13485, and AS9100 D certifications along the way and forging a partnership with Air New Zealand to trial 3D-printed titanium aircraft components. He later co-founded Fusor Tech, expanding industrial metal additive manufacturing into global and regional markets. He currently serves as Vice President of Strategy at Guadalupe Terminals, evaluating emerging physical engineering and digital technologies.
+          </p>
+          <p>
+            Martyn's career sits squarely inside the industries Workforce Mentor exists to serve — aerospace, manufacturing, and the certification-heavy world where getting it wrong isn't an option. At Workforce Mentor, he leads business modeling and technology assessment: evaluating which technologies are worth building, buying, or integrating, and building the financial and operational case for each. It's the same judgment his industry has always depended on — knowing not just what a technology can do, but whether it's worth doing.
+          </p>
+        </div>
+
         {/* Expertise Grid */}
         <div className="py-12" data-testid="section-about-expertise">
           <p className="text-xs font-bold tracking-widest uppercase text-blue-500 mb-6">Expertise Areas</p>
@@ -117,6 +129,34 @@ export default function About() {
                 <h3 className="text-sm font-semibold text-white">Workforce Development</h3>
               </div>
               <p className="text-sm text-slate-400 leading-relaxed">AI and mentorship at the intersection of training and retention</p>
+            </div>
+            <div className="bg-slate-800 border border-blue-500/15 rounded-xl p-6" data-testid="card-expertise-business-modeling">
+              <div className="flex items-center gap-3 mb-2">
+                <Calculator className="w-5 h-5 text-blue-500 shrink-0" />
+                <h3 className="text-sm font-semibold text-white">Business Modeling</h3>
+              </div>
+              <p className="text-sm text-slate-400 leading-relaxed">Financial and operational modeling for growth, M&amp;A, and technology investment decisions</p>
+            </div>
+            <div className="bg-slate-800 border border-blue-500/15 rounded-xl p-6" data-testid="card-expertise-technology-assessment">
+              <div className="flex items-center gap-3 mb-2">
+                <ClipboardCheck className="w-5 h-5 text-blue-500 shrink-0" />
+                <h3 className="text-sm font-semibold text-white">Technology Assessment</h3>
+              </div>
+              <p className="text-sm text-slate-400 leading-relaxed">Evaluating emerging manufacturing, engineering, and digital technologies for build, buy, or integrate decisions</p>
+            </div>
+            <div className="bg-slate-800 border border-blue-500/15 rounded-xl p-6" data-testid="card-expertise-industrial-operations">
+              <div className="flex items-center gap-3 mb-2">
+                <Factory className="w-5 h-5 text-blue-500 shrink-0" />
+                <h3 className="text-sm font-semibold text-white">Industrial Operations</h3>
+              </div>
+              <p className="text-sm text-slate-400 leading-relaxed">Two decades leading certified manufacturing operations (ISO 9001, ISO 13485, AS9100 D)</p>
+            </div>
+            <div className="bg-slate-800 border border-blue-500/15 rounded-xl p-6" data-testid="card-expertise-business-leadership">
+              <div className="flex items-center gap-3 mb-2">
+                <Award className="w-5 h-5 text-blue-500 shrink-0" />
+                <h3 className="text-sm font-semibold text-white">Business Leadership</h3>
+              </div>
+              <p className="text-sm text-slate-400 leading-relaxed">Founder and CEO experience scaling companies from startup to profitability and exit</p>
             </div>
           </div>
         </div>
