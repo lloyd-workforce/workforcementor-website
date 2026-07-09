@@ -24,3 +24,9 @@ id = "qulhnjj2r8wy1nMtXxzAx"
 uri = "file://attached_assets/generated_videos/prosummary-platform.mp4"
 type = "video"
 title = "4. ProSummary — AI-Powered Article Summarizer"
+
+[[outputs]]
+id = "CL27KRVUHuAvfh133xrCa"
+uri = "file://output/workforcementor-homepage.pdf"
+type = "pdf"
+title = "Workforce Mentor Homepage (Full Page PDF)"
