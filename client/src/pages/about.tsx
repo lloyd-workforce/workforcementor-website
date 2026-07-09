@@ -35,7 +35,7 @@ export default function About() {
       <section className="max-w-4xl mx-auto px-[4vw] pt-20 pb-16 text-center">
         <p className="text-xs font-bold tracking-widest uppercase text-blue-500 mb-5" data-testid="text-about-label">About</p>
         <h1 className="font-extrabold text-3xl md:text-5xl text-white leading-tight mb-6" data-testid="text-about-hero-heading">
-          Building AI That Enables <span className="text-blue-500">Our Workforce</span>
+          Building AI Solutions That Enable <span className="text-blue-500">Our Workforce</span>
         </h1>
         <p className="text-lg text-slate-400 max-w-2xl mx-auto" data-testid="text-about-hero-sub">
           Workforce Mentor builds intelligent platforms that combine agentic AI with human expertise — delivering training, research, and professional development that actually works.
