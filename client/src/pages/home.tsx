@@ -204,9 +204,7 @@ export default function Home() {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
           <div className="font-bold text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
-            <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Our Platforms</a>
-            <a href="#how-it-works" className="text-sm text-muted-foreground" data-testid="link-how">ProMentra</a>
-            <a href="#who" className="text-sm text-muted-foreground" data-testid="link-who">VeriMentra</a>
+            <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Agentic AI Powered Platforms</a>
             <a href="#smb-integration" className="text-sm text-muted-foreground" data-testid="link-smb-integration">AI Integration Services</a>
             <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
           </div>
