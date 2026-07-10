@@ -222,7 +222,7 @@ export default function Home() {
             <div>
               <p className="text-blue-400 font-medium mb-3 uppercase tracking-wider text-sm">Workforce Mentor</p>
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight mb-6" data-testid="text-hero-headline">
-                Agentic AI-Powered Platforms and <span className="text-blue-400">Integration</span> That Empower People
+                Agentic AI-Powered <span style={{ color: "#4C7FF0" }}>Platforms</span> and <span style={{ color: "#4C7FF0" }}>Integration</span> That <span style={{ color: "#F0B93C" }}>Empower</span> People
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
                 We build intelligent platforms — and integrate Agentic AI directly into the businesses that run on them — combining domain expertise with AI so people and companies compete with confidence.
