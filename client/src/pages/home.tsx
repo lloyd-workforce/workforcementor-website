@@ -1,4 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import anthropicLogo from "@assets/image_1783957383366.png";
+import mistralLogo from "@assets/image_1783957418251.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -236,6 +238,15 @@ export default function Home() {
               <p className="text-sm text-slate-400 mt-4">
                 Join the early access list for pilot opportunities and launch pricing.
               </p>
+              <div className="flex items-center gap-3 mt-5">
+                <span className="text-xs text-slate-500 uppercase tracking-wider font-medium">Powered by</span>
+                <a href="https://www.anthropic.com" target="_blank" rel="noopener noreferrer" aria-label="Anthropic" data-testid="link-powered-anthropic">
+                  <img src={anthropicLogo} alt="Anthropic" className="h-6 opacity-80 hover:opacity-100 transition-opacity" />
+                </a>
+                <a href="https://mistral.ai" target="_blank" rel="noopener noreferrer" aria-label="Mistral AI" data-testid="link-powered-mistral">
+                  <img src={mistralLogo} alt="Mistral AI" className="h-6 opacity-80 hover:opacity-100 transition-opacity" />
+                </a>
+              </div>
             </div>
             <div className="hidden lg:block">
               <div className="relative rounded-2xl shadow-2xl overflow-hidden w-full max-w-lg mx-auto h-[480px]">
