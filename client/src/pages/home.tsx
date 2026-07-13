@@ -227,7 +227,7 @@ export default function Home() {
                 Agentic AI-Powered <span style={{ color: "#4C7FF0" }}>Platforms</span> and <span style={{ color: "#4C7FF0" }}>Integration</span> That <span style={{ color: "#F0B93C" }}>Empower</span> People
               </h1>
               <p className="text-lg lg:text-xl text-slate-300 mb-8 leading-relaxed" data-testid="text-hero-subheadline">
-                We build intelligent platforms — and integrate Agentic AI directly into the businesses that run on them — combining domain expertise with AI so people and companies get the job done with confidence.
+                We build intelligent platforms — and integrate Agentic AI directly into the organizations that run on them — combining domain expertise with AI so people and businesses get the job done with confidence.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" onClick={scrollToSignup} className="bg-blue-600 text-lg px-8" data-testid="button-hero-cta">
