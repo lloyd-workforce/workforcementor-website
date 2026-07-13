@@ -240,11 +240,13 @@ export default function Home() {
               </p>
               <div className="flex items-center gap-3 mt-5">
                 <span className="text-xs text-slate-500 uppercase tracking-wider font-medium">Powered by</span>
-                <a href="https://www.anthropic.com" target="_blank" rel="noopener noreferrer" aria-label="Anthropic" data-testid="link-powered-anthropic">
-                  <img src={anthropicLogo} alt="Anthropic" className="h-6 opacity-80 hover:opacity-100 transition-opacity" />
+                <a href="https://www.anthropic.com" target="_blank" rel="noopener noreferrer" aria-label="Anthropic" data-testid="link-powered-anthropic" className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-slate-400 font-medium">Anthropic</span>
+                  <img src={anthropicLogo} alt="Anthropic" className="h-6" />
                 </a>
-                <a href="https://mistral.ai" target="_blank" rel="noopener noreferrer" aria-label="Mistral AI" data-testid="link-powered-mistral">
-                  <img src={mistralLogo} alt="Mistral AI" className="h-6 opacity-80 hover:opacity-100 transition-opacity" />
+                <a href="https://mistral.ai" target="_blank" rel="noopener noreferrer" aria-label="Mistral AI" data-testid="link-powered-mistral" className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-slate-400 font-medium">Mistral</span>
+                  <img src={mistralLogo} alt="Mistral AI" className="h-6" />
                 </a>
               </div>
             </div>
