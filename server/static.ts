@@ -11,10 +11,16 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  // Let the fallback handle / so its route-specific metadata is injected.
+  app.use(express.static(distPath, { index: false }));
 
-  // fall through to index.html if the file doesn't exist, injecting route-specific metadata
+  const spaRoutes = new Set(["/", "/about", "/privacy"]);
+
+  // Inject metadata only for known SPA routes; unknown URLs must return 404.
   app.use("*", (req, res) => {
+    if (!spaRoutes.has(req.path)) {
+      return res.status(404).send("Not Found");
+    }
     const indexPath = path.resolve(distPath, "index.html");
     const template = fs.readFileSync(indexPath, "utf-8");
     const page = injectRouteMeta(template, req.originalUrl);

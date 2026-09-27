@@ -1,0 +1,13 @@
+# Workforce Mentor
+> Agentic AI-powered platforms that empower people — combining intelligent AI with human expertise for enterprise training, mentoring, and secure deal management.
+
+## Pages
+
+/ : Main company overview — introducing ProMentra and VeriMentra under the Workforce Mentor umbrella
+/about : Company background, mission, and the two flagship platforms
+/privacy : Privacy policy
+
+## Platforms
+
+https://promentra.ai : ProMentra — AI-Powered Workforce Training & Mentoring. Combines Agentic AI with human expert mentors to deliver contextual, on-the-job training and real-time support for learners.
+https://verimentra.com : VeriMentra — Secure AI-Assisted Deal Room. Generates financial models in one click from any CIM or workbook, with AI-powered document Q&A for businesses, placement agents, and fund managers.
