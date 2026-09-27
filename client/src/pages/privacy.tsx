@@ -36,23 +36,20 @@ export default function Privacy() {
         <h1 className="font-extrabold text-3xl md:text-4xl text-white leading-tight mb-4" data-testid="text-privacy-heading">
           Privacy Policy
         </h1>
-        <p className="text-slate-400 text-sm">Effective Date: April 18, 2026 &nbsp;&middot;&nbsp; Last Updated: April 18, 2026</p>
+        <p className="text-slate-400 text-sm">Effective Date: April 18, 2026 &nbsp;&middot;&nbsp; Last Updated: September 27, 2026</p>
       </section>
 
       {/* Content */}
       <div className="max-w-3xl mx-auto px-[4vw] pb-24" data-testid="section-privacy-content">
 
-        {/* Intro note */}
+        {/* Privacy notice */}
         <div className="bg-blue-500/10 border border-blue-500/30 rounded-xl px-6 py-5 mb-10 text-sm text-slate-300 leading-relaxed">
-          <strong className="text-white">Note for store review:</strong> This policy is publicly accessible at{" "}
-          <a href="https://www.workforcementor.com/privacy" className="text-blue-400 hover:text-blue-300 underline" target="_blank" rel="noopener noreferrer">
-            https://www.workforcementor.com/privacy
-          </a>. It applies to the Workforce Mentor mobile application available on Google Play and the Apple App Store.
+          <strong className="text-white">Website privacy notice:</strong> When you visit this website, we use Google Tag Manager and Google Analytics to measure site usage. These tools may collect page views, interaction events, browser and device information, and online identifiers through cookies or similar technologies. If you submit a contact or early-access form, we collect the details you provide so we can respond. This notice also covers the Workforce Mentor mobile application; further details, choices, and contact information are below.
         </div>
 
         <Section number="1" title="Introduction">
-          <p>This Privacy Policy describes how <strong className="text-white">Workforce Mentor Inc.</strong> ("we," "us," or "our") collects, uses, discloses, and protects information when you use the Workforce Mentor mobile application (the "App") available on Google Play and the Apple App Store.</p>
-          <p>By creating an account or using the App, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use the App. Questions can be directed to <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>.</p>
+          <p>This Privacy Policy describes how <strong className="text-white">Workforce Mentor Inc.</strong> ("we," "us," or "our") collects, uses, discloses, and protects information when you visit <a href="https://www.workforcementor.com" className="text-blue-400 hover:text-blue-300">workforcementor.com</a>, submit a form or subscribe to our newsletter, or use the Workforce Mentor mobile application (the "App") available on Google Play and the Apple App Store.</p>
+          <p>Questions or privacy requests can be directed to <a href="mailto:info@workforcementor.com" className="text-blue-400 hover:text-blue-300">info@workforcementor.com</a>.</p>
         </Section>
 
         <Section number="2" title="Eligibility">
@@ -62,12 +59,18 @@ export default function Privacy() {
         <Section number="3" title="Information We Collect">
           <Subsection title="3.1 Information You Provide">
             <ul>
+              <li><strong className="text-white">Website forms:</strong> when you contact us or request early access, we collect the information you submit, which may include your name, email address, phone number, company, address, areas of interest, and message.</li>
+              <li><strong className="text-white">Newsletter subscriptions:</strong> your email address and the topics you select.</li>
               <li><strong className="text-white">Account information:</strong> email address and password (stored in hashed form) when you register, and any optional profile information you choose to add.</li>
               <li><strong className="text-white">Conversations and content:</strong> the messages, questions, goals, reflections, and any other content you submit to the App through mentorship conversations or related features.</li>
               <li><strong className="text-white">Communications with us:</strong> information you provide when contacting support, submitting feedback, or responding to surveys.</li>
             </ul>
           </Subsection>
-          <Subsection title="3.2 Information Collected Automatically">
+          <Subsection title="3.2 Website Cookies and Analytics">
+            <p>Our website loads Google Tag Manager to manage website tags and Google Analytics 4 to understand how visitors use the site. These services may use cookies or similar technologies and collect information such as pages viewed, interactions, browser and device details, approximate location inferred from your IP address, and online identifiers. Information collected by Google Analytics is handled under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Google's Privacy Policy</a>.</p>
+            <p>You can manage or delete cookies through your browser settings. Blocking cookies may affect some website functions. Google also provides a <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">Google Analytics opt-out browser add-on</a>.</p>
+          </Subsection>
+          <Subsection title="3.3 Information Collected Automatically in the App">
             <ul>
               <li><strong className="text-white">Device and technical information:</strong> device model, operating system and version, device language, time zone, mobile network, and app version.</li>
               <li><strong className="text-white">Identifiers:</strong> app-instance identifiers and pseudonymous analytics identifiers. We do not use advertising identifiers.</li>
@@ -76,7 +79,7 @@ export default function Privacy() {
               <li><strong className="text-white">Approximate location:</strong> coarse location derived from IP address. We do not request access to precise (GPS) location.</li>
             </ul>
           </Subsection>
-          <Subsection title="3.3 Information From Third Parties">
+          <Subsection title="3.4 Information From Third Parties">
             <p>We may receive limited information from our service providers (for example, authentication providers confirming a successful login) but we do not purchase personal information from data brokers.</p>
           </Subsection>
         </Section>
@@ -89,6 +92,8 @@ export default function Privacy() {
         <Section number="5" title="How We Use Information">
           <p>We use the information described above to:</p>
           <ul>
+            <li>Respond to website contact and early-access requests and manage newsletter subscriptions.</li>
+            <li>Measure website traffic and understand how visitors use our site.</li>
             <li>Create and maintain your account and authenticate you.</li>
             <li>Provide, personalize, and improve the mentorship experience, including displaying your conversation history.</li>
             <li>Communicate with you about service updates, security notices, and support requests.</li>
@@ -112,7 +117,8 @@ export default function Privacy() {
           <p>Workforce Mentor integrates the following categories of third-party services. These providers act as processors or independent controllers and are bound by their own privacy policies:</p>
           <ul>
             <li><strong className="text-white">Authentication and backend</strong> — manages account login and server infrastructure.</li>
-            <li><strong className="text-white">Analytics</strong> — collects usage and event data so we can understand engagement.</li>
+            <li><strong className="text-white">Website analytics and tag management</strong> — Google Tag Manager and Google Analytics 4 help manage tags and measure website usage.</li>
+            <li><strong className="text-white">App analytics</strong> — collects usage and event data so we can understand engagement within the App.</li>
             <li><strong className="text-white">Crash reporting</strong> — collects crash logs and device diagnostics.</li>
             <li><strong className="text-white">AI / LLM providers: Anthropic and Mistral AI</strong> — process conversation content to generate mentorship responses. Under our agreements, conversation content is not used to train their models.</li>
           </ul>
@@ -137,6 +143,7 @@ export default function Privacy() {
         <Section number="9" title="Data Retention">
           <p>We retain information only as long as necessary for the purposes described in this Privacy Policy or as required by law:</p>
           <ul>
+            <li><strong className="text-white">Website contact and newsletter submissions:</strong> retained as needed to respond to your request, provide subscriptions, and meet legal, operational, and recordkeeping needs. You may ask us to delete your information by contacting us.</li>
             <li><strong className="text-white">Account information:</strong> retained while your account is active and for a reasonable period afterward to comply with legal obligations and resolve disputes.</li>
             <li><strong className="text-white">Conversation history:</strong> retained while your account is active. You can delete individual conversations in the App at any time. Deleting your account removes your conversation history within 30 days, subject to backup rotation.</li>
             <li><strong className="text-white">Analytics and crash data:</strong> retained by our providers for a rolling period (for example, Firebase Analytics retains event data for up to 14 months by default).</li>
