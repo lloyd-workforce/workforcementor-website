@@ -8,12 +8,13 @@ export default function About() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white border-b border-slate-200">
         <div className="flex items-center justify-between px-[4vw] py-5">
-          <Link href="/" className="font-extrabold text-xl text-slate-900 no-underline" data-testid="link-about-nav-brand">
+          <Link href="/" className="font-extrabold text-base sm:text-xl text-slate-900 no-underline" data-testid="link-about-nav-brand">
             Workforce Mentor
           </Link>
           <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
             <li><a href="/#smb-integration" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-integration">AI Integration Services</a></li>
             <li><a href="/about" className="text-sm font-medium text-slate-900 no-underline" data-testid="link-about-active">About</a></li>
+            <li><a href="/portfolio" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-portfolio">Portfolio</a></li>
             <li>
               <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-5 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline" data-testid="link-about-cta">
                 Join Waitlist
@@ -21,8 +22,10 @@ export default function About() {
             </li>
           </ul>
           {/* Mobile nav */}
-          <div className="flex md:hidden">
-            <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-4 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline" data-testid="link-about-cta-mobile">
+          <div className="flex md:hidden items-center gap-2">
+            <a href="/about" className="text-xs font-medium text-slate-900/70 no-underline" data-testid="link-about-mobile">About</a>
+            <a href="/portfolio" className="text-xs font-medium text-slate-900/70 no-underline" data-testid="link-portfolio-mobile">Portfolio</a>
+            <a href="/#signup" className="text-xs font-semibold text-slate-900 border border-slate-900 rounded-md px-3 py-1.5 hover:bg-slate-900 hover:text-white transition-colors no-underline" data-testid="link-about-cta-mobile">
               Join Waitlist
             </a>
           </div>
@@ -183,6 +186,7 @@ export default function About() {
       {/* Footer */}
       <footer className="border-t border-blue-500/15 text-center py-6 text-xs text-slate-500">
         &copy; 2026 Workforce Mentor Inc. All rights reserved.&nbsp;&nbsp;&middot;&nbsp;&nbsp;
+        <a href="/portfolio" className="text-slate-400 hover:text-white transition-colors">Portfolio</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;
         <a href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</a>
       </footer>
 

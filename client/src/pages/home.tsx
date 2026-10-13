@@ -205,14 +205,16 @@ export default function Home() {
       {/* Navigation */}
       <nav className="border-b sticky top-0 bg-background/95 backdrop-blur z-50">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
-          <div className="font-bold text-xl md:text-2xl text-primary">Workforce Mentor</div>
+          <div className="whitespace-nowrap font-bold text-sm sm:text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
             <a href="#smb-integration" className="text-sm text-muted-foreground" data-testid="link-smb-integration">AI Integration Services</a>
             <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
+            <a href="/portfolio" className="text-sm text-muted-foreground" data-testid="link-portfolio">Portfolio</a>
           </div>
-          <div className="flex items-center gap-3">
-            <a href="/about" className="lg:hidden text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about-mobile">About</a>
-            <Button onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a href="/about" className="lg:hidden text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about-mobile">About</a>
+            <a href="/portfolio" className="lg:hidden text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-portfolio-mobile">Portfolio</a>
+            <Button size="sm" onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
           </div>
         </div>
       </nav>
@@ -718,6 +720,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-6 mb-4">
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
+            <a href="/portfolio" data-testid="link-footer-portfolio">Portfolio</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
             <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-verimentra">VeriMentra.com</a>
           </div>

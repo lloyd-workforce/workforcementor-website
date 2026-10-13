@@ -94,6 +94,44 @@ const routes: Record<string, RouteMeta> = {
       </main>`,
   },
 
+  "/portfolio": {
+    title: "Portfolio | Workforce Mentor",
+    description:
+      "Agentic AI platforms and client work, each built so people get up to speed faster and make better decisions. AI offers solutions; people choose the right ones.",
+    canonical: `${BASE}/portfolio`,
+    ogTitle: "Portfolio | Workforce Mentor",
+    ogDescription:
+      "Agentic AI platforms and client work, each built so people get up to speed faster and make better decisions. AI offers solutions; people choose the right ones.",
+    ogUrl: `${BASE}/portfolio`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Portfolio | Workforce Mentor",
+      url: `${BASE}/portfolio`,
+      description:
+        "Agentic AI platforms and client work, each built so people get up to speed faster and make better decisions.",
+      about: { "@type": "Organization", name: "Workforce Mentor", url: BASE },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: [
+          { "@type": "SoftwareApplication", name: "Sage", url: "https://sinaasage.com" },
+          { "@type": "SoftwareApplication", name: "VeriMentra", url: "https://verimentra.com" },
+          { "@type": "SoftwareApplication", name: "GridSignal", url: "https://gridsgnl.com" },
+          { "@type": "WebSite", name: "Bellevue Opera", url: "https://bellevueopera.com" },
+        ],
+      },
+    },
+    staticContent: `
+      <main>
+        <h1>Platforms and Projects</h1>
+        <p>Agentic AI platforms and client work, each built so people get up to speed faster and make better decisions. AI offers solutions; people choose the right ones.</p>
+        <article><h2>Sage</h2><p>An agentic RAG AI app that helps engineers get up to speed faster on equipment, process, and repair questions.</p></article>
+        <article><h2>VeriMentra</h2><p>An AI-assisted deal room for placement agents, fund managers, independent sponsors, and M&amp;A teams.</p></article>
+        <article><h2>GridSignal</h2><p>Workload-predictive microgrid control for AI data centers.</p></article>
+        <article><h2>Bellevue Opera</h2><p>Website and interactive features for a regional opera company.</p></article>
+      </main>`,
+  },
+
   "/privacy": {
     title: "Privacy Policy | Workforce Mentor",
     description:
