@@ -44,8 +44,9 @@ import {
 import NewsletterSegmented from "@/components/newsletter-segmented";
 import heroImg1 from "@assets/image_1783390523274.webp";
 import heroImg2 from "@assets/image_1783390504663.webp";
-import promentraScreenshot from "@assets/image_1767974163854.webp";
 import verimentraScreenshot from "@assets/image_1783386615754.webp";
+import sageAskScreenshot from "@assets/image_1791923709724.png";
+import sagePictureSearchScreenshot from "@assets/image_1791923716576.png";
 
 export default function Home() {
   const { toast } = useToast();
@@ -302,54 +303,61 @@ export default function Home() {
       <section id="how-it-works" className="py-20 lg:py-24 bg-green-50 dark:bg-green-900/20">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">Transform Your Workforce Training</h2>
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-300 mb-3">A cautious second opinion</p>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">Ask Sage</h2>
             <p className="text-lg text-muted-foreground">
-              <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white font-bold px-2 py-0.5 rounded">ProMentra</a> combines Agentic AI and human mentorship to deliver adaptive, personalized, and scalable training across industries. From construction to healthcare, empower your teams with the wisdom of experts.
+              Bring a component, process question, or repair decision. Sage searches public ASH knowledge sources, cites supporting evidence, and says when the available information is not enough to establish an answer.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-8 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border">
               <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold">1</div>
               <MessageSquare className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-3" data-testid="text-step-1">Ask While You're Working</h3>
+              <h3 className="text-xl font-semibold mb-3" data-testid="text-step-1">Bring the Real Question</h3>
               <p className="text-muted-foreground">
-                Employees ask questions in real context—no searching manuals or courses.
+                Describe an equipment, process, or repair decision in plain language and give Sage the context it needs.
               </p>
             </div>
             <div className="text-center p-8 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border">
               <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold">2</div>
-              <Brain className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-3" data-testid="text-step-2">Get Structured Guidance</h3>
+              <BookOpen className="h-10 w-10 text-primary mx-auto mb-4" />
+              <h3 className="text-xl font-semibold mb-3" data-testid="text-step-2">Review Cited Evidence</h3>
               <p className="text-muted-foreground">
-                AI breaks problems into clear steps, reinforcing learning instead of dumping answers.
+                Follow source links behind Sage's response and check the evidence before acting on a recommendation.
               </p>
             </div>
             <div className="text-center p-8 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border">
               <div className="mx-auto mb-6 w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold">3</div>
-              <Users className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-3" data-testid="text-step-3">Escalate to a Human Expert</h3>
+              <Search className="h-10 w-10 text-primary mx-auto mb-4" />
+              <h3 className="text-xl font-semibold mb-3" data-testid="text-step-3">Inspect Equipment Photos</h3>
               <p className="text-muted-foreground">
-                When judgment matters, <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="text-primary underline" data-testid="link-how-promentra">ProMentra</a> connects the worker to a vetted professional mentor.
+                Use visual matching as a starting point only. Photo analysis is advisory, not a verified equipment identification.
               </p>
             </div>
           </div>
-          <div className="max-w-5xl mx-auto mt-12">
-            <a 
-              href="https://promentra.ai" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="block cursor-pointer"
-              data-testid="link-promentra-screenshot"
-            >
-              <img 
-                src={promentraScreenshot} 
-                alt="ProMentra AI Mentor Platform Interface" 
-                className="rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full"
-                loading="lazy"
+          <div className="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto mt-12">
+            <figure className="rounded-xl border bg-white p-3 shadow-lg">
+              <img
+                src={sageAskScreenshot}
+                alt="Ask Sage answering an equipment question with linked citations"
+                className="w-full h-[300px] md:h-[380px] object-contain rounded-lg bg-[#fbfaf5]"
+                loading="eager"
                 decoding="async"
-                data-testid="img-promentra-screenshot"
+                data-testid="img-sage-ask"
               />
-            </a>
+              <figcaption className="text-sm text-muted-foreground px-2 pt-3">Ask Sage — cited answers for equipment and process questions</figcaption>
+            </figure>
+            <figure className="rounded-xl border bg-white p-3 shadow-lg">
+              <img
+                src={sagePictureSearchScreenshot}
+                alt="Sage Picture Search showing advisory visual analysis of a flanged gate valve"
+                className="w-full h-[300px] md:h-[380px] object-contain rounded-lg bg-[#fbfaf5]"
+                loading="eager"
+                decoding="async"
+                data-testid="img-sage-picture-search"
+              />
+              <figcaption className="text-sm text-muted-foreground px-2 pt-3">Picture Search — advisory visual analysis, not a verified identification</figcaption>
+            </figure>
           </div>
         </div>
       </section>
