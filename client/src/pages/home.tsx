@@ -613,8 +613,8 @@ export default function Home() {
                         <FormLabel>I'm interested in:</FormLabel>
                         <div className="space-y-2 mt-2">
                           {[
+                            { id: "sage", label: "Sage - AI-Powered Workforce Training" },
                             { id: "verimentra", label: <><a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="underline">VeriMentra</a> - AI-Assisted Deal Room</> },
-                            { id: "promentra", label: <><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a> - AI-Powered Workforce Training</> },
                             { id: "integration", label: <>AI Integration for My Business <span className="ml-1 text-xs font-semibold text-blue-600 bg-blue-100 px-1.5 py-0.5 rounded">NEW</span></> },
                             { id: "investor", label: "Becoming an Investor" },
                           ].map((item) => (

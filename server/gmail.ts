@@ -109,6 +109,7 @@ const interestLabels: Record<string, string> = {
   learner: "Learner",
   sme: "Subject Matter Expert",
   customer: "Customer",
+  sage: "Sage - AI-Powered Workforce Training",
   investor: "Investor"
 };
 
