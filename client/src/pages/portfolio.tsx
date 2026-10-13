@@ -208,15 +208,47 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section className="border-t border-white/10 bg-slate-900/80 px-4 py-14 text-center sm:px-6" data-testid="section-portfolio-cta">
-          <h2 className="mb-6 text-2xl font-bold text-white sm:text-3xl">
-            Have a problem AI could help your people solve?
-          </h2>
-          <Button asChild className="bg-[#F0B93C] text-[#0B1120] hover:bg-[#e2aa2e]">
-            <a href="/#signup">
-              Get in touch <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-            </a>
-          </Button>
+        <section className="border-t border-white/10 bg-slate-900/80 px-4 py-14 sm:px-6" data-testid="section-portfolio-cta">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+            <article className="flex h-full flex-col rounded-3xl bg-[#162238] p-7 shadow-xl shadow-black/20 sm:p-8">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
+                1 · Identify
+              </p>
+              <h2 className="mb-4 text-2xl font-bold leading-tight text-white">
+                Identify business problems that cross boundaries
+              </h2>
+              <p className="text-sm leading-relaxed text-[#C4CDDC]">
+                Look for complex problems where the information is scattered across multiple teams, groups or organizations. That&apos;s especially where AI helps businesses.
+              </p>
+            </article>
+
+            <article className="flex h-full flex-col rounded-3xl bg-[#162238] p-7 shadow-xl shadow-black/20 sm:p-8">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
+                2 · Prototype
+              </p>
+              <h2 className="mb-4 text-2xl font-bold leading-tight text-white">
+                Prototype before you invest
+              </h2>
+              <p className="text-sm leading-relaxed text-[#C4CDDC]">
+                Use prototype AI applications and simulations to augment proposals and specifications. Assess how AI can improve workflow processes and draft a credible plan before you commit resources.
+              </p>
+            </article>
+
+            <article className="flex h-full flex-col rounded-3xl bg-[#162238] p-7 shadow-xl shadow-black/20 sm:p-8">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
+                3 · Get Guidance
+              </p>
+              <h2 className="mb-4 text-2xl font-bold leading-tight text-white">Give me a call</h2>
+              <p className="mb-6 text-sm leading-relaxed text-[#C4CDDC]">
+                I can help guide the process, develop a prototype with your team(s), select the right AI tools, and assess how AI could help your business grow.
+              </p>
+              <Button asChild className="mt-auto w-fit bg-[#F0B93C] text-[#0B1120] hover:bg-[#e2aa2e]">
+                <a href="/#signup">
+                  Get in touch <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </article>
+          </div>
         </section>
       </main>
 
