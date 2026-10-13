@@ -206,7 +206,6 @@ export default function Home() {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
           <div className="font-bold text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
-            <a href="#platforms" className="text-sm text-muted-foreground" data-testid="link-platforms">Agentic AI Powered Platforms</a>
             <a href="#smb-integration" className="text-sm text-muted-foreground" data-testid="link-smb-integration">AI Integration Services</a>
             <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
           </div>
@@ -298,103 +297,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Our Platforms Section */}
-      <section id="platforms" className="py-20 lg:py-24 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-800">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-platforms-headline">Agentic AI Powered Platforms</h2>
-            <p className="text-lg text-muted-foreground">
-              Two intelligent platforms, built to help professionals and organizations do their most demanding work with confidence.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* ProMentra Card */}
-            <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
-              <CardContent className="p-0">
-                <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Users className="h-8 w-8" />
-                    <h3 className="text-2xl font-bold" data-testid="text-platform-promentra"><a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" className="underline">ProMentra</a></h3>
-                  </div>
-                  <p className="text-blue-100">AI-Powered Workforce Training & Mentoring</p>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground mb-6">
-                    Combines Agentic AI with human expert mentors to deliver contextual, on-the-job training that actually sticks.
-                  </p>
-                  <ul className="space-y-3 mb-6">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">AI guidance for step-by-step learning</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Access to vetted human mentors</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Real-time support while working</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="https://promentra.ai"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 font-medium"
-                    data-testid="link-promentra"
-                  >
-                    Visit promentra.ai <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* VeriMentra Card */}
-            <Card className="bg-white dark:bg-slate-800 overflow-hidden border-2">
-              <CardContent className="p-0">
-                <div className="bg-gradient-to-r from-indigo-600 to-indigo-700 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Briefcase className="h-8 w-8" />
-                    <h3 className="text-2xl font-bold" data-testid="text-platform-verimentra"><a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" className="underline">VeriMentra</a></h3>
-                  </div>
-                  <p className="text-indigo-100">Secure AI-Assisted Deal Room</p>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground mb-6">
-                    For businesses, placement agents and fund managers who lose hours to busywork — VeriMentra puts your deal room on autopilot.
-                  </p>
-                  <ul className="space-y-3 mb-6">
-                    <li className="flex items-start gap-3">
-                      <TrendingUp className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Financial model in one click from any CIM</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <MessageSquare className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Ask The Deal Room — plain-English answers from your docs</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <FileCheck className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">Every figure source-linked back to its document</span>
-                    </li>
-                  </ul>
-                  <a
-                    href="https://verimentra.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-indigo-600 font-medium"
-                    data-testid="link-verimentra"
-                  >
-                    Visit verimentra.com <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-
-          </div>
-        </div>
-      </section>
-
 
       {/* How It Works */}
       <section id="how-it-works" className="py-20 lg:py-24 bg-green-50 dark:bg-green-900/20">
@@ -805,7 +707,6 @@ export default function Home() {
       <footer className="py-8 border-t text-center text-sm text-muted-foreground">
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-6 mb-4">
-            <a href="#platforms" data-testid="link-footer-platforms">Our Platforms</a>
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
             <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-verimentra">VeriMentra.com</a>

@@ -12,7 +12,6 @@ export default function About() {
             Workforce Mentor
           </Link>
           <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
-            <li><a href="/#platforms" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-platforms">Agentic AI Powered Platforms</a></li>
             <li><a href="/#smb-integration" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-integration">AI Integration Services</a></li>
             <li><a href="/about" className="text-sm font-medium text-slate-900 no-underline" data-testid="link-about-active">About</a></li>
             <li>
