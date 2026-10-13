@@ -339,12 +339,12 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="grid lg:grid-cols-2 items-start gap-6 max-w-7xl mx-auto mt-12">
+          <div className="grid lg:grid-cols-[1.176fr_1fr] items-start gap-6 max-w-7xl mx-auto mt-12">
             <figure className="overflow-hidden rounded-xl border bg-white shadow-lg">
               <img
                 src={sageAskScreenshot}
                 alt="Ask Sage answering an equipment question with linked citations"
-                className="block w-full h-auto lg:aspect-[662/583] lg:object-contain lg:object-center lg:bg-[#fbfaf5]"
+                className="block w-full h-auto"
                 loading="eager"
                 decoding="async"
                 data-testid="img-sage-ask"
