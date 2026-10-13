@@ -344,7 +344,7 @@ export default function Home() {
               <img
                 src={sageAskScreenshot}
                 alt="Ask Sage answering an equipment question with linked citations"
-                className="block w-full h-auto"
+                className="block w-full h-auto lg:aspect-[662/583] lg:object-cover lg:object-center"
                 loading="eager"
                 decoding="async"
                 data-testid="img-sage-ask"
