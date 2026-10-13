@@ -303,11 +303,15 @@ export default function Home() {
       <section id="how-it-works" className="py-20 lg:py-24 bg-green-50 dark:bg-green-900/20">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-300 mb-3">A cautious second opinion</p>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">Ask Sage</h2>
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-teal-700 dark:text-teal-300 mb-3">Close the training gap with AI</p>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-how-headline">
+              <span className="block">AI Offers Solutions to Solve Problems.</span>
+              <span className="block text-[#4C7FF0]">People Choose the Right Solutions.</span>
+            </h2>
             <p className="text-lg text-muted-foreground">
-              Bring a component, process question, or repair decision. Sage searches public ASH knowledge sources, cites supporting evidence, and says when the available information is not enough to establish an answer.
+              Sage, an agentic RAG AI app, searches relevant technical sources and returns answers with cited evidence — so engineers get up to speed faster and make better decisions. Newer employees contribute sooner, expanding their own judgment instead of waiting years to build it.
             </p>
+            <p className="text-sm text-muted-foreground mt-3">Example shown: Ask Sage for equipment, process, and repair questions.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-8 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border">
