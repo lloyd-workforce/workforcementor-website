@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/card";
 import verimentraScreenshot from "@assets/image_1783386615754.webp";
 import sageAskScreenshot from "@assets/image_1791923709724.png";
-import gridSignalScreenshot from "@assets/GridSignal_screenshot_1791929065085.png";
-import bellevueOperaScreenshot from "@assets/Bellevue_Opera_Website_2026-05-03_1791929588637.png";
+import gridSignalScreenshot from "@assets/GridSignal_screenshot_1791929065085.webp";
+import bellevueOperaScreenshot from "@assets/Bellevue_Opera_Website_2026-05-03_1791929588637.webp";
 
 const projects = [
   {
@@ -83,7 +83,7 @@ function ProjectVisual({ visual, name }: { visual: (typeof projects)[number]["vi
         ? "Ask Sage answering an equipment question with linked citations"
         : visual === "verimentra"
           ? "VeriMentra AI-assisted deal room product screenshot"
-          : "Bellevue Opera homepage showing performances, programs, and the Giacomo assistant";
+          : "Bellevue Opera website home page";
 
     return (
       <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#fbfaf4]">
@@ -94,12 +94,14 @@ function ProjectVisual({ visual, name }: { visual: (typeof projects)[number]["vi
 
   if (visual === "gridsignal") {
     return (
-      <img
-        src={gridSignalScreenshot}
-        alt="GridSignal control dashboard showing live workload telemetry and microgrid status"
-        className="block h-auto w-full bg-[#0B1120]"
-        loading="lazy"
-      />
+      <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#0B1120]">
+        <img
+          src={gridSignalScreenshot}
+          alt="GridSignal live microgrid control dashboard"
+          className="h-full w-full object-contain"
+          loading="lazy"
+        />
+      </div>
     );
   }
 
