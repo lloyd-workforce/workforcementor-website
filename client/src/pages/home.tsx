@@ -339,28 +339,26 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto mt-12">
-            <figure className="rounded-xl border bg-white p-3 shadow-lg">
+          <div className="grid lg:grid-cols-2 items-start gap-6 max-w-7xl mx-auto mt-12">
+            <figure className="overflow-hidden rounded-xl border bg-white shadow-lg">
               <img
                 src={sageAskScreenshot}
                 alt="Ask Sage answering an equipment question with linked citations"
-                className="w-full h-[300px] md:h-[380px] object-contain rounded-lg bg-[#fbfaf5]"
+                className="block w-full h-auto"
                 loading="eager"
                 decoding="async"
                 data-testid="img-sage-ask"
               />
-              <figcaption className="text-sm text-muted-foreground px-2 pt-3">Ask Sage — cited answers for equipment and process questions</figcaption>
             </figure>
-            <figure className="rounded-xl border bg-white p-3 shadow-lg">
+            <figure className="overflow-hidden rounded-xl border bg-white shadow-lg">
               <img
                 src={sagePictureSearchScreenshot}
                 alt="Sage Picture Search showing advisory visual analysis of a flanged gate valve"
-                className="w-full h-[300px] md:h-[380px] object-contain rounded-lg bg-[#fbfaf5]"
+                className="block w-full h-auto"
                 loading="eager"
                 decoding="async"
                 data-testid="img-sage-picture-search"
               />
-              <figcaption className="text-sm text-muted-foreground px-2 pt-3">Picture Search — advisory visual analysis, not a verified identification</figcaption>
             </figure>
           </div>
         </div>
