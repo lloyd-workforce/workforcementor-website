@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Activity, ArrowRight, Music } from "lucide-react";
+import { ArrowRight, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/card";
 import verimentraScreenshot from "@assets/image_1783386615754.webp";
 import sageAskScreenshot from "@assets/image_1791923709724.png";
+import gridSignalScreenshot from "@assets/GridSignal_screenshot_1791929065085.png";
+import bellevueOperaScreenshot from "@assets/Bellevue_Opera_Website_2026-05-03_1791929588637.png";
 
 const projects = [
   {
@@ -69,12 +71,19 @@ const projects = [
 ] as const;
 
 function ProjectVisual({ visual, name }: { visual: (typeof projects)[number]["visual"]; name: string }) {
-  if (visual === "sage" || visual === "verimentra") {
-    const image = visual === "sage" ? sageAskScreenshot : verimentraScreenshot;
+  if (visual === "sage" || visual === "verimentra" || visual === "bellevue") {
+    const image =
+      visual === "sage"
+        ? sageAskScreenshot
+        : visual === "verimentra"
+          ? verimentraScreenshot
+          : bellevueOperaScreenshot;
     const alt =
       visual === "sage"
         ? "Ask Sage answering an equipment question with linked citations"
-        : "VeriMentra AI-assisted deal room product screenshot";
+        : visual === "verimentra"
+          ? "VeriMentra AI-assisted deal room product screenshot"
+          : "Bellevue Opera homepage showing performances, programs, and the Giacomo assistant";
 
     return (
       <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#fbfaf4]">
@@ -85,12 +94,12 @@ function ProjectVisual({ visual, name }: { visual: (typeof projects)[number]["vi
 
   if (visual === "gridsignal") {
     return (
-      <div className="flex aspect-[4/3] flex-col items-center justify-center gap-4 bg-[#0B1120] text-white">
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#4C7FF0]/40 bg-[#4C7FF0]/10">
-          <Activity className="h-10 w-10 text-[#4C7FF0]" aria-hidden="true" />
-        </div>
-        <span className="text-2xl font-bold tracking-tight">GridSignal</span>
-      </div>
+      <img
+        src={gridSignalScreenshot}
+        alt="GridSignal control dashboard showing live workload telemetry and microgrid status"
+        className="block h-auto w-full bg-[#0B1120]"
+        loading="lazy"
+      />
     );
   }
 

@@ -48,3 +48,6 @@ integrations = ["google-mail:1.0.0", "javascript_openai_ai_integrations:2.0.0"]
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[objectStorage]
+defaultBucketID = "replit-objstore-f817b9f6-289e-442b-8599-aef454e3a3e4"

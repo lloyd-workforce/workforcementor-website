@@ -1,0 +1,1 @@
+- [GridSignal video asset](gridsignal-video-storage.md) — private App Storage object; retrieve through the SDK, not from the website bundle.
