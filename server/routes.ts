@@ -3,15 +3,24 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification, sendNewsletterWelcomeEmail, sendBlueprintVisitorEmail, sendBlueprintNotificationEmail } from "./gmail";
+import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification, sendNewsletterWelcomeEmail, sendBlueprintVisitorEmail, sendBlueprintReviewNoticeEmail } from "./gmail";
 import OpenAI from "openai";
 import { Mistral } from "@mistralai/mistralai";
 import { blueprintSystemPrompt, extractBlueprintMetadata, normalizeBlueprintHeadings } from "./blueprint";
+import { clearReviewerCookie, requireReviewer, requestReviewerOtp, setReviewerCookie, verifyReviewerOtp } from "./blueprint-review-auth";
 
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
 });
+
+function appOrigin(req: any) {
+  return process.env.NODE_ENV === "production"
+    ? "https://workforcementor.com"
+    : process.env.REPLIT_DEV_DOMAIN
+      ? `https://${process.env.REPLIT_DEV_DOMAIN}`
+      : `${req.protocol}://${req.get("host")}`;
+}
 
 export async function registerRoutes(
   httpServer: Server,
@@ -188,42 +197,27 @@ export async function registerRoutes(
         organization: input.organization || null,
         blueprintMarkdown: markdown,
         blueprintData: metadata,
+        status: "pending_review",
+        workflow: input.workflow,
+        industry: input.industry,
+        constraints: input.constraints,
       });
 
-      const origin = process.env.NODE_ENV === "production"
-        ? "https://workforcementor.com"
-        : process.env.REPLIT_DEV_DOMAIN
-          ? `https://${process.env.REPLIT_DEV_DOMAIN}`
-          : `${req.protocol}://${req.get("host")}`;
-      const hostedUrl = `${origin}/blueprints/${saved.id}`;
-      void Promise.allSettled([
-        sendBlueprintVisitorEmail({
-          name: input.name,
-          email: input.email,
-          metadata,
-          hostedUrl,
-          signupUrl: `${origin}/#signup`,
-        }),
-        sendBlueprintNotificationEmail({
+      const origin = appOrigin(req);
+      void sendBlueprintReviewNoticeEmail({
           name: input.name,
           organization: input.organization,
           email: input.email,
+          industry: input.industry,
+          constraints: input.constraints,
+          workflow: input.workflow,
           markdown,
-        }),
-      ]).then((results) => {
-        results.forEach((result, index) => {
-          if (result.status === "rejected") {
-            console.error(index === 0 ? "Blueprint visitor email failed:" : "Blueprint notification email failed:", result.reason);
-          } else {
-            console.info(index === 0 ? "Blueprint visitor email sent successfully." : "Blueprint notification email sent successfully.");
-          }
-        });
-      });
+          reviewUrl: `${origin}/blueprint-review/${saved.id}`,
+        }).catch(error => console.error("Blueprint review notification failed:", error));
 
       return res.status(201).json({
         success: true,
-        blueprint: markdown,
-        blueprintId: saved.id,
+        confirmation: { name: input.name.trim().split(/\s+/)[0], email: input.email },
       });
     } catch (error) {
       console.error("Blueprint generation failed:", error);
@@ -264,7 +258,7 @@ export async function registerRoutes(
     const id = z.string().uuid().safeParse(req.params.id);
     if (!id.success) return res.status(404).json({ error: "Blueprint not found" });
     const blueprint = await storage.getBlueprint(id.data);
-    if (!blueprint) return res.status(404).json({ error: "Blueprint not found" });
+    if (!blueprint || blueprint.status !== "approved") return res.status(404).json({ error: "Blueprint not found" });
     return res.json({
       id: blueprint.id,
       name: blueprint.name,
@@ -272,6 +266,154 @@ export async function registerRoutes(
       metadata: blueprint.blueprintData,
       createdAt: blueprint.createdAt,
     });
+  });
+
+  app.post("/api/blueprint-review/request-code", async (req, res) => {
+    const parsed = z.object({ email: z.string().trim().email() }).safeParse(req.body);
+    if (parsed.success) {
+      try { await requestReviewerOtp(parsed.data.email); }
+      catch (error) { console.error("Reviewer OTP delivery failed:", error); }
+    }
+    return res.status(202).json({ message: "If this address is authorized, a code has been sent." });
+  });
+
+  app.post("/api/blueprint-review/verify-code", async (req, res) => {
+    const parsed = z.object({ email: z.string().trim().email(), code: z.string() }).safeParse(req.body);
+    if (!parsed.success || !(await verifyReviewerOtp(parsed.data.email, parsed.data.code))) {
+      return res.status(401).json({ error: "Invalid or expired code." });
+    }
+    setReviewerCookie(res);
+    return res.json({ success: true });
+  });
+
+  app.post("/api/blueprint-review/logout", requireReviewer, (_req, res) => {
+    clearReviewerCookie(res);
+    return res.json({ success: true });
+  });
+
+  app.get("/api/blueprint-review/session", requireReviewer, (_req, res) => res.json({ authenticated: true }));
+
+  app.get("/api/blueprint-review", requireReviewer, async (req, res) => {
+    const status = typeof req.query.status === "string" ? req.query.status : "all";
+    const rows = await storage.listBlueprints();
+    const result = status === "all" ? rows : rows.filter(row => row.status === status);
+    return res.json(result.map(row => ({
+      id: row.id, name: row.name, organization: row.organization, email: row.email,
+      createdAt: row.createdAt, status: row.status,
+    })));
+  });
+
+  app.get("/api/blueprint-review/:id", requireReviewer, async (req, res) => {
+    const id = z.string().uuid().safeParse(req.params.id);
+    if (!id.success) return res.status(404).json({ error: "Blueprint not found." });
+    const row = await storage.getBlueprint(id.data);
+    if (!row) return res.status(404).json({ error: "Blueprint not found." });
+    return res.json(row);
+  });
+
+  const reviewPatchSchema = z.object({
+    blueprintMarkdown: z.string().min(1),
+    blueprintData: z.object({
+      one_sentence: z.string().optional(),
+      highlights: z.array(z.object({ title: z.string(), description: z.string() })).max(4).optional(),
+      timeline: z.string().optional(),
+      cost_range: z.string().optional(),
+    }),
+    reviewerNotes: z.string().optional(),
+  });
+
+  app.put("/api/blueprint-review/:id", requireReviewer, async (req, res) => {
+    const parsedId = z.string().uuid().safeParse(req.params.id);
+    const parsed = reviewPatchSchema.safeParse(req.body);
+    if (!parsedId.success || !parsed.success) return res.status(400).json({ error: "Invalid draft." });
+    const row = await storage.updateBlueprint(parsedId.data, {
+      blueprintMarkdown: normalizeBlueprintHeadings(parsed.data.blueprintMarkdown),
+      blueprintData: parsed.data.blueprintData,
+      reviewerNotes: parsed.data.reviewerNotes || null,
+      status: "pending_review",
+      approvedAt: null,
+      emailSentAt: null,
+    });
+    return row ? res.json({ success: true }) : res.status(404).json({ error: "Blueprint not found." });
+  });
+
+  app.post("/api/blueprint-review/:id/regenerate", requireReviewer, async (req, res) => {
+    const parsedId = z.string().uuid().safeParse(req.params.id);
+    if (!parsedId.success) return res.status(404).json({ error: "Blueprint not found." });
+    const row = await storage.getBlueprint(parsedId.data);
+    if (!row) return res.status(404).json({ error: "Blueprint not found." });
+    if (!process.env.MISTRAL_API_KEY) return res.status(500).json({ error: "AI service not configured." });
+    try {
+      const mistral = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+      const response = await mistral.chat.complete({
+        model: "mistral-large-latest", temperature: 0.7, maxTokens: 3000,
+        messages: [
+          { role: "system", content: blueprintSystemPrompt },
+          { role: "user", content: `Workflow: ${row.workflow}\nIndustry: ${row.industry || "Not specified"}\nConstraints: ${row.constraints || "Not specified"}` },
+        ],
+      });
+      const raw = response.choices?.[0]?.message?.content;
+      const generated = Array.isArray(raw) ? raw.map(part => ("text" in part ? part.text : "")).join("") : raw;
+      if (typeof generated !== "string" || !generated.trim()) return res.status(502).json({ error: "The AI service returned an empty blueprint." });
+      const result = extractBlueprintMetadata(generated);
+      const saved = await storage.updateBlueprint(row.id, {
+        blueprintMarkdown: normalizeBlueprintHeadings(result.markdown),
+        blueprintData: result.metadata,
+        status: "pending_review",
+        approvedAt: null,
+        emailSentAt: null,
+      });
+      return res.json({ blueprintMarkdown: saved?.blueprintMarkdown, blueprintData: saved?.blueprintData });
+    } catch (error) {
+      console.error("Blueprint regeneration failed:", error);
+      return res.status(500).json({ error: "Unable to regenerate this blueprint." });
+    }
+  });
+
+  async function deliverApprovedBlueprint(id: string, req: any, res: any) {
+    const row = await storage.getBlueprint(id);
+    if (!row || row.status !== "approved") return res.status(404).json({ error: "Approved blueprint not found." });
+    const origin = appOrigin(req);
+    try {
+      await sendBlueprintVisitorEmail({
+        name: row.name, email: row.email, metadata: row.blueprintData,
+        hostedUrl: `${origin}/blueprints/${row.id}`, signupUrl: `${origin}/#signup`,
+      });
+      await storage.updateBlueprint(row.id, { emailSentAt: new Date() });
+      return res.json({ success: true, emailSent: true });
+    } catch (error) {
+      console.error("Approved blueprint email failed:", error);
+      return res.status(502).json({ success: false, emailSent: false, error: "Blueprint approved, but the visitor email could not be sent. Resend it when ready." });
+    }
+  }
+
+  app.post("/api/blueprint-review/:id/approve", requireReviewer, async (req, res) => {
+    const id = z.string().uuid().safeParse(req.params.id);
+    const parsed = reviewPatchSchema.safeParse(req.body);
+    if (!id.success || !parsed.success) return res.status(400).json({ error: "Invalid approval data." });
+    const approved = await storage.updateBlueprint(id.data, {
+      blueprintMarkdown: normalizeBlueprintHeadings(parsed.data.blueprintMarkdown),
+      blueprintData: parsed.data.blueprintData,
+      reviewerNotes: parsed.data.reviewerNotes || null,
+      status: "approved",
+      approvedAt: new Date(),
+    });
+    if (!approved) return res.status(404).json({ error: "Blueprint not found." });
+    return deliverApprovedBlueprint(approved.id, req, res);
+  });
+
+  app.post("/api/blueprint-review/:id/resend", requireReviewer, async (req, res) => {
+    const id = z.string().uuid().safeParse(req.params.id);
+    if (!id.success) return res.status(404).json({ error: "Blueprint not found." });
+    return deliverApprovedBlueprint(id.data, req, res);
+  });
+
+  app.post("/api/blueprint-review/:id/reject", requireReviewer, async (req, res) => {
+    const id = z.string().uuid().safeParse(req.params.id);
+    const parsed = z.object({ reviewerNotes: z.string().optional() }).safeParse(req.body);
+    if (!id.success || !parsed.success) return res.status(400).json({ error: "Invalid rejection." });
+    const row = await storage.updateBlueprint(id.data, { status: "rejected", reviewerNotes: parsed.data.reviewerNotes || null, approvedAt: null });
+    return row ? res.json({ success: true }) : res.status(404).json({ error: "Blueprint not found." });
   });
 
   return httpServer;

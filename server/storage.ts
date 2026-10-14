@@ -7,16 +7,23 @@ import {
   type InsertNewsletterSubscription,
   type NewsletterSubscription,
   blueprints,
+  blueprintOtpCodes,
   type Blueprint,
   type InsertBlueprint,
 } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { and, desc, eq, gt, sql } from "drizzle-orm";
 
 export interface IStorage {
   createContactSubmission(contact: InsertContactSubmission): Promise<ContactSubmission>;
   createNewsletterSubscription(sub: InsertNewsletterSubscription): Promise<NewsletterSubscription>;
   createBlueprint(blueprint: InsertBlueprint): Promise<Blueprint>;
   getBlueprint(id: string): Promise<Blueprint | undefined>;
+  listBlueprints(): Promise<Blueprint[]>;
+  updateBlueprint(id: string, patch: Partial<Pick<Blueprint, "blueprintMarkdown" | "blueprintData" | "reviewerNotes" | "status" | "approvedAt" | "emailSentAt" | "updatedAt">>): Promise<Blueprint | undefined>;
+  createOtp(email: string, codeHash: string, expiresAt: Date): Promise<void>;
+  countRecentOtps(email: string, since: Date): Promise<number>;
+  latestOtp(email: string, now: Date): Promise<typeof blueprintOtpCodes.$inferSelect | undefined>;
+  updateOtp(id: number, patch: Partial<Pick<typeof blueprintOtpCodes.$inferSelect, "attempts" | "used">>): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -44,6 +51,36 @@ export class DatabaseStorage implements IStorage {
   async getBlueprint(id: string): Promise<Blueprint | undefined> {
     const [saved] = await db.select().from(blueprints).where(eq(blueprints.id, id)).limit(1);
     return saved;
+  }
+
+  async listBlueprints(): Promise<Blueprint[]> {
+    return db.select().from(blueprints).orderBy(desc(blueprints.createdAt));
+  }
+
+  async updateBlueprint(id: string, patch: Partial<Pick<Blueprint, "blueprintMarkdown" | "blueprintData" | "reviewerNotes" | "status" | "approvedAt" | "emailSentAt" | "updatedAt">>): Promise<Blueprint | undefined> {
+    const [saved] = await db.update(blueprints).set({ ...patch, updatedAt: new Date() }).where(eq(blueprints.id, id)).returning();
+    return saved;
+  }
+
+  async createOtp(email: string, codeHash: string, expiresAt: Date): Promise<void> {
+    await db.insert(blueprintOtpCodes).values({ email, codeHash, expiresAt });
+  }
+
+  async countRecentOtps(email: string, since: Date): Promise<number> {
+    const [row] = await db.select({ count: sql<number>`count(*)` }).from(blueprintOtpCodes)
+      .where(and(eq(blueprintOtpCodes.email, email), gt(blueprintOtpCodes.createdAt, since)));
+    return Number(row?.count ?? 0);
+  }
+
+  async latestOtp(email: string, now: Date) {
+    const [row] = await db.select().from(blueprintOtpCodes)
+      .where(and(eq(blueprintOtpCodes.email, email), eq(blueprintOtpCodes.used, false), gt(blueprintOtpCodes.expiresAt, now)))
+      .orderBy(desc(blueprintOtpCodes.createdAt)).limit(1);
+    return row;
+  }
+
+  async updateOtp(id: number, patch: Partial<Pick<typeof blueprintOtpCodes.$inferSelect, "attempts" | "used">>): Promise<void> {
+    await db.update(blueprintOtpCodes).set(patch).where(eq(blueprintOtpCodes.id, id));
   }
 }
 

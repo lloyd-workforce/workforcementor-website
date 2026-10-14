@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp, uuid, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, uuid, jsonb, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { sql } from "drizzle-orm";
@@ -82,12 +82,31 @@ export const blueprints = pgTable("blueprints", {
   organization: text("organization"),
   blueprintMarkdown: text("blueprint_markdown").notNull(),
   blueprintData: jsonb("blueprint_data").$type<BlueprintMetadata>().notNull().default(sql`'{}'::jsonb`),
+  status: text("status").notNull().default("pending_review"),
+  workflow: text("workflow").notNull().default(""),
+  industry: text("industry").notNull().default(""),
+  constraints: text("constraints").notNull().default(""),
+  reviewerNotes: text("reviewer_notes"),
+  approvedAt: timestamp("approved_at"),
+  emailSentAt: timestamp("email_sent_at"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const blueprintOtpCodes = pgTable("blueprint_otp_codes", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull(),
+  codeHash: text("code_hash").notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  used: boolean("used").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
 export const insertBlueprintSchema = createInsertSchema(blueprints).omit({
   id: true,
   createdAt: true,
+  updatedAt: true,
 });
 
 export type Blueprint = typeof blueprints.$inferSelect;

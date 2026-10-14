@@ -182,6 +182,9 @@ export function getRouteMeta(reqPath: string): RouteMeta {
     const title = "Agentic AI App Blueprint | Workforce Mentor";
     return { ...routes["/"], title, description: "A saved Workforce Mentor agentic AI app blueprint.", canonical: `${BASE}${clean}`, ogTitle: title, ogDescription: "A saved Workforce Mentor agentic AI app blueprint.", ogUrl: `${BASE}${clean}`, noindex: true };
   }
+  if (clean === "/blueprint-review" || /^\/blueprint-review\/[^/]+$/.test(clean)) {
+    return { ...routes["/"], title: "Blueprint Review | Workforce Mentor", description: "Private blueprint review.", canonical: `${BASE}${clean}`, ogTitle: "Blueprint Review | Workforce Mentor", ogDescription: "Private blueprint review.", ogUrl: `${BASE}${clean}`, noindex: true };
+  }
   return routes[clean] ?? routes["/"];
 }
 

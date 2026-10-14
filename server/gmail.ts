@@ -1,5 +1,6 @@
 // Gmail integration for Workforce Mentor contact notifications
 import { google } from 'googleapis';
+import { BLUEPRINT_REVIEWER_EMAIL } from "./config";
 
 let connectionSettings: any;
 
@@ -632,8 +633,63 @@ ${data.markdown}`;
     requestBody: {
       raw: encodeRawMessage([
         'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
-        "To: lloyd@workforcementor.com",
+        `To: ${BLUEPRINT_REVIEWER_EMAIL}`,
         `Subject: ${encodeSubject(subject)}`,
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=utf-8",
+        "",
+        body,
+      ]),
+    },
+  });
+}
+
+export async function sendBlueprintOtpEmail(email: string, code: string) {
+  const html = `<p>Your Workforce Mentor review sign-in code is <strong>${escapeHtml(code)}</strong>.</p><p>It expires in 10 minutes and can be used once.</p>`;
+  const gmail = await getUncachableGmailClient();
+  await gmail.users.messages.send({
+    userId: "me",
+    requestBody: {
+      raw: encodeRawMessage([
+        'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
+        `To: ${email}`,
+        `Subject: ${encodeSubject("Your Workforce Mentor review sign-in code")}`,
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=utf-8",
+        "",
+        html,
+      ]),
+    },
+  });
+}
+
+export async function sendBlueprintReviewNoticeEmail(data: {
+  name: string; organization: string; email: string; industry: string; constraints: string;
+  workflow: string; markdown: string; reviewUrl: string;
+}) {
+  const body = `Blueprint awaiting review
+
+Name: ${data.name}
+Organization: ${data.organization || "Not provided"}
+Email: ${data.email}
+Industry: ${data.industry || "Not specified"}
+Constraints: ${data.constraints || "Not specified"}
+
+Original workflow:
+${data.workflow}
+
+Generated blueprint:
+${data.markdown}
+
+Review: ${data.reviewUrl}`;
+  const gmail = await getUncachableGmailClient();
+  await gmail.users.messages.send({
+    userId: "me",
+    requestBody: {
+      raw: encodeRawMessage([
+        '"Lloyd Spencer" <lloyd@workforcementor.com>',
+        "To: lloyd@workforcementor.com",
+        `Subject: ${encodeSubject(`Blueprint awaiting review - ${data.name}${data.organization ? ` (${data.organization})` : ""}`)}`,
         "MIME-Version: 1.0",
         "Content-Type: text/plain; charset=utf-8",
         "",
