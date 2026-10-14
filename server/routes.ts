@@ -4,15 +4,9 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification, sendNewsletterWelcomeEmail, sendBlueprintVisitorEmail, sendBlueprintReviewNoticeEmail } from "./gmail";
-import OpenAI from "openai";
 import { Mistral } from "@mistralai/mistralai";
 import { blueprintSystemPrompt, extractBlueprintMetadata, normalizeBlueprintHeadings } from "./blueprint";
 import { clearReviewerCookie, requireReviewer, requestReviewerOtp, setReviewerCookie, verifyReviewerOtp } from "./blueprint-review-auth";
-
-const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
 
 function appOrigin(req: any) {
   return process.env.NODE_ENV === "production"
@@ -122,8 +116,14 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Text is required" });
       }
 
-      const response = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+      if (!process.env.MISTRAL_API_KEY) {
+        return res.status(500).json({ error: "AI service not configured" });
+      }
+      const mistral = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+      const response = await mistral.chat.complete({
+        model: "mistral-small-latest",
+        temperature: 0.5,
+        maxTokens: 1024,
         messages: [
           {
             role: "system",
@@ -131,13 +131,20 @@ export async function registerRoutes(
           },
           {
             role: "user",
-            content: text
+            content: text,
           }
         ],
-        max_tokens: 1024,
       });
 
-      const improvedText = response.choices[0]?.message?.content || text;
+      const content = response.choices?.[0]?.message?.content;
+      const improvedText = typeof content === "string"
+        ? content
+        : Array.isArray(content)
+          ? content.map((part) => ("text" in part ? part.text : "")).join("")
+          : "";
+      if (!improvedText.trim()) {
+        return res.status(502).json({ error: "The AI service returned an empty response" });
+      }
       res.json({ improvedText });
     } catch (error) {
       console.error("Error improving text:", error);
