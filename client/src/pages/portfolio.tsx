@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { PortfolioPositioning, PortfolioProjects } from "@/components/portfolio-sections";
 import { ArrowRight, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -162,96 +163,8 @@ export default function Portfolio() {
       </nav>
 
       <main>
-        <header className="mx-auto max-w-4xl px-4 pb-12 pt-16 text-center sm:px-6 sm:pt-20">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#4C7FF0]">Portfolio</p>
-          <h1 className="mb-5 text-3xl font-extrabold leading-tight text-white sm:text-5xl" data-testid="text-portfolio-title">
-            Platforms and Projects
-          </h1>
-          <p className="mx-auto max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Agentic AI platforms and client work, each built so people get up to speed faster and make better decisions. AI offers solutions; people choose the right ones.
-          </p>
-        </header>
-
-        <section aria-label="Portfolio projects" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <Card
-                key={project.name}
-                className="flex h-full flex-col overflow-hidden border-slate-200 bg-white text-slate-900 shadow-sm transition-shadow hover:shadow-lg"
-                data-testid={`card-project-${project.visual}`}
-              >
-                <ProjectVisual visual={project.visual} name={project.name} />
-                <CardHeader className="space-y-3 pb-3">
-                  <span className="w-fit rounded-full bg-[#4C7FF0]/10 px-3 py-1 text-xs font-semibold text-[#315FC0]">
-                    {project.tag}
-                  </span>
-                  <CardTitle className="text-2xl font-bold text-[#0B1120]">{project.name}</CardTitle>
-                  <CardDescription className="text-sm leading-relaxed text-slate-600">
-                    {project.summary}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-1 flex-col pt-0">
-                  <ul className="mb-6 space-y-3 pl-5 text-sm leading-relaxed text-slate-700 marker:text-[#4C7FF0]">
-                    {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                  </ul>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4">
-                    <p className="text-sm text-slate-600">
-                      <span className="font-semibold text-[#0B1120]">Status:</span> {project.status}
-                    </p>
-                    <Button asChild className="bg-[#4C7FF0] text-white hover:bg-[#3e6edb]">
-                      <a href={project.url} target="_blank" rel="noopener noreferrer">
-                        Visit site <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                      </a>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-t border-white/10 bg-slate-900/80 px-4 py-14 sm:px-6" data-testid="section-portfolio-cta">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-            <article className="flex h-full flex-col rounded-3xl bg-[#162238] p-7 shadow-xl shadow-black/20 sm:p-8">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
-                1 · Identify
-              </p>
-              <h2 className="mb-4 text-2xl font-bold leading-tight text-white">
-                Identify business problems that cross boundaries
-              </h2>
-              <p className="text-sm leading-relaxed text-[#C4CDDC]">
-                Look for complex problems where the information is scattered across multiple teams, groups or organizations. That&apos;s especially where AI helps businesses.
-              </p>
-            </article>
-
-            <article className="flex h-full flex-col rounded-3xl bg-[#162238] p-7 shadow-xl shadow-black/20 sm:p-8">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
-                2 · Prototype
-              </p>
-              <h2 className="mb-4 text-2xl font-bold leading-tight text-white">
-                Prototype before you invest
-              </h2>
-              <p className="text-sm leading-relaxed text-[#C4CDDC]">
-                Use prototype AI applications and simulations to augment proposals and specifications. Assess how AI can improve workflow processes and draft a credible plan before you commit resources.
-              </p>
-            </article>
-
-            <article className="flex h-full flex-col rounded-3xl bg-[#162238] p-7 shadow-xl shadow-black/20 sm:p-8">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#C9A86A]">
-                3 · Get Guidance
-              </p>
-              <h2 className="mb-4 text-2xl font-bold leading-tight text-white">Give me a call</h2>
-              <p className="mb-6 text-sm leading-relaxed text-[#C4CDDC]">
-                I can help guide the process, develop a prototype with your team(s), select the right AI tools, and assess how AI could help your business grow.
-              </p>
-              <Button asChild className="mt-auto w-fit bg-[#F0B93C] text-[#0B1120] hover:bg-[#e2aa2e]">
-                <a href="/#signup">
-                  Get in touch <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
-            </article>
-          </div>
-        </section>
+        <PortfolioProjects />
+        <PortfolioPositioning />
       </main>
 
       <footer className="border-t border-white/10 py-6 text-center text-xs text-slate-500">
