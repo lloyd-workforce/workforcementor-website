@@ -178,6 +178,11 @@ export function getRouteMeta(reqPath: string): RouteMeta {
     const description = "Design an agentic AI app for a real workflow, with clear human review and decision points, practical guardrails, and a five-day prototype plan.";
     return { ...routes["/"], title, description, canonical: `${BASE}/blueprint`, ogTitle: title, ogDescription: description, ogUrl: `${BASE}/blueprint` };
   }
+  if (clean === "/sample-blueprint") {
+    const title = "Free AI Tutoring Planner Sample Blueprint | Workforce Mentor";
+    const description = "See a 13-page sample agentic AI app blueprint for an AI tutoring planner, with three agents, human approvals, student privacy safeguards, a staged build plan, and acceptance tests.";
+    return { ...routes["/"], title, description, canonical: `${BASE}/sample-blueprint`, ogTitle: title, ogDescription: description, ogUrl: `${BASE}/sample-blueprint` };
+  }
   if (/^\/blueprints\/[^/]+$/.test(clean)) {
     const title = "Agentic AI App Blueprint | Workforce Mentor";
     return { ...routes["/"], title, description: "A saved Workforce Mentor agentic AI app blueprint.", canonical: `${BASE}${clean}`, ogTitle: title, ogDescription: "A saved Workforce Mentor agentic AI app blueprint.", ogUrl: `${BASE}${clean}`, noindex: true };

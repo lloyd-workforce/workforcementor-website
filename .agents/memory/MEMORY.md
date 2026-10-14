@@ -1,1 +1,2 @@
 - [GridSignal video asset](gridsignal-video-storage.md) — private App Storage object; retrieve through the SDK, not from the website bundle.
+- [Sample blueprint email provider](sample-blueprint-email-provider.md) — the sample offer uses the existing Gmail connector; do not add SendGrid unless the user changes this choice.

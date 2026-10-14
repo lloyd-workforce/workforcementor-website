@@ -5,6 +5,11 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification, sendNewsletterWelcomeEmail, sendBlueprintVisitorEmail, sendBlueprintReviewNoticeEmail } from "./gmail";
 import { Mistral } from "@mistralai/mistralai";
+import { createHash, createHmac, randomBytes } from "node:crypto";
+import {
+  sendSampleBlueprintEmail,
+  sendSampleBlueprintNotification,
+} from "./gmail";
 import { blueprintSystemPrompt, extractBlueprintMetadata, normalizeBlueprintHeadings } from "./blueprint";
 import { clearReviewerCookie, requireReviewer, requestReviewerOtp, setReviewerCookie, verifyReviewerOtp } from "./blueprint-review-auth";
 
@@ -27,10 +32,97 @@ export async function registerRoutes(
   });
 
   app.get("/sitemap.xml", (_req, res) => {
-    res.type("application/xml").send(
+    const sitemap =
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://www.workforcementor.com/</loc>\n    <lastmod>2026-03-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n  <url>\n    <loc>https://www.workforcementor.com/about</loc>\n    <lastmod>2026-03-14</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n  <url>\n    <loc>https://www.workforcementor.com/portfolio</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n  <url>\n    <loc>https://www.workforcementor.com/blueprint</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.workforcementor.com/privacy</loc>\n    <lastmod>2026-03-14</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.4</priority>\n  </url>\n</urlset>\n`
-    );
+    ;
+    res.type("application/xml").send(sitemap.replace("</urlset>", `  <url>\n    <loc>https://www.workforcementor.com/sample-blueprint</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>`));
   });
+
+  app.get("/assets/Workforce_Mentor_Blueprint_-_AI_Tutoring_Planner.pdf", (_req, res) => res.sendStatus(404));
+  app.get("/assets/Workforce_Mentor_Blueprint_AI_Tutoring_Planner.pdf", (_req, res) => res.sendStatus(404));
+
+  app.post("/api/sample-blueprint", async (req, res) => {
+    const ip = req.ip || req.socket.remoteAddress || "unknown";
+    const ipHash = createHmac("sha256", process.env.SESSION_SECRET || "workforce-mentor-rate-limit")
+      .update(ip).digest("hex");
+    const withinLimit = await storage.registerSampleRequestIp(ipHash, new Date(Date.now() - 60 * 60 * 1000), 3);
+    if (!withinLimit) return res.status(429).json({ error: "Too many requests. Please try again later." });
+
+    const schema = z.object({
+      email: z.string().trim().toLowerCase().email().max(254),
+      firstName: z.string().trim().max(100).optional().default(""),
+      consent: z.boolean().default(false),
+      source: z.enum(["home", "sample-blueprint"]),
+      website: z.string().optional().default(""),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: "Please enter a valid email address." });
+    const { email, firstName, consent, source, website } = parsed.data;
+    if (website.trim()) return res.json({ success: true });
+
+    const unsubscribeToken = randomBytes(32).toString("base64url");
+    const unsubscribeTokenHash = createHash("sha256").update(unsubscribeToken).digest("hex");
+    let request: { id: string; duplicate: boolean };
+    try {
+      request = await storage.beginSampleBlueprintRequest({
+        email,
+        firstName: firstName || null,
+        consent,
+        source,
+        unsubscribeTokenHash,
+      }, new Date(Date.now() - 24 * 60 * 60 * 1000));
+    } catch {
+      console.error("Sample blueprint request could not be stored.");
+      return res.status(500).json({ error: "I couldn't process that request. Please try again." });
+    }
+
+    if (!request.duplicate) {
+      try {
+        const origin = process.env.NODE_ENV === "production"
+          ? "https://workforcementor.com"
+          : process.env.REPLIT_DEV_DOMAIN
+            ? `https://${process.env.REPLIT_DEV_DOMAIN}`
+            : `${req.protocol}://${req.get("host")}`;
+        const messageId = await sendSampleBlueprintEmail({
+          email,
+          firstName,
+          unsubscribeUrl: `${origin}/api/sample-blueprint/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`,
+        });
+        await storage.finishSampleBlueprintRequest(request.id, "sent", messageId);
+      } catch (error) {
+        await storage.finishSampleBlueprintRequest(request.id, "failed");
+        console.error("Sample blueprint email delivery failed:", error instanceof Error ? error.name : "unknown");
+        void sendSampleBlueprintNotification({ email, firstName, consent, source, status: "failed" })
+          .then(() => console.info("Sample blueprint request notification sent."))
+          .catch(err => console.error("Sample blueprint request notification failed:", err instanceof Error ? err.name : "unknown"));
+        return res.status(502).json({ error: "I couldn't send the sample just now. Please try again." });
+      }
+    }
+
+    void sendSampleBlueprintNotification({
+      email, firstName, consent, source, status: request.duplicate ? "duplicate" : "sent",
+    })
+      .then(() => console.info("Sample blueprint request notification sent."))
+      .catch(err => console.error("Sample blueprint request notification failed:", err instanceof Error ? err.name : "unknown"));
+    return res.json({ success: true });
+  });
+
+  app.get("/api/sample-blueprint/unsubscribe", (req, res) => {
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    const safeToken = /^[A-Za-z0-9_-]{40,60}$/.test(token);
+    res.type("html").send(`<!doctype html><html><head><meta name="viewport" content="width=device-width"><title>Unsubscribe | Workforce Mentor</title></head><body style="font:16px Arial,sans-serif;color:#0B1120;max-width:560px;margin:12vh auto;padding:24px"><h1>Unsubscribe from updates</h1><p>Confirm that you want to stop occasional Workforce Mentor updates.</p>${safeToken ? `<form method="post" action="/api/sample-blueprint/unsubscribe"><input type="hidden" name="token" value="${token}"><button style="background:#0B1120;color:white;padding:12px 18px;border:0;border-radius:8px">Unsubscribe</button></form>` : "<p>This unsubscribe link is invalid.</p>"}</body></html>`);
+  });
+
+  app.post("/api/sample-blueprint/unsubscribe", async (req, res) => {
+    const token = typeof req.body?.token === "string" ? req.body.token : "";
+    if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return res.status(400).send("Invalid unsubscribe link.");
+    const tokenHash = createHash("sha256").update(token).digest("hex");
+    const email = await storage.getSampleRequestEmailByUnsubscribeHash(tokenHash);
+    if (!email) return res.status(404).send("This unsubscribe link is invalid or expired.");
+    await storage.unsubscribeSampleEmail(email);
+    return res.type("html").send("<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width\"><title>Unsubscribed | Workforce Mentor</title></head><body style=\"font:16px Arial,sans-serif;color:#0B1120;max-width:560px;margin:12vh auto;padding:24px\"><h1>You’re unsubscribed</h1><p>I won’t send you occasional Workforce Mentor updates.</p></body></html>");
+  });
+
   app.post(api.contact.create.path, async (req, res) => {
     try {
       const input = api.contact.create.input.parse(req.body);

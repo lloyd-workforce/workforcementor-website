@@ -14,7 +14,7 @@ export function serveStatic(app: Express) {
   // Let the fallback handle / so its route-specific metadata is injected.
   app.use(express.static(distPath, { index: false }));
 
-  const spaRoutes = new Set(["/", "/about", "/privacy", "/portfolio", "/blueprint", "/blueprint-review"]);
+  const spaRoutes = new Set(["/", "/about", "/privacy", "/portfolio", "/blueprint", "/blueprint-review", "/sample-blueprint"]);
 
   // Inject metadata only for known SPA routes; unknown URLs must return 404.
   app.use("*", (req, res) => {

@@ -103,6 +103,32 @@ export const blueprintOtpCodes = pgTable("blueprint_otp_codes", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const sampleBlueprintRequests = pgTable("sample_blueprint_requests", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  email: text("email").notNull(),
+  firstName: text("first_name"),
+  consent: boolean("consent").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  source: text("source").notNull(),
+  sendStatus: text("send_status").notNull().default("pending"),
+  providerMessageId: text("provider_message_id"),
+  unsubscribeTokenHash: text("unsubscribe_token_hash").notNull(),
+});
+
+export const sampleBlueprintIpRateLimits = pgTable("sample_blueprint_ip_rate_limits", {
+  id: serial("id").primaryKey(),
+  ipHash: text("ip_hash").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertSampleBlueprintRequestSchema = createInsertSchema(sampleBlueprintRequests).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type SampleBlueprintRequest = typeof sampleBlueprintRequests.$inferSelect;
+export type InsertSampleBlueprintRequest = z.infer<typeof insertSampleBlueprintRequestSchema>;
+
 export const insertBlueprintSchema = createInsertSchema(blueprints).omit({
   id: true,
   createdAt: true,

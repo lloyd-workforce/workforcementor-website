@@ -10,6 +10,7 @@ import Privacy from "@/pages/privacy";
 import Portfolio from "@/pages/portfolio";
 import Blueprint, { HostedBlueprint } from "@/pages/blueprint";
 import BlueprintReview from "@/pages/blueprint-review";
+import SampleBlueprintPage from "@/pages/sample-blueprint";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/blueprints/:id" component={HostedBlueprint} />
       <Route path="/blueprint-review" component={BlueprintReview} />
       <Route path="/blueprint-review/:id" component={BlueprintReview} />
+      <Route path="/sample-blueprint" component={SampleBlueprintPage} />
       <Route component={NotFound} />
     </Switch>
   );

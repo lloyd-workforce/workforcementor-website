@@ -42,6 +42,7 @@ import {
   Shield,
 } from "lucide-react";
 import NewsletterSegmented from "@/components/newsletter-segmented";
+import { SampleBlueprintOffer } from "@/components/sample-blueprint-offer";
 import heroImg1 from "@assets/image_1783390523274.webp";
 import heroImg2 from "@assets/image_1783390504663.webp";
 import verimentraScreenshot from "@assets/image_1783386615754.webp";
@@ -521,6 +522,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SampleBlueprintOffer source="home" />
 
       {/* Final CTA - Sign Up */}
       <section id="signup" className="py-20 lg:py-24 bg-gradient-to-br from-blue-900 via-slate-800 to-slate-900 text-white">

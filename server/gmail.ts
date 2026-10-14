@@ -1,6 +1,9 @@
 // Gmail integration for Workforce Mentor contact notifications
 import { google } from 'googleapis';
 import { BLUEPRINT_REVIEWER_EMAIL } from "./config";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
 
 let connectionSettings: any;
 
@@ -557,6 +560,101 @@ function encodeRawMessage(lines: string[]): string {
 
 function encodeSubject(subject: string): string {
   return `=?UTF-8?B?${Buffer.from(subject.replace(/[\r\n]+/g, " ")).toString("base64")}?=`;
+}
+
+const SAMPLE_BLUEPRINT_ADDRESS = "13110 Northeast 177th Place, #145, Woodinville, WA 98072";
+const SAMPLE_BLUEPRINT_FILENAME = "Workforce_Mentor_Blueprint_-_AI_Tutoring_Planner.pdf";
+
+export async function sendSampleBlueprintEmail(data: {
+  email: string;
+  firstName: string;
+  unsubscribeUrl: string;
+}) {
+  const assetDirectory = process.env.NODE_ENV === "production" ? "dist/server-assets" : "server/assets";
+  const pdf = await readFile(path.resolve(assetDirectory, SAMPLE_BLUEPRINT_FILENAME));
+  const boundary = `wm-${randomUUID()}`;
+  const greeting = data.firstName ? `Hi ${data.firstName},` : "Hi,";
+  const text = `${greeting}
+
+Here's your sample Workforce Mentor Blueprint for an AI Tutoring Planner. It shows how I take a rough app idea and turn it into a buildable plan: three agents with narrow jobs, a rule that people approve before agents act, built-in privacy protections for children, a safeguard for every likely failure, and a staged build where you decide before each next dollar is spent.
+
+If you have an agentic AI app in mind, I'd be glad to design one for you: https://workforcementor.com/blueprint
+
+— Lloyd Spencer, Founder, Workforce Mentor
+
+Workforce Mentor, ${SAMPLE_BLUEPRINT_ADDRESS}
+Unsubscribe from occasional updates: ${data.unsubscribeUrl}`;
+  const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#0B1120;line-height:1.6">
+    <p>${escapeHtml(greeting)}</p>
+    <p>Here's your sample Workforce Mentor Blueprint for an AI Tutoring Planner. It shows how I take a rough app idea and turn it into a buildable plan: three agents with narrow jobs, a rule that people approve before agents act, built-in privacy protections for children, a safeguard for every likely failure, and a staged build where you decide before each next dollar is spent.</p>
+    <p>If you have an agentic AI app in mind, I'd be glad to design one for you: <a href="https://workforcementor.com/blueprint">https://workforcementor.com/blueprint</a></p>
+    <p>— Lloyd Spencer, Founder, Workforce Mentor</p>
+    <hr><p style="font-size:12px;color:#64748b">Workforce Mentor<br>${escapeHtml(SAMPLE_BLUEPRINT_ADDRESS)}<br><a href="${escapeHtml(data.unsubscribeUrl)}">Unsubscribe from occasional updates</a></p>
+  </body></html>`;
+  const attachment = pdf.toString("base64").match(/.{1,76}/g)?.join("\r\n") || "";
+  const raw = encodeRawMessage([
+    'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
+    'Reply-To: "Lloyd Spencer" <lloyd@workforcementor.com>',
+    `To: ${data.email}`,
+    `Subject: ${encodeSubject("Your AI Tutoring Planner sample blueprint")}`,
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/mixed; boundary="${boundary}"`,
+    "",
+    `--${boundary}`,
+    "Content-Type: multipart/alternative; boundary=\"wm-alt\"",
+    "",
+    "--wm-alt",
+    "Content-Type: text/plain; charset=utf-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(text, "utf8").toString("base64").match(/.{1,76}/g)?.join("\r\n") || "",
+    "--wm-alt",
+    "Content-Type: text/html; charset=utf-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(html, "utf8").toString("base64").match(/.{1,76}/g)?.join("\r\n") || "",
+    "--wm-alt--",
+    `--${boundary}`,
+    `Content-Type: application/pdf; name="${SAMPLE_BLUEPRINT_FILENAME}"`,
+    "Content-Transfer-Encoding: base64",
+    `Content-Disposition: attachment; filename="${SAMPLE_BLUEPRINT_FILENAME}"`,
+    "",
+    attachment,
+    `--${boundary}--`,
+    "",
+  ]);
+  const gmail = await getUncachableGmailClient();
+  const sent = await gmail.users.messages.send({ userId: "me", requestBody: { raw } });
+  if (!sent.data.id) throw new Error("Gmail did not return a message ID.");
+  return sent.data.id;
+}
+
+export async function sendSampleBlueprintNotification(data: {
+  email: string; firstName: string; consent: boolean; source: string; status: string;
+}) {
+  const body = `A sample blueprint was requested.
+
+Email: ${data.email}
+First name: ${data.firstName || "Not provided"}
+Updates consent: ${data.consent ? "Yes" : "No"}
+Source: ${data.source}
+Delivery status: ${data.status}`;
+  const gmail = await getUncachableGmailClient();
+  const sent = await gmail.users.messages.send({
+    userId: "me",
+    requestBody: {
+      raw: encodeRawMessage([
+        'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
+        `To: ${BLUEPRINT_REVIEWER_EMAIL}`,
+        `Subject: ${encodeSubject("New AI Tutoring Planner sample request")}`,
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=utf-8",
+        "",
+        body,
+      ]),
+    },
+  });
+  return sent.data.id || null;
 }
 
 export async function sendBlueprintVisitorEmail(data: {
