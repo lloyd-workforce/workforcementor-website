@@ -573,25 +573,63 @@ export async function sendSampleBlueprintEmail(data: {
   const assetDirectory = process.env.NODE_ENV === "production" ? "dist/server-assets" : "server/assets";
   const pdf = await readFile(path.resolve(assetDirectory, SAMPLE_BLUEPRINT_FILENAME));
   const boundary = `wm-${randomUUID()}`;
-  const greeting = data.firstName ? `Hi ${data.firstName},` : "Hi,";
+  const firstName = data.firstName.trim();
+  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
+  const blueprintUrl = "https://workforcementor.com/blueprint";
+  const bullets = [
+    ["Three focused agents:", "each does one job well"],
+    ["Human approval first:", "people sign off before any agent acts"],
+    ["Privacy built in:", "designed to protect children's data"],
+    ["A safeguard for every likely failure:", "nothing breaks silently"],
+    ["A staged build:", "you decide before each next dollar is spent"],
+  ] as const;
   const text = `${greeting}
 
-Here's your sample Workforce Mentor Blueprint for an AI Tutoring Planner. It shows how I take a rough app idea and turn it into a buildable plan: three agents with narrow jobs, a rule that people approve before agents act, built-in privacy protections for children, a safeguard for every likely failure, and a staged build where you decide before each next dollar is spent.
+Your sample Workforce Mentor Blueprint for an AI Tutoring Planner is attached.
 
-If you have an agentic AI app in mind, I'd be glad to design one for you: https://workforcementor.com/blueprint
+It shows how I turn a rough app idea into a buildable plan:
+- Three focused agents: each does one job well
+- Human approval first: people sign off before any agent acts
+- Privacy built in: designed to protect children's data
+- A safeguard for every likely failure: nothing breaks silently
+- A staged build: you decide before each next dollar is spent
 
-— Lloyd Spencer, Founder, Workforce Mentor
+If you have an agentic AI app in mind, I'd be glad to design one for you.
 
-Workforce Mentor, ${SAMPLE_BLUEPRINT_ADDRESS}
+Design your agentic AI app: ${blueprintUrl}
+
+Lloyd Spencer
+Founder and AI App Engineer, Workforce Mentor
+lloyd@workforcementor.com · workforcementor.com
+
+${SAMPLE_BLUEPRINT_ADDRESS}
 Unsubscribe from occasional updates: ${data.unsubscribeUrl}`;
-  const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#0B1120;line-height:1.6">
-    <p>${escapeHtml(greeting)}</p>
-    <p>Here's your sample Workforce Mentor Blueprint for an AI Tutoring Planner. It shows how I take a rough app idea and turn it into a buildable plan: three agents with narrow jobs, a rule that people approve before agents act, built-in privacy protections for children, a safeguard for every likely failure, and a staged build where you decide before each next dollar is spent.</p>
-    <p>If you have an agentic AI app in mind, I'd be glad to design one for you: <a href="https://workforcementor.com/blueprint">https://workforcementor.com/blueprint</a></p>
-    <p>— Lloyd Spencer, Founder, Workforce Mentor</p>
-    <hr><p style="font-size:12px;color:#64748b">Workforce Mentor<br>${escapeHtml(SAMPLE_BLUEPRINT_ADDRESS)}<br><a href="${escapeHtml(data.unsubscribeUrl)}">Unsubscribe from occasional updates</a></p>
+  const bulletHtml = bullets.map(([label, copy], index) =>
+    `<li style="margin:${index === bullets.length - 1 ? "0" : "0 0 8px"};"><strong>${escapeHtml(label)}</strong> ${escapeHtml(copy)}</li>`
+  ).join("");
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body style="margin:0;padding:0;background:#ffffff;color:#0B1120;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.5;">
+    <div style="display:none;visibility:hidden;opacity:0;color:transparent;height:0;width:0;max-height:0;max-width:0;overflow:hidden;mso-hide:all;">Your 13-page sample blueprint is attached.</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;margin:0;background:#ffffff;">
+      <tr><td align="center" style="padding:0 12px;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;margin:0 auto;background:#ffffff;color:#0B1120;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.5;">
+          <tr><td style="background:#4C7FF0;color:#ffffff;padding:10px 24px;font-size:15px;font-weight:700;">Workforce Mentor</td></tr>
+          <tr><td style="padding:24px;">
+            <p style="margin:0 0 16px;">${escapeHtml(greeting)}</p>
+            <p style="margin:0 0 16px;">Your sample Workforce Mentor Blueprint for an AI Tutoring Planner is attached.</p>
+            <p style="margin:0 0 8px;">It shows how I turn a rough app idea into a buildable plan:</p>
+            <ul style="margin:0 0 16px;padding-left:22px;">${bulletHtml}</ul>
+            <p style="margin:0 0 16px;">If you have an agentic AI app in mind, I'd be glad to design one for you.</p>
+            <p style="margin:0 0 6px;"><a href="${blueprintUrl}" style="display:inline-block;background:#4C7FF0;color:#ffffff;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:700;">Design Your Agentic AI App</a></p>
+            <p style="margin:0 0 16px;color:#64748b;font-size:13px;line-height:1.5;">${blueprintUrl}</p>
+            <p style="margin:0;">Lloyd Spencer<br>Founder and AI App Engineer, Workforce Mentor<br><a href="mailto:lloyd@workforcementor.com" style="color:#0B1120;text-decoration:none;">lloyd@workforcementor.com</a> · workforcementor.com</p>
+            <p style="margin:16px 0 0;padding-top:12px;border-top:1px solid #e5e7eb;color:#64748b;font-size:12px;line-height:1.5;">${escapeHtml(SAMPLE_BLUEPRINT_ADDRESS)}<br><a href="${escapeHtml(data.unsubscribeUrl)}" style="color:#64748b;text-decoration:underline;">Unsubscribe from occasional updates</a></p>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
   </body></html>`;
   const attachment = pdf.toString("base64").match(/.{1,76}/g)?.join("\r\n") || "";
+  const altBoundary = `${boundary}-alt`;
   const raw = encodeRawMessage([
     'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
     'Reply-To: "Lloyd Spencer" <lloyd@workforcementor.com>',
@@ -601,19 +639,19 @@ Unsubscribe from occasional updates: ${data.unsubscribeUrl}`;
     `Content-Type: multipart/mixed; boundary="${boundary}"`,
     "",
     `--${boundary}`,
-    "Content-Type: multipart/alternative; boundary=\"wm-alt\"",
+    `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
     "",
-    "--wm-alt",
+    `--${altBoundary}`,
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: base64",
     "",
     Buffer.from(text, "utf8").toString("base64").match(/.{1,76}/g)?.join("\r\n") || "",
-    "--wm-alt",
+    `--${altBoundary}`,
     "Content-Type: text/html; charset=utf-8",
     "Content-Transfer-Encoding: base64",
     "",
     Buffer.from(html, "utf8").toString("base64").match(/.{1,76}/g)?.join("\r\n") || "",
-    "--wm-alt--",
+    `--${altBoundary}--`,
     `--${boundary}`,
     `Content-Type: application/pdf; name="${SAMPLE_BLUEPRINT_FILENAME}"`,
     "Content-Transfer-Encoding: base64",
