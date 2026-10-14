@@ -245,7 +245,7 @@ export async function registerRoutes(
         messages: [
           {
             role: "system",
-            content: "Rewrite the user's description as a clear first-person description in 2–4 sentences. Preserve their intent and all important details. Do not invent facts, add headings, or explain your changes. Return only the rewritten text.",
+            content: "Rewrite the user's description as a clear first-person agentic AI app idea in 2–4 sentences. Describe what the agents could gather, which tools or steps they could use, and where people review, approve, or decide when relevant. Preserve the user's intent and important details. Do not invent facts, add headings, or explain your changes. Return only the rewritten text.",
           },
           { role: "user", content: parsed.data.description },
         ],

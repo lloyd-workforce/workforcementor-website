@@ -144,18 +144,18 @@ export default function Portfolio() {
                 Portfolio
               </a>
             </li>
-            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 no-underline">AI Blueprint</a></li>
+            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 no-underline">Agentic AI App Blueprint</a></li>
             <li>
               <a href="/#signup" className="rounded-md border border-slate-900 px-5 py-2 text-sm font-semibold text-slate-900 no-underline transition-colors hover:bg-slate-900 hover:text-white">
                 Join Waitlist
               </a>
             </li>
           </ul>
-          <div className="flex items-center gap-2 md:hidden">
-            <a href="/about" className="text-xs font-medium text-slate-900/70 no-underline">About</a>
-            <a href="/portfolio" aria-current="page" className="text-xs font-medium text-slate-900 no-underline">Portfolio</a>
-            <a href="/blueprint" className="text-[10px] font-medium text-slate-900/70 no-underline">AI Blueprint</a>
-            <a href="/#signup" className="rounded-md border border-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-900 no-underline">
+          <div className="flex items-center gap-1 md:hidden">
+            <a href="/about" className="text-[10px] font-medium text-slate-900/70 no-underline">About</a>
+            <a href="/portfolio" aria-current="page" className="text-[10px] font-medium text-slate-900 no-underline">Portfolio</a>
+            <a href="/blueprint" className="whitespace-nowrap text-[9px] font-medium text-slate-900/70 no-underline">Design an Agentic AI App</a>
+            <a href="/#signup" className="whitespace-nowrap rounded-md border border-slate-900 px-2 py-1.5 text-[10px] font-semibold text-slate-900 no-underline">
               Join Waitlist
             </a>
           </div>

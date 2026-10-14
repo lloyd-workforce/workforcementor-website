@@ -174,13 +174,13 @@ const routes: Record<string, RouteMeta> = {
 export function getRouteMeta(reqPath: string): RouteMeta {
   const clean = (reqPath.split("?")[0] || "/").replace(/(?!^)\/$/, "");
   if (clean === "/blueprint") {
-    const title = "AI App Feasibility Analyzer - Free MVP Blueprint Generator | Workforce Mentor";
-    const description = "Describe a real workflow and get a practical AI app MVP blueprint with use cases, guardrails, architecture, and a five-day prototype plan.";
+    const title = "Design Your Agentic AI App - Free Blueprint | Workforce Mentor";
+    const description = "Design an agentic AI app for a real workflow, with clear human review and decision points, practical guardrails, and a five-day prototype plan.";
     return { ...routes["/"], title, description, canonical: `${BASE}/blueprint`, ogTitle: title, ogDescription: description, ogUrl: `${BASE}/blueprint` };
   }
   if (/^\/blueprints\/[^/]+$/.test(clean)) {
-    const title = "AI App Blueprint | Workforce Mentor";
-    return { ...routes["/"], title, description: "A saved Workforce Mentor AI app blueprint.", canonical: `${BASE}${clean}`, ogTitle: title, ogDescription: "A saved Workforce Mentor AI app blueprint.", ogUrl: `${BASE}${clean}`, noindex: true };
+    const title = "Agentic AI App Blueprint | Workforce Mentor";
+    return { ...routes["/"], title, description: "A saved Workforce Mentor agentic AI app blueprint.", canonical: `${BASE}${clean}`, ogTitle: title, ogDescription: "A saved Workforce Mentor agentic AI app blueprint.", ogUrl: `${BASE}${clean}`, noindex: true };
   }
   return routes[clean] ?? routes["/"];
 }

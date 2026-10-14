@@ -7,7 +7,7 @@ export default function Privacy() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white border-b border-slate-200">
         <div className="flex items-center justify-between px-[4vw] py-5">
-          <Link href="/" className="font-extrabold text-xl text-slate-900 no-underline" data-testid="link-privacy-nav-brand">
+          <Link href="/" className="font-extrabold text-xs sm:text-xl text-slate-900 no-underline" data-testid="link-privacy-nav-brand">
             Workforce Mentor
           </Link>
           <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
@@ -15,17 +15,17 @@ export default function Privacy() {
             <li><a href="/#how-it-works" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">Training</a></li>
             <li><a href="/#who" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">Research</a></li>
             <li><a href="/about" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">About</a></li>
-            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">AI Blueprint</a></li>
+            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">Agentic AI App Blueprint</a></li>
             <li>
               <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-5 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline">
                 Join Waitlist
               </a>
             </li>
           </ul>
-          <div className="flex md:hidden gap-3 items-center">
-            <a href="/about" className="text-sm font-medium text-slate-900/70 no-underline">About</a>
-            <a href="/blueprint" className="text-xs font-medium text-slate-900/70 no-underline">AI Blueprint</a>
-            <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-4 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline">
+          <div className="flex md:hidden gap-1 items-center">
+            <a href="/about" className="text-[10px] font-medium text-slate-900/70 no-underline">About</a>
+            <a href="/blueprint" className="whitespace-nowrap text-[9px] font-medium text-slate-900/70 no-underline">Design an Agentic AI App</a>
+            <a href="/#signup" className="whitespace-nowrap text-[10px] font-semibold text-slate-900 border border-slate-900 rounded-md px-2 py-1.5 hover:bg-slate-900 hover:text-white transition-colors no-underline">
               Join Waitlist
             </a>
           </div>

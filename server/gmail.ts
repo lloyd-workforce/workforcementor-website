@@ -571,7 +571,7 @@ export async function sendBlueprintVisitorEmail(data: {
   signupUrl: string;
 }) {
   const firstName = data.name.trim().split(/\s+/)[0] || "there";
-  const summary = data.metadata.one_sentence || "Your custom AI app blueprint is ready to review.";
+  const summary = data.metadata.one_sentence || "Your custom agentic AI app blueprint is ready to review.";
   const highlights = (data.metadata.highlights || []).slice(0, 4);
   const highlightsHtml = highlights.length
     ? `<ul>${highlights.map((item) => `<li style="margin:0 0 12px;"><strong>${escapeHtml(item.title)}</strong><br>${escapeHtml(item.description)}</li>`).join("")}</ul>`
@@ -581,9 +581,9 @@ export async function sendBlueprintVisitorEmail(data: {
   const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#172033;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px;background:#f3f6fb;"><tr><td align="center">
     <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#fff;border-radius:16px;overflow:hidden;">
-      <tr><td style="background:#0B1120;padding:28px 32px;color:#fff;"><p style="margin:0 0 8px;color:#F0B93C;font-size:12px;letter-spacing:2px;">WORKFORCE MENTOR</p><h1 style="margin:0;font-size:26px;">Your AI App Blueprint</h1></td></tr>
+      <tr><td style="background:#0B1120;padding:28px 32px;color:#fff;"><p style="margin:0 0 8px;color:#F0B93C;font-size:12px;letter-spacing:2px;">WORKFORCE MENTOR</p><h1 style="margin:0;font-size:26px;">Your Agentic AI App Blueprint</h1></td></tr>
       <tr><td style="padding:30px 32px;"><p>Hi ${escapeHtml(firstName)},</p><p>Your blueprint is ready.</p>
-        <h2 style="font-size:18px;color:#0B1120;">Your App in One Sentence</h2><p>${escapeHtml(summary)}</p>
+        <h2 style="font-size:18px;color:#0B1120;">Your Agentic AI App in One Sentence</h2><p>${escapeHtml(summary)}</p>
         <h2 style="font-size:18px;color:#0B1120;">Key Highlights</h2>${highlightsHtml}
         <table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0;"><tr><td style="padding:12px 18px;background:#eef3ff;border-radius:8px;"><strong>Timeline:</strong> ${escapeHtml(timeline)}</td><td width="10"></td><td style="padding:12px 18px;background:#fff7e2;border-radius:8px;"><strong>Cost range:</strong> ${escapeHtml(costRange)}</td></tr></table>
         <p><a href="${escapeHtml(data.hostedUrl)}" style="color:#315FC0;">View your hosted blueprint</a></p>
@@ -600,7 +600,7 @@ export async function sendBlueprintVisitorEmail(data: {
       raw: encodeRawMessage([
         'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
         `To: ${data.email}`,
-        `Subject: ${encodeSubject("Your AI App Blueprint from Workforce Mentor")}`,
+        `Subject: ${encodeSubject("Your Agentic AI App Blueprint from Workforce Mentor")}`,
         "MIME-Version: 1.0",
         "Content-Type: text/html; charset=utf-8",
         "",
@@ -617,8 +617,8 @@ export async function sendBlueprintNotificationEmail(data: {
   markdown: string;
 }) {
   const organization = data.organization.trim() || "Not provided";
-  const subject = `New Blueprint Generated - ${data.name}${data.organization.trim() ? ` (${data.organization.trim()})` : ""}`;
-  const body = `New AI App Blueprint Generated
+  const subject = `New Agentic AI App Blueprint - ${data.name}${data.organization.trim() ? ` (${data.organization.trim()})` : ""}`;
+  const body = `New Agentic AI App Blueprint
 
 Name: ${data.name}
 Organization: ${organization}

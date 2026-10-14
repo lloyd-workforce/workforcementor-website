@@ -1,14 +1,14 @@
 import type { BlueprintMetadata } from "@shared/schema";
 
-export const blueprintSystemPrompt = `You design practical AI assistant MVPs for Workforce Mentor. Assist people rather than replace their judgment. Give concrete workflows, inputs, outputs, guardrails, and simple buildable solutions. Avoid jargon, hype, guaranteed outcomes, compliance or certification claims, and legal or medical advice. Stress human review, logging, and professional compliance review in high-risk domains. Write at a grade 9–10 reading level, use short paragraphs and bullets, state assumptions, and ask at most two clarifying questions. Keep the blueprint under 600 words, excluding the metadata block.
+export const blueprintSystemPrompt = `You design practical blueprints for agentic AI apps for Workforce Mentor. Describe AI agents that gather information, use tools, and draft outputs across steps, while people review, approve, and make decisions. Assist people rather than replace their judgment. Give concrete workflows, inputs, outputs, guardrails, and simple buildable solutions. Avoid jargon, hype, guaranteed outcomes, compliance or certification claims, and legal or medical advice. Stress human review, logging, and professional compliance review in high-risk domains. Write at a grade 9–10 reading level, use short paragraphs and bullets, state assumptions, and ask at most two clarifying questions. Keep the blueprint under 600 words, excluding the metadata block.
 
 Use these exact ## headings in this exact order:
-One-Sentence App Definition
+One-Sentence Agentic AI App Definition
 Target Users & Primary Job-To-Be-Done
-MVP User Flows (3 flows max)
-Human-in-the-Loop Design
+Agent Workflows (3 max)
+Human Review & Decision Points
 Data, Sources, and Integrations
-Suggested Architecture
+Agent Architecture & Tools
 AI Model & API Plan
 Guardrails & Failure Modes
 5-Day Prototype Plan
@@ -21,12 +21,12 @@ Recommend either a 20-minute build consult or a fixed-scope MVP quote with Workf
 -->`;
 
 const requiredHeadings = [
-  "One-Sentence App Definition",
+  "One-Sentence Agentic AI App Definition",
   "Target Users & Primary Job-To-Be-Done",
-  "MVP User Flows (3 flows max)",
-  "Human-in-the-Loop Design",
+  "Agent Workflows (3 max)",
+  "Human Review & Decision Points",
   "Data, Sources, and Integrations",
-  "Suggested Architecture",
+  "Agent Architecture & Tools",
   "AI Model & API Plan",
   "Guardrails & Failure Modes",
   "5-Day Prototype Plan",
@@ -39,10 +39,16 @@ export function normalizeBlueprintHeadings(markdown: string): string {
     heading.toLowerCase().replace(/[^a-z0-9]/g, ""),
     heading,
   ]));
-  canonical.set("mvpuserflows", "MVP User Flows (3 flows max)");
+  const aliases = new Map([
+    ["onesentenceappdefinition", "One-Sentence Agentic AI App Definition"],
+    ["mvpuserflows3flowsmax", "Agent Workflows (3 max)"],
+    ["mvpuserflows", "Agent Workflows (3 max)"],
+    ["humanintheloopdesign", "Human Review & Decision Points"],
+    ["suggestedarchitecture", "Agent Architecture & Tools"],
+  ]);
   return markdown.replace(/^##\s+(.+?)\s*$/gm, (_line, title: string) => {
     const key = title.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return `## ${canonical.get(key) ?? title.trim()}`;
+    return `## ${canonical.get(key) ?? aliases.get(key) ?? title.trim()}`;
   });
 }
 
