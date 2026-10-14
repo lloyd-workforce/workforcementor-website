@@ -6,7 +6,7 @@ import { z } from "zod";
 import { sendContactNotification, sendConfirmationEmail, sendNewsletterNotification, sendNewsletterWelcomeEmail, sendBlueprintVisitorEmail, sendBlueprintNotificationEmail } from "./gmail";
 import OpenAI from "openai";
 import { Mistral } from "@mistralai/mistralai";
-import { blueprintSystemPrompt, extractBlueprintMetadata } from "./blueprint";
+import { blueprintSystemPrompt, extractBlueprintMetadata, normalizeBlueprintHeadings } from "./blueprint";
 
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
@@ -180,7 +180,8 @@ export async function registerRoutes(
         return res.status(502).json({ error: "The AI service returned an empty blueprint. Please try again." });
       }
 
-      const { markdown, metadata } = extractBlueprintMetadata(generated);
+      const { markdown: extractedMarkdown, metadata } = extractBlueprintMetadata(generated);
+      const markdown = normalizeBlueprintHeadings(extractedMarkdown);
       const saved = await storage.createBlueprint({
         name: input.name,
         email: input.email,
@@ -213,6 +214,8 @@ export async function registerRoutes(
         results.forEach((result, index) => {
           if (result.status === "rejected") {
             console.error(index === 0 ? "Blueprint visitor email failed:" : "Blueprint notification email failed:", result.reason);
+          } else {
+            console.info(index === 0 ? "Blueprint visitor email sent successfully." : "Blueprint notification email sent successfully.");
           }
         });
       });

@@ -20,6 +20,32 @@ Recommend either a 20-minute build consult or a fixed-scope MVP quote with Workf
 {"one_sentence":"...","highlights":[{"title":"...","description":"..."},{"title":"...","description":"..."},{"title":"...","description":"..."},{"title":"...","description":"..."}],"timeline":"...","cost_range":"..."}
 -->`;
 
+const requiredHeadings = [
+  "One-Sentence App Definition",
+  "Target Users & Primary Job-To-Be-Done",
+  "MVP User Flows (3 flows max)",
+  "Human-in-the-Loop Design",
+  "Data, Sources, and Integrations",
+  "Suggested Architecture",
+  "AI Model & API Plan",
+  "Guardrails & Failure Modes",
+  "5-Day Prototype Plan",
+  "Rough Effort & Cost Range",
+  "Recommended Next Step",
+];
+
+export function normalizeBlueprintHeadings(markdown: string): string {
+  const canonical = new Map(requiredHeadings.map((heading) => [
+    heading.toLowerCase().replace(/[^a-z0-9]/g, ""),
+    heading,
+  ]));
+  canonical.set("mvpuserflows", "MVP User Flows (3 flows max)");
+  return markdown.replace(/^##\s+(.+?)\s*$/gm, (_line, title: string) => {
+    const key = title.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return `## ${canonical.get(key) ?? title.trim()}`;
+  });
+}
+
 export function extractBlueprintMetadata(raw: string): {
   markdown: string;
   metadata: BlueprintMetadata;
