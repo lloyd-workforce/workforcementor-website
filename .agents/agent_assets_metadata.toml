@@ -6,27 +6,46 @@ id = "8W4qnzFAWovj8j2AX1AKp"
 uri = "file://attached_assets/generated_videos/workforce-mentor-intro.mp4"
 type = "video"
 title = "1. Workforce Mentor — Company Intro"
+logical_id = "3d71ffd5-24f1-4da0-979e-e8be394e4f54"
 
 [[outputs]]
 id = "9sZixDpxVHGm876dSLmyz"
 uri = "file://attached_assets/generated_videos/promentra-platform.mp4"
 type = "video"
 title = "2. ProMentra — AI-Powered Workforce Training"
+logical_id = "9f631dca-f738-49b2-ae3b-b383ef074e3a"
 
 [[outputs]]
 id = "3045j9pccZKngpBsb5bNf"
 uri = "file://attached_assets/generated_videos/prolibria-platform.mp4"
 type = "video"
 title = "3. ProLibria — Agentic AI Research Assistant"
+logical_id = "b70fcc4b-4f14-40d8-8428-332ddd15dabd"
 
 [[outputs]]
 id = "qulhnjj2r8wy1nMtXxzAx"
 uri = "file://attached_assets/generated_videos/prosummary-platform.mp4"
 type = "video"
 title = "4. ProSummary — AI-Powered Article Summarizer"
+logical_id = "6e671f19-e607-49f4-96a2-a722d4585e66"
 
 [[outputs]]
 id = "CL27KRVUHuAvfh133xrCa"
 uri = "file://output/workforcementor-homepage.pdf"
 type = "pdf"
 title = "Workforce Mentor Homepage (Full Page PDF)"
+logical_id = "6a6365ea-5d9a-422b-ba53-9062e96ca620"
+
+[[outputs]]
+id = "apYDSHfYNMGb7pneeCPy8"
+uri = "file://client/public/assets/Workforce_Mentor_Blueprint_AI_Tutoring_Planner.pdf"
+type = "pdf"
+title = "AI Tutoring Planner Blueprint"
+description = "13-page Agentic AI Application Blueprint PDF, available from the site at /assets/Workforce_Mentor_Blueprint_AI_Tutoring_Planner.pdf."
+logical_id = "f8cb5d47-5c16-46d0-8020-ebf6e2a7bcc2"
+content_hash = "sha256:85e0e3b35f5503353536e748e6ecd428a40c642a115178592437742d2b34668a"
+size = 296545
+mtime_ms = 1791998425617
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:711abe41-6a7a-44b0-8290-17eb946425dc/f8cb5d47-5c16-46d0-8020-ebf6e2a7bcc2/4131a6f6-7115-40aa-b14c-f9fc48aa82c4"
+storage_version_token = "1791998516726444"
+content_type = "application/pdf"
