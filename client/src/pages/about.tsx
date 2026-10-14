@@ -15,6 +15,7 @@ export default function About() {
             <li><a href="/#smb-integration" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-about-integration">AI Integration Services</a></li>
             <li><a href="/about" className="text-sm font-medium text-slate-900 no-underline" data-testid="link-about-active">About</a></li>
             <li><a href="/portfolio" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity" data-testid="link-portfolio">Portfolio</a></li>
+            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">AI Blueprint</a></li>
             <li>
               <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-5 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline" data-testid="link-about-cta">
                 Join Waitlist
@@ -25,6 +26,7 @@ export default function About() {
           <div className="flex md:hidden items-center gap-2">
             <a href="/about" className="text-xs font-medium text-slate-900/70 no-underline" data-testid="link-about-mobile">About</a>
             <a href="/portfolio" className="text-xs font-medium text-slate-900/70 no-underline" data-testid="link-portfolio-mobile">Portfolio</a>
+            <a href="/blueprint" className="text-[10px] font-medium text-slate-900/70 no-underline">AI Blueprint</a>
             <a href="/#signup" className="text-xs font-semibold text-slate-900 border border-slate-900 rounded-md px-3 py-1.5 hover:bg-slate-900 hover:text-white transition-colors no-underline" data-testid="link-about-cta-mobile">
               Join Waitlist
             </a>

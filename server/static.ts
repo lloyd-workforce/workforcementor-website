@@ -14,11 +14,11 @@ export function serveStatic(app: Express) {
   // Let the fallback handle / so its route-specific metadata is injected.
   app.use(express.static(distPath, { index: false }));
 
-  const spaRoutes = new Set(["/", "/about", "/privacy"]);
+  const spaRoutes = new Set(["/", "/about", "/privacy", "/portfolio", "/blueprint"]);
 
   // Inject metadata only for known SPA routes; unknown URLs must return 404.
   app.use("*", (req, res) => {
-    if (!spaRoutes.has(req.path)) {
+    if (!spaRoutes.has(req.path) && !/^\/blueprints\/[^/]+$/.test(req.path)) {
       return res.status(404).send("Not Found");
     }
     const indexPath = path.resolve(distPath, "index.html");

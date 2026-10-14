@@ -15,6 +15,7 @@ export default function Privacy() {
             <li><a href="/#how-it-works" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">Training</a></li>
             <li><a href="/#who" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">Research</a></li>
             <li><a href="/about" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">About</a></li>
+            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 hover:text-slate-900 no-underline transition-opacity">AI Blueprint</a></li>
             <li>
               <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-5 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline">
                 Join Waitlist
@@ -23,6 +24,7 @@ export default function Privacy() {
           </ul>
           <div className="flex md:hidden gap-3 items-center">
             <a href="/about" className="text-sm font-medium text-slate-900/70 no-underline">About</a>
+            <a href="/blueprint" className="text-xs font-medium text-slate-900/70 no-underline">AI Blueprint</a>
             <a href="/#signup" className="text-sm font-semibold text-slate-900 border border-slate-900 rounded-md px-4 py-2 hover:bg-slate-900 hover:text-white transition-colors no-underline">
               Join Waitlist
             </a>

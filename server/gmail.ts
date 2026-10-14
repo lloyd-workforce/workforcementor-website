@@ -536,3 +536,109 @@ export async function sendNewsletterWelcomeEmail(data: {
     }
   });
 }
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function encodeRawMessage(lines: string[]): string {
+  return Buffer.from(lines.join("\r\n"))
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function encodeSubject(subject: string): string {
+  return `=?UTF-8?B?${Buffer.from(subject.replace(/[\r\n]+/g, " ")).toString("base64")}?=`;
+}
+
+export async function sendBlueprintVisitorEmail(data: {
+  name: string;
+  email: string;
+  metadata: {
+    one_sentence?: string;
+    highlights?: Array<{ title: string; description: string }>;
+    timeline?: string;
+    cost_range?: string;
+  };
+  hostedUrl: string;
+  signupUrl: string;
+}) {
+  const firstName = data.name.trim().split(/\s+/)[0] || "there";
+  const summary = data.metadata.one_sentence || "Your custom AI app blueprint is ready to review.";
+  const highlights = (data.metadata.highlights || []).slice(0, 4);
+  const highlightsHtml = highlights.length
+    ? `<ul>${highlights.map((item) => `<li style="margin:0 0 12px;"><strong>${escapeHtml(item.title)}</strong><br>${escapeHtml(item.description)}</li>`).join("")}</ul>`
+    : "<p>Your blueprint includes the recommended workflows, architecture, guardrails, and prototype plan.</p>";
+  const timeline = data.metadata.timeline || "To be refined during a build consult";
+  const costRange = data.metadata.cost_range || "To be scoped";
+  const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:#172033;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px;background:#f3f6fb;"><tr><td align="center">
+    <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#fff;border-radius:16px;overflow:hidden;">
+      <tr><td style="background:#0B1120;padding:28px 32px;color:#fff;"><p style="margin:0 0 8px;color:#F0B93C;font-size:12px;letter-spacing:2px;">WORKFORCE MENTOR</p><h1 style="margin:0;font-size:26px;">Your AI App Blueprint</h1></td></tr>
+      <tr><td style="padding:30px 32px;"><p>Hi ${escapeHtml(firstName)},</p><p>Your blueprint is ready.</p>
+        <h2 style="font-size:18px;color:#0B1120;">Your App in One Sentence</h2><p>${escapeHtml(summary)}</p>
+        <h2 style="font-size:18px;color:#0B1120;">Key Highlights</h2>${highlightsHtml}
+        <table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0;"><tr><td style="padding:12px 18px;background:#eef3ff;border-radius:8px;"><strong>Timeline:</strong> ${escapeHtml(timeline)}</td><td width="10"></td><td style="padding:12px 18px;background:#fff7e2;border-radius:8px;"><strong>Cost range:</strong> ${escapeHtml(costRange)}</td></tr></table>
+        <p><a href="${escapeHtml(data.hostedUrl)}" style="color:#315FC0;">View your hosted blueprint</a></p>
+        <p style="margin:28px 0;"><a href="${escapeHtml(data.signupUrl)}" style="display:inline-block;padding:14px 20px;background:#F0B93C;color:#0B1120;text-decoration:none;font-weight:bold;border-radius:8px;">Book Your 20-Min Build Session →</a></p>
+        <p style="color:#64748b;font-size:13px;">Your plan is designed to support human judgment, review, and safe deployment.</p>
+      </td></tr>
+    </table></td></tr></table>
+  </body></html>`;
+
+  const gmail = await getUncachableGmailClient();
+  await gmail.users.messages.send({
+    userId: "me",
+    requestBody: {
+      raw: encodeRawMessage([
+        'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
+        `To: ${data.email}`,
+        `Subject: ${encodeSubject("Your AI App Blueprint from Workforce Mentor")}`,
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=utf-8",
+        "",
+        html,
+      ]),
+    },
+  });
+}
+
+export async function sendBlueprintNotificationEmail(data: {
+  name: string;
+  organization: string;
+  email: string;
+  markdown: string;
+}) {
+  const organization = data.organization.trim() || "Not provided";
+  const subject = `New Blueprint Generated - ${data.name}${data.organization.trim() ? ` (${data.organization.trim()})` : ""}`;
+  const body = `New AI App Blueprint Generated
+
+Name: ${data.name}
+Organization: ${organization}
+Email: ${data.email}
+
+Full blueprint:
+${data.markdown}`;
+  const gmail = await getUncachableGmailClient();
+  await gmail.users.messages.send({
+    userId: "me",
+    requestBody: {
+      raw: encodeRawMessage([
+        'From: "Lloyd Spencer" <lloyd@workforcementor.com>',
+        "To: lloyd@workforcementor.com",
+        `Subject: ${encodeSubject(subject)}`,
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=utf-8",
+        "",
+        body,
+      ]),
+    },
+  });
+}

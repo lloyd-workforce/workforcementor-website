@@ -143,6 +143,7 @@ export default function Portfolio() {
                 Portfolio
               </a>
             </li>
+            <li><a href="/blueprint" className="text-sm font-medium text-slate-900/70 no-underline">AI Blueprint</a></li>
             <li>
               <a href="/#signup" className="rounded-md border border-slate-900 px-5 py-2 text-sm font-semibold text-slate-900 no-underline transition-colors hover:bg-slate-900 hover:text-white">
                 Join Waitlist
@@ -152,6 +153,7 @@ export default function Portfolio() {
           <div className="flex items-center gap-2 md:hidden">
             <a href="/about" className="text-xs font-medium text-slate-900/70 no-underline">About</a>
             <a href="/portfolio" aria-current="page" className="text-xs font-medium text-slate-900 no-underline">Portfolio</a>
+            <a href="/blueprint" className="text-[10px] font-medium text-slate-900/70 no-underline">AI Blueprint</a>
             <a href="/#signup" className="rounded-md border border-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-900 no-underline">
               Join Waitlist
             </a>

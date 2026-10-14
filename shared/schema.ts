@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, uuid, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 import { sql } from "drizzle-orm";
@@ -67,3 +67,28 @@ export const insertNewsletterSchema = createInsertSchema(newsletterSubscriptions
 
 export type NewsletterSubscription = typeof newsletterSubscriptions.$inferSelect;
 export type InsertNewsletterSubscription = z.infer<typeof insertNewsletterSchema>;
+
+export type BlueprintMetadata = {
+  one_sentence?: string;
+  highlights?: Array<{ title: string; description: string }>;
+  timeline?: string;
+  cost_range?: string;
+};
+
+export const blueprints = pgTable("blueprints", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  organization: text("organization"),
+  blueprintMarkdown: text("blueprint_markdown").notNull(),
+  blueprintData: jsonb("blueprint_data").$type<BlueprintMetadata>().notNull().default(sql`'{}'::jsonb`),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertBlueprintSchema = createInsertSchema(blueprints).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type Blueprint = typeof blueprints.$inferSelect;
+export type InsertBlueprint = z.infer<typeof insertBlueprintSchema>;

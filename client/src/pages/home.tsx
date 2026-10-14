@@ -205,15 +205,17 @@ export default function Home() {
       {/* Navigation */}
       <nav className="border-b sticky top-0 bg-background/95 backdrop-blur z-50">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
-          <div className="whitespace-nowrap font-bold text-sm sm:text-xl md:text-2xl text-primary">Workforce Mentor</div>
+          <div className="whitespace-nowrap font-bold text-xs sm:text-xl md:text-2xl text-primary">Workforce Mentor</div>
           <div className="hidden lg:flex gap-6">
             <a href="#smb-integration" className="text-sm text-muted-foreground" data-testid="link-smb-integration">AI Integration Services</a>
             <a href="/about" className="text-sm text-muted-foreground" data-testid="link-about">About</a>
             <a href="/portfolio" className="text-sm text-muted-foreground" data-testid="link-portfolio">Portfolio</a>
+            <a href="/blueprint" className="text-sm text-muted-foreground" data-testid="link-blueprint">AI Blueprint</a>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <a href="/about" className="lg:hidden text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about-mobile">About</a>
             <a href="/portfolio" className="lg:hidden text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-portfolio-mobile">Portfolio</a>
+            <a href="/blueprint" className="lg:hidden whitespace-nowrap text-[10px] sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-blueprint-mobile">AI Blueprint</a>
             <Button size="sm" onClick={scrollToSignup} data-testid="button-nav-join">Join Waitlist</Button>
           </div>
         </div>
@@ -270,7 +272,6 @@ export default function Home() {
                     alt="Professional using Workforce Mentor platforms"
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="eager"
-                    fetchpriority="high"
                     decoding="async"
                   />
                 )}
@@ -444,6 +445,10 @@ export default function Home() {
       {/* AI Integration for SMBs Section */}
       <section id="smb-integration" className="py-20 lg:py-24 bg-slate-50 dark:bg-slate-900">
         <div className="container mx-auto px-6">
+          <div className="mx-auto mb-12 max-w-5xl rounded-2xl border border-blue-200 bg-white p-6 shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+            <div><p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-blue-600">Powered by Mistral</p><h2 className="text-2xl font-bold text-slate-900">Design Your AI Assistant</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">Describe a workflow and get an MVP blueprint with use cases, guardrails, architecture, and a five-day prototype plan.</p></div>
+            <Button asChild className="mt-5 shrink-0 bg-blue-600 sm:mt-0"><a href="/blueprint">Try the Blueprint Analyzer <ArrowRight className="ml-2 h-4 w-4"/></a></Button>
+          </div>
           <div className="text-center max-w-3xl mx-auto mb-5">
             <p className="text-blue-600 text-sm font-bold tracking-[0.08em] uppercase mb-3" data-testid="text-smb-eyebrow">For growing businesses</p>
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-smb-headline">
@@ -721,6 +726,7 @@ export default function Home() {
           <div className="flex flex-wrap justify-center gap-6 mb-4">
             <a href="#signup" data-testid="link-footer-contact">Contact</a>
             <a href="/portfolio" data-testid="link-footer-portfolio">Portfolio</a>
+            <a href="/blueprint" data-testid="link-footer-blueprint">AI Blueprint</a>
             <a href="https://promentra.ai" target="_blank" rel="noopener noreferrer" data-testid="link-footer-promentra">ProMentra.ai</a>
             <a href="https://verimentra.com" target="_blank" rel="noopener noreferrer" data-testid="link-footer-verimentra">VeriMentra.com</a>
           </div>
